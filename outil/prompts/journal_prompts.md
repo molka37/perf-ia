@@ -326,7 +326,26 @@ commits : documentation → OK, commit lent → REGRESSION sur `/users/{id}` uni
   un endpoint rapide et peu utilisé n'est pas un goulot même s'il a régressé ; chiffres exigés.
   Choix : décrire le critère en mots, sans recopier les seuils exacts de la règle, pour mesurer
   si l'IA sait l'appliquer plutôt que de lui donner la réponse.
-- **Résultats** : à mesurer avec JMeter (v7 sur ShopAPI + A/A, Bibliothèque).
+- **Résultats (JMeter 5.6.3, 60 s, 10 utilisateurs, une exécution par configuration)** :
+
+| Test | Règle sans IA | IA v7 | Goulots IA (P / R) | Validation étudiants |
+|---|---|---|---|---|
+| ShopAPI v1 → v2 | 3/5 (R2, R3 ratées) | **4/5**, 0 fausse alerte (R3 ratée) | 100 % / 67 % (oubli `/checkout`) | 9/11 acceptées |
+| ShopAPI A/A | OK | OK, 0 fausse alerte | 100 % / 100 % | – |
+| Bibliothèque v1 → v2 | 3/3 | **3/3**, 0 fausse alerte | 100 % / 100 % | 10/10 acceptées |
+| Bibliothèque A/A | OK | `INCONCLUSIF`, 0 régression | 2 goulots cités, aucun attendu | rejetés |
+
+  0 nombre inventé dans les 4 rapports (114 vérifiés) ; JSON valide du premier coup ; garde-fou
+  sans ajout. Gain par rapport à la règle : R2 (+2 ms, très significatif) détectée par l'IA seule.
+- **Effets de bord observés** :
+  - l'IA cite des goulots même quand aucun endpoint ne se détache (A/A Bibliothèque), malgré la
+    consigne « laisse la liste vide » ;
+  - elle ne considère pas un endpoint qui échoue (1,9 % d'erreurs sur `/checkout`) comme un goulot
+    quand ses temps restent normaux ;
+  - la règle « dégradation générale → `INCONCLUSIF` » (v3) se déclenche sur un ralentissement
+    léger et uniforme de la machine : réponse prudente mais différente du `OK` attendu.
+- **Piste (non testée)** : v8 avec un seuil explicite pour les goulots et pour l'environnement ; à
+  revalider sur tous les tests, comme chaque version.
 
 ## Synthèse
 
@@ -339,7 +358,7 @@ commits : documentation → OK, commit lent → REGRESSION sur `/users/{id}` uni
 | v5 | bruit du p99 | oublis aléatoires sur les mesures JMeter |
 | garde-fou | oublis silencieux (contrôle dans le code) | aucun constaté |
 | v6 | fausses alertes du p99 sur tests courts (test de queue, Bonferroni) | non mesuré seul (remplacé par v7) |
-| v7 | goulots d'étranglement non définis ni évalués | à mesurer |
+| v7 | goulots d'étranglement non définis ni évalués | cite des goulots même sans endpoint qui se détache ; `INCONCLUSIF` sur un léger ralentissement uniforme |
 
 **Enseignements**
 1. Une seule consigne mal formulée suffit à faire chuter le rappel (100 % → 50 %).

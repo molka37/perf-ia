@@ -81,7 +81,11 @@ Voir ce qui change : `git diff --no-index projets-test/shopapi/v1/main.py projet
 | **Ollama** (local) | gratuit | `ollama pull qwen2.5:7b`, puis `LLM_PROVIDER=ollama`, `LLM_MODEL=qwen2.5:7b` |
 | **Claude** | payant | `LLM_PROVIDER=anthropic`, `LLM_MODEL=<nom du modèle>`, `LLM_API_KEY=...` |
 
-Sous Windows (PowerShell) : `$env:LLM_PROVIDER="openai"` et ainsi de suite. Ne jamais écrire la clé dans un fichier du dépôt.
+**Configuration une fois pour toutes : fichier `.env`.** Copiez `.env.exemple` sous le nom `.env`
+(à la racine du projet) et complétez-le (modèle, clé, et `JMETER` si besoin). L'outil le lit
+automatiquement. `.env` est dans `.gitignore` : il n'est jamais envoyé sur GitHub (vérifier avec
+`git status`). Ne mettez jamais la clé dans `.env.exemple`. Une variable définie dans le terminal
+(`$env:LLM_MODEL="..."`) ou par la CI (secret `LLM_API_KEY`) est prioritaire sur le fichier.
 
 Remarques : vérifier que le nom du modèle est toujours valide chez le fournisseur ; `LLM_MAX_TOKENS`
 (4 096 par défaut) fixe la longueur maximale des réponses ; en cas de limite de débit (429) ou de
@@ -236,6 +240,35 @@ sur le même PC, 10 utilisateurs virtuels. Les premières séries (prompts v1 à
 avec un premier générateur de charge en Python, compatible JTL, remplacé ensuite par JMeter ; la série
 « JMeter » ci-dessous et les mesures finales sont produites par JMeter.
 
+**Mesures finales : JMeter 5.6.3, prompts v7** (60 s par version, 10 utilisateurs, une exécution
+par configuration ; résultats dans `resultats/shopapi_v7/` et `resultats/bibliotheque_v7/`)
+
+| | ShopAPI v1 → v2 | ShopAPI A/A | Bibliothèque v1 → v2 | Bibliothèque A/A |
+|---|---|---|---|---|
+| Régressions, règle sans IA | 3/5 (ratées : R2, R3) | 0 fausse alerte | 3/3 | 0 fausse alerte |
+| Régressions, **IA** | **4/5** (ratée : R3) | **0 fausse alerte**, verdict OK | **3/3** | 0 fausse alerte, mais verdict `INCONCLUSIF` |
+| Garde-fou (ajouts) | 0 | 0 | 0 | 0 |
+| Goulots, IA (précision / rappel) | 100 % / 67 % (oubli : `/checkout`) | 100 % / 100 % | 100 % / 100 % | 2 goulots cités, aucun attendu |
+| Chiffres JSON exacts | 100 % | 100 % | 100 % | 100 % |
+| Nombres inventés dans le rapport | 0 / 35 | 0 / 19 | 0 / 42 | 0 / 18 |
+| Sévérités correctes | 1/4 | – | 3/3 | – |
+| **Validation par les étudiants** | **9/11 conclusions acceptées** (2 causes fausses) | | **10/10** | verdict et 2 goulots rejetés |
+| Coût | 1 tentative, ~8 s | | 1 tentative, ~8 s | |
+
+- **L'IA fait mieux que la règle sur ShopAPI** : elle trouve R2 (+2 ms seulement, mais très
+  significatif sur la majorité des requêtes), que la règle ignore (écart < 5 ms).
+- **R3 (1,9 % d'erreurs sur `/checkout`) est ratée par les deux** : trop peu d'erreurs en 60 s pour
+  passer le seuil statistique corrigé ; un test plus long est nécessaire.
+- **Bibliothèque A/A** : tous les endpoints ont un peu ralenti au 2e passage (machine) ; la règle dit
+  OK, l'IA répond `INCONCLUSIF` (prudent, aucune régression signalée) et cite 2 goulots qui ne se
+  détachent pas : rejetés par les étudiants.
+- **Causes** : sans contexte (ShopAPI), 2 causes sur 4 fausses ; avec `contexte.md` (Bibliothèque),
+  3/3 acceptées, l'IA reformulant surtout les changements annoncés dans le contexte.
+- **Sévérités ShopAPI** : l'IA applique les seuils du prompt (≥ +100 % = critique) alors que la
+  sévérité attendue de R4 et R5 (« majeure ») a été fixée avant les mesures : écart de définition.
+
+**Séries précédentes (mise au point des prompts)**
+
 **ShopAPI (application d'entraînement des prompts, R1 à R5)**
 
 | | Règle sans IA | IA v1 | IA v2 | IA v3 | IA v4 | IA v5 |
@@ -260,7 +293,7 @@ Règle sans IA : 4/5.
 **Causes** (validation humaine, IA v3) : 1/5 juste, 2/5 partielles, 2/5 fausses.
 
 **Comparaison de commits** (règle, avec test de queue et Bonferroni) : commit de documentation → OK ;
-commit lent → REGRESSION sur le seul endpoint modifié. IA v7 avec JMeter : à mesurer (mesures finales).
+commit lent → REGRESSION sur le seul endpoint modifié.
 
 Limites : applications créées pour le projet, régressions injectées simples, une seule machine,
 peu d'exécutions par configuration ; sévérités attendues de ShopAPI fixées avant les mesures.
@@ -271,6 +304,7 @@ peu d'exécutions par configuration ; sévérités attendues de ShopAPI fixées 
 outil/
 ├── perf_ia.py                 commande principale : dossiers / commits / compare
 ├── run_pipeline.py            démo : projets-test/<app> v1 contre v2 avec A/A
+├── env_local.py               lecture du fichier .env (clé de l'IA, JMeter)
 ├── requirements.txt
 ├── jmeter/jmeter.py           lancement d'Apache JMeter (plan .jmx -> .jtl + rapport HTML)
 ├── analysis/analyze.py        statistiques + règle sans IA (régressions et goulots)
