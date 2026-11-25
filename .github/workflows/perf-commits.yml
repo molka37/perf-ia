@@ -1,0 +1,111 @@
+# VRAIE CI DE PERFORMANCE : à chaque push (ou pull request) qui modifie le code de
+# l'application, la NOUVELLE version est comparée à la version PRÉCÉDENTE :
+#   - push         : nouveau commit  contre  le commit d'avant le push
+#   - pull request : branche          contre  la branche cible (main)
+#   - manuel       : HEAD             contre  la référence choisie
+# Application suivie : projets-test/shopapi/v1 (le code « vivant » de ShopAPI).
+# Les deux versions sont démarrées l'une après l'autre (config : projets-test/shopapi/perf-ia.json), testées sous
+# charge, puis analysées (statistiques + IA + garde-fou). Le job échoue en cas de régression.
+name: "Performance : nouvelle version contre version précédente"
+
+on:
+  push:
+    branches: [main]
+    paths: ["projets-test/shopapi/v1/**", "projets-test/shopapi/perf-ia.json", "projets-test/shopapi/shopapi.jmx"]
+  pull_request:
+    paths: ["projets-test/shopapi/v1/**", "projets-test/shopapi/perf-ia.json", "projets-test/shopapi/shopapi.jmx"]
+  workflow_dispatch:
+    inputs:
+      base:
+        description: "Version de référence (commit, branche ou tag)"
+        default: "HEAD~1"
+
+jobs:
+  performance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0            # tout l'historique : nécessaire pour retrouver l'ancienne version
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - uses: actions/setup-java@v4            # JMeter a besoin de Java
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Installer Apache JMeter 5.6.3
+        uses: actions/cache@v4
+        id: cache-jmeter
+        with:
+          path: ~/apache-jmeter-5.6.3
+          key: jmeter-5.6.3
+
+      - name: Télécharger JMeter (si absent du cache)
+        if: steps.cache-jmeter.outputs.cache-hit != 'true'
+        run: curl -sSL https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.3.tgz | tar xz -C "$HOME"
+
+      - name: Indiquer JMeter à perf-ia
+        run: |
+          echo "JMETER=$HOME/apache-jmeter-5.6.3/bin/jmeter" >> "$GITHUB_ENV"
+          "$HOME/apache-jmeter-5.6.3/bin/jmeter" --version | tail -3
+
+      - name: Installer les dépendances
+        run: pip install -r outil/requirements.txt
+
+      - name: Choisir la version de référence
+        id: base
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE="${{ github.event.pull_request.base.sha }}"
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            BASE="${{ github.event.inputs.base }}"
+          else
+            BASE="${{ github.event.before }}"
+            if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ] \
+               || ! git cat-file -e "$BASE" 2>/dev/null; then BASE="HEAD~1"; fi
+          fi
+          echo "base=$BASE" >> "$GITHUB_OUTPUT"
+          echo "Référence : $(git log -1 --format='%h %s' "$BASE")"
+          echo "Nouvelle  : $(git log -1 --format='%h %s' HEAD)"
+
+      - name: Comparer les deux versions (charge + analyse + IA)
+        env:
+          LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'openai' }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://api.groq.com/openai/v1' }}
+          LLM_MODEL: ${{ vars.LLM_MODEL || 'openai/gpt-oss-120b' }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_REASONING_EFFORT: ${{ vars.LLM_REASONING_EFFORT || 'low' }}
+        run: |
+          OPTS=""
+          if [ -z "$LLM_API_KEY" ]; then
+            echo "::warning::Pas de secret LLM_API_KEY : analyse sans IA uniquement"; OPTS="--no-ai"
+          fi
+          python outil/perf_ia.py commits --project . --base "${{ steps.base.outputs.base }}" --head HEAD \
+                 --config projets-test/shopapi/perf-ia.json --out resultats/commits --gate $OPTS
+
+      - name: Publier le résultat dans le résumé du job
+        if: always()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, pathlib
+          d = pathlib.Path("resultats/commits")
+          c = json.loads((d / "versions.json").read_text(encoding="utf-8")) if (d / "versions.json").exists() else {}
+          if c:
+              print(f"**Référence** : `{c['v1']['sha']}` {c['v1']['message']}  ")
+              print(f"**Nouvelle version** : `{c['v2']['sha']}` {c['v2']['message']}\n")
+          rep = d / "rapport_ia.md"
+          print(rep.read_text(encoding="utf-8") if rep.exists() else "_Pas de rapport IA (analyse sans IA)._")
+          PY
+
+      - name: Sauvegarder les résultats
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultats-comparaison-commits
+          path: resultats/commits/

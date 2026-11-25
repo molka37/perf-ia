@@ -1,0 +1,78 @@
+# DÉMONSTRATION / ÉVALUATION : compare les dossiers v1/ et v2/ d'une application de
+# projets-test/ (régressions injectées dans v2) et évalue l'IA (précision, rappel, A/A).
+# Lancement manuel : onglet Actions > Run workflow. La vraie CI, à chaque push, est perf-commits.yml.
+name: "Évaluation : v1 contre v2 (régressions injectées)"
+
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: "Application de projets-test/"
+        type: choice
+        options: [shopapi, bibliotheque]
+        default: shopapi
+
+jobs:
+  performance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - uses: actions/setup-java@v4            # JMeter a besoin de Java
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Installer Apache JMeter 5.6.3
+        uses: actions/cache@v4
+        id: cache-jmeter
+        with:
+          path: ~/apache-jmeter-5.6.3
+          key: jmeter-5.6.3
+
+      - name: Télécharger JMeter (si absent du cache)
+        if: steps.cache-jmeter.outputs.cache-hit != 'true'
+        run: curl -sSL https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.3.tgz | tar xz -C "$HOME"
+
+      - name: Indiquer JMeter à perf-ia
+        run: |
+          echo "JMETER=$HOME/apache-jmeter-5.6.3/bin/jmeter" >> "$GITHUB_ENV"
+          "$HOME/apache-jmeter-5.6.3/bin/jmeter" --version | tail -3
+
+      - name: Installer les dépendances
+        run: pip install -r outil/requirements.txt
+
+      # Si le secret LLM_API_KEY est configuré (Settings > Secrets > Actions),
+      # l'agent IA est utilisé ; sinon seul le détecteur sans IA tourne.
+      - name: Comparer v1 et v2 (charge + analyse + IA + évaluation + A/A)
+        env:
+          LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'openai' }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://api.groq.com/openai/v1' }}
+          LLM_MODEL: ${{ vars.LLM_MODEL || 'openai/gpt-oss-120b' }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_REASONING_EFFORT: ${{ vars.LLM_REASONING_EFFORT || 'low' }}
+        run: |
+          if [ -n "$LLM_API_KEY" ]; then
+            python outil/run_pipeline.py --app "${{ github.event.inputs.app }}" --users 20 --duration 60 --gate
+          else
+            echo "::warning::Pas de secret LLM_API_KEY : analyse sans IA uniquement"
+            python outil/run_pipeline.py --app "${{ github.event.inputs.app }}" --users 20 --duration 60 --no-ai --gate
+          fi
+
+      - name: Publier le rapport dans le résumé du job
+        if: always()
+        run: |
+          if [ -f resultats/dernier/rapport_ia.md ]; then cat resultats/dernier/rapport_ia.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Sauvegarder les résultats
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultats-performance
+          path: resultats/dernier/

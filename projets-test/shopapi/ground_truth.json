@@ -1,0 +1,44 @@
+{
+  "description": "Vérité terrain : régressions injectées VOLONTAIREMENT dans v2/ (jamais montrée à l'IA ; sert uniquement à l'évaluer).",
+  "regressions": [
+    {
+      "id": "R1",
+      "endpoint": "GET /orders/{user_id}",
+      "type": "latence",
+      "severite_attendue": "critique",
+      "cause": "Problème N+1 : une requête SQL par commande au lieu d'une jointure"
+    },
+    {
+      "id": "R2",
+      "endpoint": "GET /products/{id}",
+      "type": "latence",
+      "severite_attendue": "majeure",
+      "cause": "Cache mémoire des fiches produit supprimé lors d'un refactoring"
+    },
+    {
+      "id": "R3",
+      "endpoint": "POST /checkout",
+      "type": "erreurs",
+      "severite_attendue": "majeure",
+      "cause": "Timeout trop court du nouveau client de paiement (~3 % de HTTP 500)"
+    },
+    {
+      "id": "R4",
+      "endpoint": "GET /products",
+      "type": "latence",
+      "severite_attendue": "majeure",
+      "cause": "Recalcul synchrone du cache de recommandations sur ~3 % des requêtes (latence de queue : surtout visible sur le p99)"
+    },
+    {
+      "id": "R5",
+      "endpoint": "GET /users/{id}",
+      "type": "latence",
+      "severite_attendue": "majeure",
+      "cause": "Journal d'audit écrit de façon synchrone à chaque consultation (+30 ms)"
+    }
+  ],
+  "endpoints_temoins": [
+    "GET /categories",
+    "GET /search"
+  ]
+}

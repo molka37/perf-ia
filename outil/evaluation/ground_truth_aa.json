@@ -1,0 +1,5 @@
+{
+  "description": "Test A/A : v1 comparée à v1. Aucune régression n'existe ; toute régression signalée par l'IA est un FAUX POSITIF.",
+  "regressions": [],
+  "endpoints_temoins": ["tous"]
+}

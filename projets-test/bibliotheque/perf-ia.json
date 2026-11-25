@@ -1,0 +1,12 @@
+{
+  "_description": "API Bibliothèque : comment démarrer et tester chaque version.",
+  "demarrage": "{python} -m uvicorn main:app --port {port}",
+  "plan_jmeter": "bibliotheque.jmx",
+  "contexte": "contexte.md",
+  "verite_terrain": "ground_truth.json",
+  "verification": "/api/health",
+  "attente_demarrage_s": 60,
+  "utilisateurs": 10,
+  "montee_s": 5,
+  "duree_s": 60
+}

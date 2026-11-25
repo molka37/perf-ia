@@ -1,0 +1,87 @@
+# MODÈLE DE CI pour UN AUTRE PROJET (par exemple votre copie de Spring PetClinic REST).
+#
+# À copier dans CE projet-là, sous : .github/workflows/performance.yml
+# Copiez aussi à la racine de ce projet : perf-ia.json, petclinic.jmx et contexte.md
+# (ceux de projets-test/petclinic/ de l'outil perf-ia).
+#
+# À chaque push sur main, la nouvelle version est comparée à la précédente ; le job échoue
+# si l'IA (et le garde-fou statistique) détectent une régression de performance.
+name: "Performance : nouvelle version contre version précédente"
+
+on:
+  push:
+    branches: [main]
+    paths: ["src/**", "pom.xml", "perf-ia.json", "petclinic.jmx"]   # adaptez au projet
+  pull_request:
+  workflow_dispatch:
+
+env:
+  OUTIL_PERF_IA: molka37/perf-ia      # ← le dépôt GitHub de l'outil perf-ia (à adapter)
+
+jobs:
+  performance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Récupérer le projet (tout l'historique)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Récupérer l'outil perf-ia
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.OUTIL_PERF_IA }}
+          path: perf-ia-outil
+
+      - uses: actions/setup-java@v4            # langage du projet testé (ici Java)
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - uses: actions/setup-python@v5          # langage de l'outil perf-ia
+        with:
+          python-version: "3.11"
+
+      - name: Installer Apache JMeter 5.6.3
+        run: |
+          curl -sSL https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.3.tgz | tar xz -C "$HOME"
+          echo "JMETER=$HOME/apache-jmeter-5.6.3/bin/jmeter" >> "$GITHUB_ENV"
+
+      - name: Installer l'outil perf-ia
+        run: pip install -r perf-ia-outil/outil/requirements.txt
+
+      - name: Choisir la version de référence
+        id: base
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE="${{ github.event.pull_request.base.sha }}"
+          else
+            BASE="${{ github.event.before }}"
+            if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ] \
+               || ! git cat-file -e "$BASE" 2>/dev/null; then BASE="HEAD~1"; fi
+          fi
+          echo "base=$BASE" >> "$GITHUB_OUTPUT"
+
+      - name: Comparer les deux versions
+        env:
+          LLM_PROVIDER: openai
+          LLM_BASE_URL: https://api.groq.com/openai/v1
+          LLM_MODEL: openai/gpt-oss-120b
+          LLM_REASONING_EFFORT: low
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+        run: |
+          OPTS=""; [ -z "$LLM_API_KEY" ] && OPTS="--no-ai"
+          python perf-ia-outil/outil/perf_ia.py commits --project . --base "${{ steps.base.outputs.base }}" \
+                 --head HEAD --config perf-ia.json --out results_perf --gate $OPTS
+
+      - name: Publier le rapport
+        if: always()
+        run: cat results_perf/rapport_ia.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultats-performance
+          path: results_perf/

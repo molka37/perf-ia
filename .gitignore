@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+resultats/dernier/*
+!resultats/dernier/.gitkeep
+resultats/commits/
+.perf-ia-app-*.log

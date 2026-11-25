@@ -1,0 +1,31 @@
+{
+  "description": "Vérité terrain : régressions injectées VOLONTAIREMENT dans v2/ (jamais montrée à l'IA).",
+  "regressions": [
+    {
+      "id": "B1",
+      "endpoint": "GET /api/recherche",
+      "type": "latence",
+      "severite_attendue": "critique",
+      "cause": "Parcours complet du catalogue en Python au lieu d'un index"
+    },
+    {
+      "id": "B2",
+      "endpoint": "GET /api/statistiques",
+      "type": "latence",
+      "severite_attendue": "critique",
+      "cause": "Cache des statistiques supprimé : recalcul à chaque appel"
+    },
+    {
+      "id": "B3",
+      "endpoint": "POST /api/emprunts",
+      "type": "erreurs",
+      "severite_attendue": "critique",
+      "cause": "Verrou de base de données trop court : ~8 % d'erreurs 503"
+    }
+  ],
+  "endpoints_temoins": [
+    "GET /api/livres",
+    "GET /api/livres/{livre_id}",
+    "GET /api/membres/{membre_id}"
+  ]
+}

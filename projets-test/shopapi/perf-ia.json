@@ -1,0 +1,13 @@
+{
+  "_description": "ShopAPI : comment démarrer et tester chaque version (utilisé par perf_ia.py dossiers / commits).",
+  "demarrage": "{python} -m uvicorn main:app --port {port}",
+  "plan_jmeter": "shopapi.jmx",
+  "verite_terrain": "ground_truth.json",
+  "verification": "/health",
+  "attente_demarrage_s": 60,
+  "utilisateurs": 10,
+  "montee_s": 5,
+  "duree_s": 60,
+  "dossier_app": "projets-test/shopapi/v1",
+  "_dossier_app": "mode commits uniquement : dossier de l'application dans le dépôt Git (ici, la v1 est le code « vivant » qui évolue de commit en commit)"
+}
