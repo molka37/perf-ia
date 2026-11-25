@@ -163,6 +163,7 @@ def get_product(product_id: int):
 
 @app.get("/users/{user_id}")
 def get_user(user_id: int):
+    time.sleep(0.04) #pour tester le ci
     rows = query("SELECT * FROM users WHERE id = ?", (user_id,))
     if not rows:
         raise HTTPException(404, "Utilisateur introuvable")
