@@ -17,6 +17,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent          # dossier outil/
+sys.path.insert(0, str(ROOT))
+from env_local import charger_env  # noqa: E402
+charger_env()
 REPO = ROOT.parent
 
 p = argparse.ArgumentParser()

@@ -39,7 +39,9 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "jmeter"))
 import jmeter  # noqa: E402  (lancement d'Apache JMeter)
-
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from env_local import charger_env  # noqa: E402
+charger_env()
 TOOL = Path(__file__).resolve().parent.parent      # dossier de l'outil perf-ia
 PY = sys.executable
 WINDOWS = os.name == "nt"

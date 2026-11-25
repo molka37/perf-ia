@@ -36,6 +36,9 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "analysis"))
 from analyze import rule_based_detection  # noqa: E402  (détecteur statistique, sert de garde-fou)
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from env_local import charger_env  # noqa: E402
+charger_env()
 
 try:
     # Utilise les certificats de Windows/macOS au lieu de ceux de Python.
