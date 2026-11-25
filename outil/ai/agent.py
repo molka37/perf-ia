@@ -7,7 +7,6 @@ Agent IA en DEUX étapes (deux rôles) :
   2. RÉDACTEUR : transforme le diagnostic en rapport Markdown lisible.
 
 Fournisseurs supportés (variable LLM_PROVIDER) :
-  - anthropic : API Claude                       (LLM_API_KEY obligatoire)
   - openai    : toute API compatible OpenAI      (OpenAI, Groq, Google Gemini, Mistral, OpenRouter...)
                 -> LLM_BASE_URL, LLM_API_KEY
   Variables facultatives : LLM_MAX_TOKENS (longueur max. de la réponse, 4096 par défaut),
@@ -64,20 +63,7 @@ def call_llm(system: str, user: str, temperature: float, json_mode: bool = False
     model = os.getenv("LLM_MODEL", "qwen2.5:7b")
     key = os.getenv("LLM_API_KEY", "")
     t0 = time.time()
-    if provider == "anthropic":
-        r = requests.post(
-            os.getenv("LLM_BASE_URL", "https://api.anthropic.com") + "/v1/messages",
-            headers={"x-api-key": key, "anthropic-version": "2023-06-01",
-                     "content-type": "application/json"},
-            json={"model": model, "max_tokens": 4000, "temperature": temperature,
-                  "system": system, "messages": [{"role": "user", "content": user}]},
-            timeout=300)
-        r.raise_for_status()
-        data = r.json()
-        text = "".join(b.get("text", "") for b in data["content"])
-        usage = {"entree": data["usage"]["input_tokens"], "sortie": data["usage"]["output_tokens"]}
-        fin = data.get("stop_reason")
-    elif provider == "ollama":
+    if provider == "ollama":
         # API native d'Ollama : elle permet d'agrandir la fenêtre de contexte (num_ctx).
         # Par défaut Ollama coupe SANS PRÉVENIR les messages trop longs (2048 ou 4096 tokens).
         base = os.getenv("LLM_BASE_URL", "http://localhost:11434").rstrip("/")

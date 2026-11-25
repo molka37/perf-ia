@@ -79,7 +79,6 @@ Voir ce qui change : `git diff --no-index projets-test/shopapi/v1/main.py projet
 |---|---|---|
 | **Groq** (cloud, utilisé pour les résultats) | offre gratuite | `LLM_PROVIDER=openai`, `LLM_BASE_URL=https://api.groq.com/openai/v1`, `LLM_MODEL=openai/gpt-oss-120b`, `LLM_API_KEY=...`, `LLM_REASONING_EFFORT=low` |
 | **Ollama** (local) | gratuit | `ollama pull qwen2.5:7b`, puis `LLM_PROVIDER=ollama`, `LLM_MODEL=qwen2.5:7b` |
-| **Claude** | payant | `LLM_PROVIDER=anthropic`, `LLM_MODEL=<nom du modèle>`, `LLM_API_KEY=...` |
 
 **Configuration une fois pour toutes : fichier `.env`.** Copiez `.env.exemple` sous le nom `.env`
 (à la racine du projet) et complétez-le (modèle, clé, et `JMETER` si besoin). L'outil le lit
