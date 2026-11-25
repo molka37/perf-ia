@@ -1,0 +1,237 @@
+{
+  "verite_terrain": [
+    {
+      "id": "B1",
+      "endpoint": "GET /api/recherche",
+      "type": "latence",
+      "severite_attendue": "critique",
+      "cause": "Parcours complet du catalogue en Python au lieu d'un index"
+    },
+    {
+      "id": "B2",
+      "endpoint": "GET /api/statistiques",
+      "type": "latence",
+      "severite_attendue": "critique",
+      "cause": "Cache des statistiques supprimé : recalcul à chaque appel"
+    },
+    {
+      "id": "B3",
+      "endpoint": "POST /api/emprunts",
+      "type": "erreurs",
+      "severite_attendue": "critique",
+      "cause": "Verrou de base de données trop court : ~8 % d'erreurs 503"
+    }
+  ],
+  "sans_ia": {
+    "vrais_positifs": [
+      "get /api/recherche | latence",
+      "get /api/statistiques | latence",
+      "post /api/emprunts | erreurs"
+    ],
+    "faux_positifs": [],
+    "faux_negatifs": [],
+    "precision": 1.0,
+    "rappel": 1.0,
+    "f1": 1.0
+  },
+  "ia": {
+    "vrais_positifs": [
+      "get /api/recherche | latence",
+      "get /api/statistiques | latence",
+      "post /api/emprunts | erreurs"
+    ],
+    "faux_positifs": [],
+    "faux_negatifs": [],
+    "precision": 1.0,
+    "rappel": 1.0,
+    "f1": 1.0
+  },
+  "severite": {
+    "details": [
+      {
+        "endpoint": "GET /api/recherche",
+        "type": "latence",
+        "ia": "critique",
+        "attendue": "critique",
+        "correct": true
+      },
+      {
+        "endpoint": "GET /api/statistiques",
+        "type": "latence",
+        "ia": "critique",
+        "attendue": "critique",
+        "correct": true
+      },
+      {
+        "endpoint": "POST /api/emprunts",
+        "type": "erreurs",
+        "ia": "critique",
+        "attendue": "critique",
+        "correct": true
+      }
+    ],
+    "exactitude": 1.0
+  },
+  "goulots": {
+    "reference": [
+      "GET /api/statistiques",
+      "GET /api/recherche",
+      "POST /api/emprunts"
+    ],
+    "ia": [
+      "GET /api/statistiques",
+      "GET /api/recherche",
+      "POST /api/emprunts"
+    ],
+    "vrais_positifs": [
+      "get /api/recherche",
+      "get /api/statistiques",
+      "post /api/emprunts"
+    ],
+    "faux_positifs": [],
+    "faux_negatifs": [],
+    "precision": 1.0,
+    "rappel": 1.0,
+    "f1": 1.0
+  },
+  "chiffres_json": {
+    "details": [
+      {
+        "endpoint": "GET /api/recherche",
+        "metrique": "p95_ms",
+        "champ": "valeur_v1",
+        "valeur_ia": 9,
+        "valeur_reelle": 9.0,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /api/recherche",
+        "metrique": "p95_ms",
+        "champ": "valeur_v2",
+        "valeur_ia": 42,
+        "valeur_reelle": 42.0,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /api/recherche",
+        "metrique": "p95_ms",
+        "champ": "variation_pct",
+        "valeur_ia": 366.7,
+        "valeur_reelle": 366.7,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /api/statistiques",
+        "metrique": "p95_ms",
+        "champ": "valeur_v1",
+        "valeur_ia": 4,
+        "valeur_reelle": 4.0,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /api/statistiques",
+        "metrique": "p95_ms",
+        "champ": "valeur_v2",
+        "valeur_ia": 58,
+        "valeur_reelle": 58.0,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /api/statistiques",
+        "metrique": "p95_ms",
+        "champ": "variation_pct",
+        "valeur_ia": 1350,
+        "valeur_reelle": 1350.0,
+        "correct": true
+      },
+      {
+        "endpoint": "POST /api/emprunts",
+        "metrique": "taux_erreur_pct",
+        "champ": "valeur_v1",
+        "valeur_ia": 0.0,
+        "valeur_reelle": 0.0,
+        "correct": true
+      },
+      {
+        "endpoint": "POST /api/emprunts",
+        "metrique": "taux_erreur_pct",
+        "champ": "valeur_v2",
+        "valeur_ia": 8.9,
+        "valeur_reelle": 8.9,
+        "correct": true
+      },
+      {
+        "endpoint": "POST /api/emprunts",
+        "metrique": "taux_erreur_pct",
+        "champ": "variation_pct",
+        "valeur_ia": 8.9,
+        "valeur_reelle": 8.9,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /api/statistiques",
+        "metrique": "part_temps_pct",
+        "champ": "goulot.valeur",
+        "valeur_ia": 43.2,
+        "valeur_reelle": 43.2,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /api/recherche",
+        "metrique": "part_temps_pct",
+        "champ": "goulot.valeur",
+        "valeur_ia": 32.2,
+        "valeur_reelle": 32.2,
+        "correct": true
+      },
+      {
+        "endpoint": "POST /api/emprunts",
+        "metrique": "taux_erreur_pct",
+        "champ": "goulot.valeur",
+        "valeur_ia": 8.9,
+        "valeur_reelle": 8.9,
+        "correct": true
+      }
+    ],
+    "taux_corrects": 1.0
+  },
+  "causes_a_valider": [
+    {
+      "endpoint": "GET /api/recherche",
+      "type": "latence",
+      "cause_ia": "refonte du module de recherche probablement mal optimisée ou perte de cache",
+      "cause_reelle": "Parcours complet du catalogue en Python au lieu d'un index",
+      "valide_par_etudiant": null
+    },
+    {
+      "endpoint": "GET /api/statistiques",
+      "type": "latence",
+      "cause_ia": "nettoyage du code des statistiques ayant supprimé le cache ou introduit un goulot de base de données",
+      "cause_reelle": "Cache des statistiques supprimé : recalcul à chaque appel",
+      "valide_par_etudiant": null
+    },
+    {
+      "endpoint": "POST /api/emprunts",
+      "type": "erreurs",
+      "cause_ia": "nouvelle gestion des emprunts concurrents provoquant des blocages et des réponses 503",
+      "cause_reelle": "Verrou de base de données trop court : ~8 % d'erreurs 503",
+      "valide_par_etudiant": null
+    }
+  ],
+  "rapport_markdown": {
+    "nombres_verifies": 42,
+    "nombres_introuvables": [],
+    "nombres_calcules_exacts": [
+      "+201 %"
+    ],
+    "seuils_cites": [],
+    "taux_hallucination": 0.0
+  },
+  "cout": {
+    "duree_s": 7.59,
+    "tokens_entree": 6245,
+    "tokens_sortie": 2551,
+    "modele": "openai/gpt-oss-120b",
+    "tentatives_analyste": 1
+  }
+}

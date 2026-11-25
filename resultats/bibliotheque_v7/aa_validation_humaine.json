@@ -1,0 +1,28 @@
+{
+  "validateur": "",
+  "date": "2026-11-25T19:26",
+  "decision_livraison": "non",
+  "conclusions": [
+    {
+      "id": "verdict",
+      "conclusion": "Verdict : INCONCLUSIF",
+      "decision": "❌ rejetée",
+      "commentaire": ""
+    },
+    {
+      "id": "goulot|POST /api/emprunts",
+      "conclusion": "Goulot d'étranglement : POST /api/emprunts",
+      "decision": "❌ rejetée",
+      "commentaire": ""
+    },
+    {
+      "id": "goulot|GET /api/livres",
+      "conclusion": "Goulot d'étranglement : GET /api/livres",
+      "decision": "❌ rejetée",
+      "commentaire": ""
+    }
+  ],
+  "taux_acceptees": 0.0,
+  "relues": 3,
+  "total": 3
+}

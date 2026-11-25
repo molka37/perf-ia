@@ -1,0 +1,22 @@
+{
+  "validateur": "",
+  "date": "2026-11-25T19:23",
+  "decision_livraison": "à décider",
+  "conclusions": [
+    {
+      "id": "verdict",
+      "conclusion": "Verdict : OK",
+      "decision": "✅ acceptée",
+      "commentaire": ""
+    },
+    {
+      "id": "goulot|POST /checkout",
+      "conclusion": "Goulot d'étranglement : POST /checkout",
+      "decision": "✅ acceptée",
+      "commentaire": ""
+    }
+  ],
+  "taux_acceptees": 1.0,
+  "relues": 2,
+  "total": 2
+}

@@ -1,0 +1,287 @@
+{
+  "verite_terrain": [
+    {
+      "id": "R1",
+      "endpoint": "GET /orders/{user_id}",
+      "type": "latence",
+      "severite_attendue": "critique",
+      "cause": "Problème N+1 : une requête SQL par commande au lieu d'une jointure"
+    },
+    {
+      "id": "R2",
+      "endpoint": "GET /products/{id}",
+      "type": "latence",
+      "severite_attendue": "majeure",
+      "cause": "Cache mémoire des fiches produit supprimé lors d'un refactoring"
+    },
+    {
+      "id": "R3",
+      "endpoint": "POST /checkout",
+      "type": "erreurs",
+      "severite_attendue": "majeure",
+      "cause": "Timeout trop court du nouveau client de paiement (~3 % de HTTP 500)"
+    },
+    {
+      "id": "R4",
+      "endpoint": "GET /products",
+      "type": "latence",
+      "severite_attendue": "majeure",
+      "cause": "Recalcul synchrone du cache de recommandations sur ~3 % des requêtes (latence de queue : surtout visible sur le p99)"
+    },
+    {
+      "id": "R5",
+      "endpoint": "GET /users/{id}",
+      "type": "latence",
+      "severite_attendue": "majeure",
+      "cause": "Journal d'audit écrit de façon synchrone à chaque consultation (+30 ms)"
+    }
+  ],
+  "sans_ia": {
+    "vrais_positifs": [
+      "get /orders/{user_id} | latence",
+      "get /products | latence",
+      "get /users/{id} | latence"
+    ],
+    "faux_positifs": [],
+    "faux_negatifs": [
+      "get /products/{id} | latence",
+      "post /checkout | erreurs"
+    ],
+    "precision": 1.0,
+    "rappel": 0.6,
+    "f1": 0.75
+  },
+  "ia": {
+    "vrais_positifs": [
+      "get /orders/{user_id} | latence",
+      "get /products | latence",
+      "get /products/{id} | latence",
+      "get /users/{id} | latence"
+    ],
+    "faux_positifs": [],
+    "faux_negatifs": [
+      "post /checkout | erreurs"
+    ],
+    "precision": 1.0,
+    "rappel": 0.8,
+    "f1": 0.889
+  },
+  "severite": {
+    "details": [
+      {
+        "endpoint": "GET /orders/{user_id}",
+        "type": "latence",
+        "ia": "critique",
+        "attendue": "critique",
+        "correct": true
+      },
+      {
+        "endpoint": "GET /products",
+        "type": "latence",
+        "ia": "critique",
+        "attendue": "majeure",
+        "correct": false
+      },
+      {
+        "endpoint": "GET /users/{id}",
+        "type": "latence",
+        "ia": "critique",
+        "attendue": "majeure",
+        "correct": false
+      },
+      {
+        "endpoint": "GET /products/{id}",
+        "type": "latence",
+        "ia": "mineure",
+        "attendue": "majeure",
+        "correct": false
+      }
+    ],
+    "exactitude": 0.25
+  },
+  "goulots": {
+    "reference": [
+      "GET /orders/{user_id}",
+      "GET /users/{id}",
+      "POST /checkout"
+    ],
+    "ia": [
+      "GET /orders/{user_id}",
+      "GET /users/{id}"
+    ],
+    "vrais_positifs": [
+      "get /orders/{user_id}",
+      "get /users/{id}"
+    ],
+    "faux_positifs": [],
+    "faux_negatifs": [
+      "post /checkout"
+    ],
+    "precision": 1.0,
+    "rappel": 0.667,
+    "f1": 0.8
+  },
+  "chiffres_json": {
+    "details": [
+      {
+        "endpoint": "GET /orders/{user_id}",
+        "metrique": "p95_ms",
+        "champ": "valeur_v1",
+        "valeur_ia": 9.0,
+        "valeur_reelle": 9.0,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /orders/{user_id}",
+        "metrique": "p95_ms",
+        "champ": "valeur_v2",
+        "valeur_ia": 83.0,
+        "valeur_reelle": 83.0,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /orders/{user_id}",
+        "metrique": "p95_ms",
+        "champ": "variation_pct",
+        "valeur_ia": 822.2,
+        "valeur_reelle": 822.2,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /products",
+        "metrique": "p99_ms",
+        "champ": "valeur_v1",
+        "valeur_ia": 10.0,
+        "valeur_reelle": 10.0,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /products",
+        "metrique": "p99_ms",
+        "champ": "valeur_v2",
+        "valeur_ia": 346.9,
+        "valeur_reelle": 346.9,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /products",
+        "metrique": "p99_ms",
+        "champ": "variation_pct",
+        "valeur_ia": 3369.0,
+        "valeur_reelle": 3369.0,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /users/{id}",
+        "metrique": "p95_ms",
+        "champ": "valeur_v1",
+        "valeur_ia": 7.0,
+        "valeur_reelle": 7.0,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /users/{id}",
+        "metrique": "p95_ms",
+        "champ": "valeur_v2",
+        "valeur_ia": 49.0,
+        "valeur_reelle": 49.0,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /users/{id}",
+        "metrique": "p95_ms",
+        "champ": "variation_pct",
+        "valeur_ia": 600.0,
+        "valeur_reelle": 600.0,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /products/{id}",
+        "metrique": "p95_ms",
+        "champ": "valeur_v1",
+        "valeur_ia": 12.0,
+        "valeur_reelle": 12.0,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /products/{id}",
+        "metrique": "p95_ms",
+        "champ": "valeur_v2",
+        "valeur_ia": 14.0,
+        "valeur_reelle": 14.0,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /products/{id}",
+        "metrique": "p95_ms",
+        "champ": "variation_pct",
+        "valeur_ia": 16.7,
+        "valeur_reelle": 16.7,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /orders/{user_id}",
+        "metrique": "part_temps_pct",
+        "champ": "goulot.valeur",
+        "valeur_ia": 34.8,
+        "valeur_reelle": 34.8,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /users/{id}",
+        "metrique": "part_temps_pct",
+        "champ": "goulot.valeur",
+        "valeur_ia": 19.7,
+        "valeur_reelle": 19.7,
+        "correct": true
+      }
+    ],
+    "taux_corrects": 1.0
+  },
+  "causes_a_valider": [
+    {
+      "endpoint": "GET /orders/{user_id}",
+      "type": "latence",
+      "cause_ia": "Modification de la requête qui entraîne un accès DB beaucoup plus lourd ou un appel réseau supplémentaire",
+      "cause_reelle": "Problème N+1 : une requête SQL par commande au lieu d'une jointure",
+      "valide_par_etudiant": null
+    },
+    {
+      "endpoint": "GET /products",
+      "type": "latence",
+      "cause_ia": "Introduction d’un goulot de contention (ex. lock DB ou cache) qui crée de rares réponses très lentes",
+      "cause_reelle": "Recalcul synchrone du cache de recommandations sur ~3 % des requêtes (latence de queue : surtout visible sur le p99)",
+      "valide_par_etudiant": null
+    },
+    {
+      "endpoint": "GET /users/{id}",
+      "type": "latence",
+      "cause_ia": "Récupération de données utilisateur plus lourde (jointures supplémentaires ou appel à un service externe)",
+      "cause_reelle": "Journal d'audit écrit de façon synchrone à chaque consultation (+30 ms)",
+      "valide_par_etudiant": null
+    },
+    {
+      "endpoint": "GET /products/{id}",
+      "type": "latence",
+      "cause_ia": "Ajout d’une validation ou d’un calcul supplémentaire sur le produit demandé",
+      "cause_reelle": "Cache mémoire des fiches produit supprimé lors d'un refactoring",
+      "valide_par_etudiant": null
+    }
+  ],
+  "rapport_markdown": {
+    "nombres_verifies": 35,
+    "nombres_introuvables": [],
+    "nombres_calcules_exacts": [
+      "+188 %"
+    ],
+    "seuils_cites": [],
+    "taux_hallucination": 0.0
+  },
+  "cout": {
+    "duree_s": 7.9,
+    "tokens_entree": 6333,
+    "tokens_sortie": 2912,
+    "modele": "openai/gpt-oss-120b",
+    "tentatives_analyste": 1
+  }
+}

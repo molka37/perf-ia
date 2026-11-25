@@ -1,0 +1,54 @@
+{
+  "verdict": "OK",
+  "resume": "Aucun endpoint ne montre de régression de latence ou d'erreurs statistiquement significative. Le point d'étranglement identifié est le checkout, qui consomme une part disproportionnée du temps total.",
+  "regressions": [],
+  "goulots": [
+    {
+      "endpoint": "POST /checkout",
+      "description": "Consomme 33.3% du temps total (part_temps_pct) et a un p95 de 27 ms, nettement supérieur aux autres endpoints (p95 ≤ 9 ms).",
+      "metrique": "part_temps_pct",
+      "valeur": 33.3
+    }
+  ],
+  "variations_ecartees": [
+    {
+      "endpoint": "GET /categories",
+      "raison": "Variation du p50 de +20 % mais p-value Mann‑Whitney = 0.368 > alpha_corrige, donc bruit."
+    },
+    {
+      "endpoint": "GET /orders/{user_id}",
+      "raison": "Variation du p99 de -1 % non significative (p-value 0.56)."
+    },
+    {
+      "endpoint": "GET /products",
+      "raison": "Baisse du p95 de -12,5 % mais p-value 0.677, donc pas de régression."
+    },
+    {
+      "endpoint": "GET /products/{id}",
+      "raison": "Légère baisse du p99 de -7,1 % non significative (p-value 0.407)."
+    },
+    {
+      "endpoint": "GET /search",
+      "raison": "Baisse du p95 de -12,5 % mais p-value 0.91, donc bruit."
+    },
+    {
+      "endpoint": "GET /users/{id}",
+      "raison": "Aucune variation notable."
+    },
+    {
+      "endpoint": "POST /checkout",
+      "raison": "Légère hausse du p99 (+5,6 %) non significative (p-value Mann‑Whitney 0.793) et test de queue non significatif."
+    }
+  ],
+  "recommandations": [
+    "Surveiller le temps de réponse du endpoint POST /checkout et envisager optimisation (caching, requêtes DB).",
+    "Réaliser un nouveau test de charge pour confirmer l'absence de régression globale."
+  ],
+  "_meta": {
+    "modele": "openai/gpt-oss-120b",
+    "fournisseur": "openai",
+    "tentatives": 1,
+    "version_prompts": "v7",
+    "ajouts_garde_fou": []
+  }
+}

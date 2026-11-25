@@ -1,0 +1,63 @@
+{
+  "detecteur": "règle statistique (sans IA)",
+  "seuils": {
+    "alpha": 0.01,
+    "latence_p95_pct": 10.0,
+    "latence_p99_pct": 25.0,
+    "latence_min_ms": 5.0,
+    "erreurs_min_points": 0.5,
+    "goulot_part_facteur": 1.5,
+    "goulot_p95_facteur": 2.0,
+    "goulot_erreurs_pct": 1.0
+  },
+  "alpha_corrige": 0.0016666666666666668,
+  "regressions": [
+    {
+      "endpoint": "GET /api/recherche",
+      "type": "latence",
+      "severite": "critique"
+    },
+    {
+      "endpoint": "GET /api/statistiques",
+      "type": "latence",
+      "severite": "critique"
+    },
+    {
+      "endpoint": "POST /api/emprunts",
+      "type": "erreurs",
+      "severite": "critique"
+    }
+  ],
+  "verdict": "REGRESSION",
+  "goulots": [
+    {
+      "endpoint": "GET /api/statistiques",
+      "raisons": [
+        "consomme 43.2 % du temps total (seuil 25.0 %)",
+        "p95 58.0 ms, >= 2 x le p95 médian (10.5 ms)"
+      ],
+      "part_temps_pct": 43.2,
+      "p95_ms": 58.0,
+      "taux_erreur_pct": 0.0
+    },
+    {
+      "endpoint": "GET /api/recherche",
+      "raisons": [
+        "consomme 32.2 % du temps total (seuil 25.0 %)",
+        "p95 42.0 ms, >= 2 x le p95 médian (10.5 ms)"
+      ],
+      "part_temps_pct": 32.2,
+      "p95_ms": 42.0,
+      "taux_erreur_pct": 0.0
+    },
+    {
+      "endpoint": "POST /api/emprunts",
+      "raisons": [
+        "8.9 % d'erreurs"
+      ],
+      "part_temps_pct": 8.0,
+      "p95_ms": 12.0,
+      "taux_erreur_pct": 8.9
+    }
+  ]
+}

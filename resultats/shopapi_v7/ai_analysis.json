@@ -1,0 +1,93 @@
+{
+  "verdict": "REGRESSION",
+  "resume": "Plusieurs endpoints montrent des ralentissements significatifs et/ou une augmentation de la queue lente, notamment GET /orders/{user_id}, GET /products et GET /users/{id}. Les p‑values de Mann‑Whitney ou de Fisher sont bien en dessous du seuil corrigé, confirmant des régressions réelles.",
+  "regressions": [
+    {
+      "endpoint": "GET /orders/{user_id}",
+      "type": "latence",
+      "metrique": "p95_ms",
+      "valeur_v1": 9.0,
+      "valeur_v2": 83.0,
+      "variation_pct": 822.2,
+      "severite": "critique",
+      "preuve": "p95 passe de 9 ms à 83 ms (+822 %); Mann‑Whitney p‑value = 2.18e-123 < 0.00143",
+      "cause_probable": "Modification de la requête qui entraîne un accès DB beaucoup plus lourd ou un appel réseau supplémentaire",
+      "confiance": 0.96
+    },
+    {
+      "endpoint": "GET /products",
+      "type": "latence",
+      "metrique": "p99_ms",
+      "valeur_v1": 10.0,
+      "valeur_v2": 346.9,
+      "variation_pct": 3369.0,
+      "severite": "critique",
+      "preuve": "p99 augmente de +3369 % (+336.9 ms) et le test de queue donne Fisher p‑value = 4.02e-07 < 0.00143",
+      "cause_probable": "Introduction d’un goulot de contention (ex. lock DB ou cache) qui crée de rares réponses très lentes",
+      "confiance": 0.92
+    },
+    {
+      "endpoint": "GET /users/{id}",
+      "type": "latence",
+      "metrique": "p95_ms",
+      "valeur_v1": 7.0,
+      "valeur_v2": 49.0,
+      "variation_pct": 600.0,
+      "severite": "critique",
+      "preuve": "p95 passe de 7 ms à 49 ms (+600 %); Mann‑Whitney p‑value = 3.59e-124 < 0.00143",
+      "cause_probable": "Récupération de données utilisateur plus lourde (jointures supplémentaires ou appel à un service externe)",
+      "confiance": 0.94
+    },
+    {
+      "endpoint": "GET /products/{id}",
+      "type": "latence",
+      "metrique": "p95_ms",
+      "valeur_v1": 12.0,
+      "valeur_v2": 14.0,
+      "variation_pct": 16.7,
+      "severite": "mineure",
+      "preuve": "p95 augmente de 12 ms à 14 ms (+16.7 %); Mann‑Whitney p‑value = 5.11e-130 < 0.00143",
+      "cause_probable": "Ajout d’une validation ou d’un calcul supplémentaire sur le produit demandé",
+      "confiance": 0.88
+    }
+  ],
+  "goulots": [
+    {
+      "endpoint": "GET /orders/{user_id}",
+      "description": "part_temps_pct = 34.8 % (v2) et p95 = 83 ms, bien au‑dessus des autres endpoints",
+      "metrique": "part_temps_pct",
+      "valeur": 34.8
+    },
+    {
+      "endpoint": "GET /users/{id}",
+      "description": "part_temps_pct = 19.7 % (v2) avec p95 = 49 ms, contribution importante au temps total",
+      "metrique": "part_temps_pct",
+      "valeur": 19.7
+    }
+  ],
+  "variations_ecartees": [
+    {
+      "endpoint": "GET /categories",
+      "raison": "Aucune différence statistiquement significative (p‑value 0.128) et aucune hausse de queue"
+    },
+    {
+      "endpoint": "GET /search",
+      "raison": "Variations faibles et non significatives (p‑value 0.651), p99 stable"
+    },
+    {
+      "endpoint": "POST /checkout",
+      "raison": "Légère hausse du taux d’erreur (1.91 pts) mais Fisher p‑value = 0.0082 > 0.00143, latence non significative"
+    }
+  ],
+  "recommandations": [
+    "Analyser les requêtes SQL ou les appels externes des endpoints GET /orders/{user_id}, GET /users/{id} et GET /products/{id} pour identifier les nouvelles charges.",
+    "Investiguer la cause de la queue lente sur GET /products (verrouillage, contention de cache ou problème de pagination)."
+  ],
+  "_meta": {
+    "modele": "openai/gpt-oss-120b",
+    "fournisseur": "openai",
+    "tentatives": 1,
+    "version_prompts": "v7",
+    "ajouts_garde_fou": []
+  }
+}

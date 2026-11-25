@@ -1,0 +1,76 @@
+{
+  "validateur": "",
+  "date": "2026-11-25T19:23",
+  "decision_livraison": "non",
+  "conclusions": [
+    {
+      "id": "verdict",
+      "conclusion": "Verdict : REGRESSION",
+      "decision": "✅ acceptée",
+      "commentaire": ""
+    },
+    {
+      "id": "regression|GET /orders/{user_id}|latence",
+      "conclusion": "Régression (latence, critique) : GET /orders/{user_id}",
+      "decision": "✅ acceptée",
+      "commentaire": ""
+    },
+    {
+      "id": "cause|GET /orders/{user_id}|latence",
+      "conclusion": "Cause probable (GET /orders/{user_id}) : Modification de la requête qui entraîne un accès DB beaucoup plus lourd ou un appel réseau supplémentaire",
+      "decision": "✅ acceptée",
+      "commentaire": ""
+    },
+    {
+      "id": "regression|GET /products|latence",
+      "conclusion": "Régression (latence, critique) : GET /products",
+      "decision": "✅ acceptée",
+      "commentaire": ""
+    },
+    {
+      "id": "cause|GET /products|latence",
+      "conclusion": "Cause probable (GET /products) : Introduction d’un goulot de contention (ex. lock DB ou cache) qui crée de rares réponses très lentes",
+      "decision": "✅ acceptée",
+      "commentaire": ""
+    },
+    {
+      "id": "regression|GET /users/{id}|latence",
+      "conclusion": "Régression (latence, critique) : GET /users/{id}",
+      "decision": "✅ acceptée",
+      "commentaire": ""
+    },
+    {
+      "id": "cause|GET /users/{id}|latence",
+      "conclusion": "Cause probable (GET /users/{id}) : Récupération de données utilisateur plus lourde (jointures supplémentaires ou appel à un service externe)",
+      "decision": "❌ rejetée",
+      "commentaire": ""
+    },
+    {
+      "id": "regression|GET /products/{id}|latence",
+      "conclusion": "Régression (latence, mineure) : GET /products/{id}",
+      "decision": "✅ acceptée",
+      "commentaire": ""
+    },
+    {
+      "id": "cause|GET /products/{id}|latence",
+      "conclusion": "Cause probable (GET /products/{id}) : Ajout d’une validation ou d’un calcul supplémentaire sur le produit demandé",
+      "decision": "❌ rejetée",
+      "commentaire": ""
+    },
+    {
+      "id": "goulot|GET /orders/{user_id}",
+      "conclusion": "Goulot d'étranglement : GET /orders/{user_id}",
+      "decision": "✅ acceptée",
+      "commentaire": ""
+    },
+    {
+      "id": "goulot|GET /users/{id}",
+      "conclusion": "Goulot d'étranglement : GET /users/{id}",
+      "decision": "✅ acceptée",
+      "commentaire": ""
+    }
+  ],
+  "taux_acceptees": 0.818,
+  "relues": 11,
+  "total": 11
+}

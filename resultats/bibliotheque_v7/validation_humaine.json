@@ -1,0 +1,70 @@
+{
+  "validateur": "",
+  "date": "2026-11-25T19:26",
+  "decision_livraison": "non",
+  "conclusions": [
+    {
+      "id": "verdict",
+      "conclusion": "Verdict : REGRESSION",
+      "decision": "✅ acceptée",
+      "commentaire": ""
+    },
+    {
+      "id": "regression|GET /api/recherche|latence",
+      "conclusion": "Régression (latence, critique) : GET /api/recherche",
+      "decision": "✅ acceptée",
+      "commentaire": ""
+    },
+    {
+      "id": "cause|GET /api/recherche|latence",
+      "conclusion": "Cause probable (GET /api/recherche) : refonte du module de recherche probablement mal optimisée ou perte de cache",
+      "decision": "✅ acceptée",
+      "commentaire": ""
+    },
+    {
+      "id": "regression|GET /api/statistiques|latence",
+      "conclusion": "Régression (latence, critique) : GET /api/statistiques",
+      "decision": "✅ acceptée",
+      "commentaire": ""
+    },
+    {
+      "id": "cause|GET /api/statistiques|latence",
+      "conclusion": "Cause probable (GET /api/statistiques) : nettoyage du code des statistiques ayant supprimé le cache ou introduit un goulot de base de données",
+      "decision": "✅ acceptée",
+      "commentaire": ""
+    },
+    {
+      "id": "regression|POST /api/emprunts|erreurs",
+      "conclusion": "Régression (erreurs, critique) : POST /api/emprunts",
+      "decision": "✅ acceptée",
+      "commentaire": ""
+    },
+    {
+      "id": "cause|POST /api/emprunts|erreurs",
+      "conclusion": "Cause probable (POST /api/emprunts) : nouvelle gestion des emprunts concurrents provoquant des blocages et des réponses 503",
+      "decision": "✅ acceptée",
+      "commentaire": ""
+    },
+    {
+      "id": "goulot|GET /api/statistiques",
+      "conclusion": "Goulot d'étranglement : GET /api/statistiques",
+      "decision": "✅ acceptée",
+      "commentaire": ""
+    },
+    {
+      "id": "goulot|GET /api/recherche",
+      "conclusion": "Goulot d'étranglement : GET /api/recherche",
+      "decision": "✅ acceptée",
+      "commentaire": ""
+    },
+    {
+      "id": "goulot|POST /api/emprunts",
+      "conclusion": "Goulot d'étranglement : POST /api/emprunts",
+      "decision": "✅ acceptée",
+      "commentaire": ""
+    }
+  ],
+  "taux_acceptees": 1.0,
+  "relues": 10,
+  "total": 10
+}
