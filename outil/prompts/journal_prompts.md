@@ -368,6 +368,29 @@ commits : documentation → OK, commit lent → REGRESSION sur `/users/{id}` uni
 - **Reste** : `GET /auth/login` en v1 → v2 (p95 +13 ms) est un effet collatéral réel de la
   régression N+1 (serveur de développement partagé), compté comme fausse alerte par la vérité terrain.
 
+## Entrée 12 : taille d'effet, médiane, petits échantillons, endpoints non comparés
+
+- **Constat** : avec des centaines de requêtes, Mann-Whitney est « significatif » pour du simple
+  bruit de machine. Exemples : A/A Bibliothèque, 6 endpoints sur 6 avec p < 0,003 ; A/A Flaskr,
+  `GET /auth/login` avec p = 4e-07. Sur toutes les mesures disponibles, le delta de Cliff (déjà
+  calculé mais inutilisé) sépare nettement les deux cas : bruit entre 0,09 et 0,16, vraies
+  régressions entre 0,65 et 1,0.
+- **Corrections (règle et prompt alignés)** :
+  - Mann-Whitney n'est retenu que si `cliffs_delta >= 0,33` (effet « moyen »). Le test de queue
+    n'est pas concerné.
+  - Grâce à ce filtre, la règle accepte aussi un ralentissement de la MÉDIANE (p50 +10 % et +5 ms),
+    ce qui couvre R2 de ShopAPI. Le garde-fou la rattrape désormais si l'IA l'oublie, ce qui est
+    arrivé une fois pendant la vérification.
+  - Moins de 30 requêtes dans une version : endpoint marqué `echantillon_insuffisant`, pas de
+    conclusion sur sa latence ni sur un goulot (le test de Fisher sur les erreurs reste appliqué).
+  - Les endpoints mesurés dans une seule version sont listés (`endpoints_non_compares`) au lieu
+    d'être ignorés sans le dire.
+- **Résultats (règle sans IA, v1 → v2)** : Flaskr, précision 75 → 100 % ; ShopAPI, rappel
+  60 → 80 % ; Bibliothèque, 100 % ; Bakerydemo, inchangé. Les 4 tests A/A restent sans fausse
+  alerte. Avec l'IA : Flaskr 100 % / 100 % (au lieu de 75 % / 100 %), ShopAPI 80 % (inchangé).
+- **Reste** : l'IA ne cite pas toujours les endpoints non comparés dans son résumé, malgré la
+  consigne.
+
 ## Synthèse
 
 | Version | Problème corrigé | Effet de bord découvert |

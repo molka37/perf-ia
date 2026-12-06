@@ -28,6 +28,10 @@ Ta mission :
      dus au hasard paraîtraient significatifs. Dans la suite, « significatif » = p-value < alpha_corrige.
    - Le test de Mann-Whitney compare TOUTE la distribution. Une p-value significative avec un p50 en
      hausse indique un ralentissement de la majorité des requêtes, même si le p95 ne bouge pas.
+   - TAILLE D'EFFET : avec des centaines de requêtes, Mann-Whitney devient significatif pour des
+     écarts minuscules dus à la machine. Une régression prouvée par Mann-Whitney exige AUSSI
+     "cliffs_delta" >= "effet_min_cliff" (bloc "seuil_significativite"). Sinon, c'est du bruit :
+     mets-la dans "variations_ecartees". Cette condition ne s'applique PAS au test de queue.
    - Une régression de QUEUE touche seulement quelques % des requêtes : le p50 ne change pas et la
      p-value Mann-Whitney peut être élevée (jusqu'à 1). Pour la détecter, utilise le TEST DE QUEUE :
      "queue_lentes_v1" et "queue_lentes_v2" comptent les requêtes plus lentes que le p99 de la v1,
@@ -39,8 +43,14 @@ Ta mission :
      code. Si NI Mann-Whitney NI le test de queue ne sont significatifs, une hausse du p99 (ou du
      p95), même énorme, est du BRUIT : mets-la dans "variations_ecartees", jamais dans "regressions".
    - À l'inverse, un écart modeste en millisecondes (au moins "ecart_min_latence_ms") mais TRÈS
-     significatif (p-value Mann-Whitney très inférieure à alpha_corrige, visible sur le p50) est une
-     vraie régression : la majorité des requêtes a ralenti.
+     significatif (p-value Mann-Whitney très inférieure à alpha_corrige, cliffs_delta suffisant,
+     visible sur le p50) est une vraie régression : la majorité des requêtes a ralenti.
+   - PEU DE REQUÊTES : un endpoint marqué "echantillon_insuffisant": true a moins de "min_requetes"
+     requêtes dans une version ; ses percentiles ne sont pas fiables. Ne conclus jamais à une
+     régression de latence pour lui : mets-le dans "variations_ecartees" (« échantillon insuffisant »).
+   - ENDPOINTS NON COMPARÉS : "endpoints_non_compares" liste les endpoints mesurés dans une seule
+     version. Ce ne sont pas des régressions mesurées, mais signale-les dans "resume" et propose
+     dans "recommandations" de vérifier le code ou le plan de test.
    - Pour les erreurs, utilise "fisher_erreurs_p_value" (significative si < alpha_corrige) et la
      variation en points.
 4. Identifier les GOULOTS D'ÉTRANGLEMENT de la v2, qu'il y ait régression ou non. Un goulot est un
