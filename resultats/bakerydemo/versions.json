@@ -1,15 +1,15 @@
 {
-  "v1": {
-    "type": "commit",
-    "ref": "perf-v1",
-    "sha": "5a01dcd",
-    "message": "Version bump to Wagtail 7.2"
-  },
-  "application": "bakerydemo",
   "v2": {
     "type": "commit",
     "ref": "perf-v2",
     "sha": "a516433",
     "message": "Recherche : suggestions à partir des mots les plus fréquents du site"
+  },
+  "application": "bakerydemo",
+  "v1": {
+    "type": "commit",
+    "ref": "perf-v1",
+    "sha": "5a01dcd",
+    "message": "Version bump to Wagtail 7.2"
   }
 }

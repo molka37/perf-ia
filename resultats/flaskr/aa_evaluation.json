@@ -1,0 +1,133 @@
+{
+  "verite_terrain": [],
+  "sans_ia": {
+    "vrais_positifs": [],
+    "faux_positifs": [],
+    "faux_negatifs": [],
+    "precision": 1.0,
+    "rappel": 1.0,
+    "f1": 1.0
+  },
+  "ia": {
+    "vrais_positifs": [],
+    "faux_positifs": [
+      "get / (accueil) | latence",
+      "get /auth/login | latence"
+    ],
+    "faux_negatifs": [],
+    "precision": 0.0,
+    "rappel": 1.0,
+    "f1": 0.0
+  },
+  "severite": {
+    "details": [],
+    "exactitude": null
+  },
+  "goulots": {
+    "reference": [
+      "GET / (accueil)"
+    ],
+    "ia": [
+      "GET / (accueil)"
+    ],
+    "vrais_positifs": [
+      "get / (accueil)"
+    ],
+    "faux_positifs": [],
+    "faux_negatifs": [],
+    "precision": 1.0,
+    "rappel": 1.0,
+    "f1": 1.0
+  },
+  "chiffres_json": {
+    "details": [
+      {
+        "endpoint": "GET / (accueil)",
+        "metrique": "p50_ms",
+        "champ": "valeur_v1",
+        "valeur_ia": 2.0,
+        "valeur_reelle": 2.0,
+        "correct": true
+      },
+      {
+        "endpoint": "GET / (accueil)",
+        "metrique": "p50_ms",
+        "champ": "valeur_v2",
+        "valeur_ia": 3.0,
+        "valeur_reelle": 3.0,
+        "correct": true
+      },
+      {
+        "endpoint": "GET / (accueil)",
+        "metrique": "p50_ms",
+        "champ": "variation_pct",
+        "valeur_ia": 50.0,
+        "valeur_reelle": 50.0,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /auth/login",
+        "metrique": "p95_ms",
+        "champ": "valeur_v1",
+        "valeur_ia": 3.0,
+        "valeur_reelle": 3.0,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /auth/login",
+        "metrique": "p95_ms",
+        "champ": "valeur_v2",
+        "valeur_ia": 3.6,
+        "valeur_reelle": 3.6,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /auth/login",
+        "metrique": "p95_ms",
+        "champ": "variation_pct",
+        "valeur_ia": 20.0,
+        "valeur_reelle": 20.0,
+        "correct": true
+      },
+      {
+        "endpoint": "GET / (accueil)",
+        "metrique": "part_temps_pct",
+        "champ": "goulot.valeur",
+        "valeur_ia": 57.1,
+        "valeur_reelle": 57.1,
+        "correct": true
+      }
+    ],
+    "taux_corrects": 1.0
+  },
+  "causes_a_valider": [
+    {
+      "endpoint": "GET / (accueil)",
+      "type": "latence",
+      "cause_ia": "Possibilité d'une contention accrue sur les ressources serveur (ex. verrous, pool de connexions) lors du rendu de la page d'accueil.",
+      "cause_reelle": "(pas une vraie régression)",
+      "valide_par_etudiant": null
+    },
+    {
+      "endpoint": "GET /auth/login",
+      "type": "latence",
+      "cause_ia": "Modification récente du processus d'authentification (ex. appel supplémentaire à la base de données ou à un service externe) qui ralentit quelques requêtes.",
+      "cause_reelle": "(pas une vraie régression)",
+      "valide_par_etudiant": null
+    }
+  ],
+  "rapport_markdown": {
+    "nombres_verifies": 22,
+    "nombres_introuvables": [],
+    "nombres_calcules_exacts": [],
+    "seuils_cites": [],
+    "taux_hallucination": 0.0
+  },
+  "cout": {
+    "duree_s": 6.53,
+    "tokens_entree": 4643,
+    "tokens_sortie": 2138,
+    "modele": "openai/gpt-oss-120b",
+    "tentatives_analyste": 1
+  }
+}

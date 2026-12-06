@@ -1,12 +1,72 @@
 {
-  "verdict": "OK",
-  "resume": "Toutes les métriques (p50, p95, p99, moyenne) et le taux d'erreur sont en amélioration ou stables entre v1 et v2. Aucun endpoint ne montre de régression statistiquement significative selon le seuil corrigé de 0.001.",
+  "verdict": "INCONCLUSIF",
+  "resume": "Toutes les requêtes montrent une forte hausse de latence sans preuve statistique de régression, ce qui suggère une dégradation générale probablement due à l'environnement de test. Aucun endpoint ne présente de régression significative isolée. Les endpoints /blog, /breads/{pain} et /search/?q= restent les plus lourds en temps de réponse.",
   "regressions": [],
-  "goulots": [],
-  "variations_ecartees": [],
+  "goulots": [
+    {
+      "endpoint": "GET /blog/",
+      "description": "part_temps_pct = 18.2% et p95_ms = 150.8 (↑1060% vs v1)",
+      "metrique": "part_temps_pct",
+      "valeur": 18.2
+    },
+    {
+      "endpoint": "GET /breads/{pain}/",
+      "description": "part_temps_pct = 17.0% et p95_ms = 206.6 (↑1277% vs v1)",
+      "metrique": "part_temps_pct",
+      "valeur": 17.0
+    },
+    {
+      "endpoint": "GET /search/?q=",
+      "description": "part_temps_pct = 18.0% et p95_ms = 168.2 (↑1301% vs v1)",
+      "metrique": "part_temps_pct",
+      "valeur": 18.0
+    }
+  ],
+  "variations_ecartees": [
+    {
+      "endpoint": "GET / (accueil)",
+      "raison": "dégradation générale, environnement suspect"
+    },
+    {
+      "endpoint": "GET /api/v2/images/",
+      "raison": "dégradation générale, environnement suspect"
+    },
+    {
+      "endpoint": "GET /api/v2/pages/ (blog)",
+      "raison": "dégradation générale, environnement suspect"
+    },
+    {
+      "endpoint": "GET /blog/",
+      "raison": "dégradation générale, environnement suspect"
+    },
+    {
+      "endpoint": "GET /blog/{article}/",
+      "raison": "dégradation générale, environnement suspect"
+    },
+    {
+      "endpoint": "GET /breads/",
+      "raison": "dégradation générale, environnement suspect"
+    },
+    {
+      "endpoint": "GET /breads/{pain}/",
+      "raison": "dégradation générale, environnement suspect"
+    },
+    {
+      "endpoint": "GET /locations/",
+      "raison": "dégradation générale, environnement suspect"
+    },
+    {
+      "endpoint": "GET /locations/{boulangerie}/",
+      "raison": "dégradation générale, environnement suspect"
+    },
+    {
+      "endpoint": "GET /search/?q=",
+      "raison": "dégradation générale, environnement suspect"
+    }
+  ],
   "recommandations": [
-    "Conserver les optimisations introduites dans v2.",
-    "Réaliser un nouveau test de charge sur un environnement contrôlé pour confirmer la stabilité des améliorations."
+    "Relancer le test de charge dans un environnement contrôlé pour éliminer les effets de charge externe.",
+    "Vérifier la configuration du serveur (waitress) et la disponibilité des ressources système pendant le test."
   ],
   "_meta": {
     "modele": "openai/gpt-oss-120b",

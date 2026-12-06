@@ -61,52 +61,72 @@
   },
   "goulots": {
     "reference": [
+      "GET /blog/",
       "GET /search/?q=",
+      "GET /breads/{pain}/",
+      "GET /locations/{boulangerie}/"
+    ],
+    "ia": [
       "GET /blog/",
       "GET /breads/{pain}/",
-      "GET /breads/",
-      "GET / (accueil)",
-      "GET /locations/",
-      "GET /blog/{article}/",
-      "GET /locations/{boulangerie}/",
-      "GET /api/v2/pages/ (blog)",
-      "GET /api/v2/images/"
+      "GET /search/?q="
     ],
-    "ia": [],
-    "vrais_positifs": [],
-    "faux_positifs": [],
-    "faux_negatifs": [
-      "get / (accueil)",
-      "get /api/v2/images/",
-      "get /api/v2/pages/ (blog)",
+    "vrais_positifs": [
       "get /blog/",
-      "get /blog/{article}/",
-      "get /breads/",
       "get /breads/{pain}/",
-      "get /locations/",
-      "get /locations/{boulangerie}/",
       "get /search/?q="
     ],
-    "precision": 0.0,
-    "rappel": 0.0,
-    "f1": 0.0
+    "faux_positifs": [],
+    "faux_negatifs": [
+      "get /locations/{boulangerie}/"
+    ],
+    "precision": 1.0,
+    "rappel": 0.75,
+    "f1": 0.857
   },
   "chiffres_json": {
-    "details": [],
-    "taux_corrects": null
+    "details": [
+      {
+        "endpoint": "GET /blog/",
+        "metrique": "part_temps_pct",
+        "champ": "goulot.valeur",
+        "valeur_ia": 18.2,
+        "valeur_reelle": 18.2,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /breads/{pain}/",
+        "metrique": "part_temps_pct",
+        "champ": "goulot.valeur",
+        "valeur_ia": 17.0,
+        "valeur_reelle": 17.0,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /search/?q=",
+        "metrique": "part_temps_pct",
+        "champ": "goulot.valeur",
+        "valeur_ia": 18.0,
+        "valeur_reelle": 18.0,
+        "correct": true
+      }
+    ],
+    "taux_corrects": 1.0
   },
   "causes_a_valider": [],
   "rapport_markdown": {
-    "nombres_verifies": 11,
+    "nombres_verifies": 18,
     "nombres_introuvables": [],
-    "nombres_calcules_exacts": [],
+    "nombres_calcules_exacts": [
+      "+581 %"
+    ],
     "seuils_cites": [],
     "taux_hallucination": 0.0
   },
   "cout": {
-    "duree_s": 2.68,
-    "tokens_entree": 6936,
-    "tokens_sortie": 693,
+    "duree_s": 4.73,
+    "tokens_entree": 7802,
+    "tokens_sortie": 1882,
     "modele": "openai/gpt-oss-120b",
     "tentatives_analyste": 1
   }

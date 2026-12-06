@@ -1,0 +1,15 @@
+{
+  "v1": {
+    "type": "commit",
+    "ref": "HEAD~1",
+    "sha": "d04a0c15",
+    "message": "fix example typo"
+  },
+  "application": "flaskr",
+  "v2": {
+    "type": "commit",
+    "ref": "HEAD",
+    "sha": "49943b5a",
+    "message": "add `versionchanged` for ctx signature change (#6176)"
+  }
+}

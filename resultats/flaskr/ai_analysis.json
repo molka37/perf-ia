@@ -1,0 +1,54 @@
+{
+  "verdict": "REGRESSION",
+  "resume": "Deux endpoints montrent une hausse significative du p95 (25 % et 33 %) avec des p‑values bien inférieures au seuil corrigé, indiquant une régression de latence. Aucun problème d’erreur n’est détecté.",
+  "regressions": [
+    {
+      "endpoint": "GET / (accueil)",
+      "type": "latence",
+      "metrique": "p95_ms",
+      "valeur_v1": 4,
+      "valeur_v2": 5,
+      "variation_pct": 25.0,
+      "severite": "majeure",
+      "preuve": "p95 passe de 4 ms à 5 ms (+25 %), Mann‑Whitney p‑value = 2.39e-08 < 0.00333 (significatif)",
+      "cause_probable": "hypothèse : modification du traitement de la page d’accueil (ex. ajout de logique ou de middleware) ralentissant la majorité des requêtes",
+      "confiance": 0.9
+    },
+    {
+      "endpoint": "GET /auth/login",
+      "type": "latence",
+      "metrique": "p95_ms",
+      "valeur_v1": 3,
+      "valeur_v2": 4,
+      "variation_pct": 33.3,
+      "severite": "majeure",
+      "preuve": "p95 passe de 3 ms à 4 ms (+33,3 %), Mann‑Whitney p‑value = 1.27e-05 < 0.00333 (significatif)",
+      "cause_probable": "hypothèse : changement dans la validation ou la génération du token d’authentification augmentant le temps de traitement",
+      "confiance": 0.9
+    }
+  ],
+  "goulots": [
+    {
+      "endpoint": "GET / (accueil)",
+      "description": "Consomme 56,9 % du temps cumulé et possède le p95 le plus élevé (5 ms) parmi les endpoints",
+      "metrique": "part_temps_pct",
+      "valeur": 56.9
+    }
+  ],
+  "variations_ecartees": [
+    {
+      "endpoint": "GET /auth/register",
+      "raison": "Aucune hausse significative de latence (p95 stable) et aucune augmentation d’erreurs ; variations faibles considérées comme bruit"
+    }
+  ],
+  "recommandations": [
+    "Analyser le code de la page d’accueil et du login pour identifier les ajouts récents (ex. middleware, logs, appels DB).",
+    "Rerun le test dans un environnement contrôlé pour exclure une éventuelle dégradation globale du système."
+  ],
+  "_meta": {
+    "modele": "openai/gpt-oss-120b",
+    "fournisseur": "openai",
+    "tentatives": 1,
+    "ajouts_garde_fou": []
+  }
+}

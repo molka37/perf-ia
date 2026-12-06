@@ -1,0 +1,207 @@
+{
+  "meta": {
+    "fichier_v1": "C:\\Users\\damma\\Desktop\\perf-ia\\resultats\\flaskr\\v1.jtl",
+    "fichier_v2": "C:\\Users\\damma\\Desktop\\perf-ia\\resultats\\flaskr\\v1_bis.jtl",
+    "chauffe_ignoree_s": 5.0,
+    "unite": "millisecondes ; variations en % de v1 vers v2"
+  },
+  "global": {
+    "v1": {
+      "requetes": 3588,
+      "moyenne_ms": 2.2,
+      "p50_ms": 2.0,
+      "p90_ms": 3.0,
+      "p95_ms": 4.0,
+      "p99_ms": 5.0,
+      "max_ms": 10,
+      "temps_cumule_ms": 7936,
+      "debit_rps": 65.45,
+      "taux_erreur_pct": 0.0,
+      "erreurs": 0,
+      "codes_erreur": {}
+    },
+    "v2": {
+      "requetes": 238,
+      "moyenne_ms": 2.5,
+      "p50_ms": 2.0,
+      "p90_ms": 3.4,
+      "p95_ms": 4.0,
+      "p99_ms": 5.0,
+      "max_ms": 7,
+      "temps_cumule_ms": 599,
+      "debit_rps": 63.77,
+      "taux_erreur_pct": 0.42,
+      "erreurs": 1,
+      "codes_erreur": {
+        "200": 1
+      }
+    },
+    "variation_pct": {
+      "p95": 0.0,
+      "debit": -2.6
+    },
+    "variation_erreurs_points": 0.42
+  },
+  "endpoints": [
+    {
+      "endpoint": "GET / (accueil)",
+      "v1": {
+        "requetes": 1808,
+        "moyenne_ms": 2.5,
+        "p50_ms": 2.0,
+        "p90_ms": 4.0,
+        "p95_ms": 4.0,
+        "p99_ms": 6.0,
+        "max_ms": 10,
+        "temps_cumule_ms": 4479,
+        "debit_rps": 32.98,
+        "taux_erreur_pct": 0.0,
+        "erreurs": 0,
+        "codes_erreur": {},
+        "part_temps_pct": 56.4
+      },
+      "v2": {
+        "requetes": 124,
+        "moyenne_ms": 2.8,
+        "p50_ms": 3.0,
+        "p90_ms": 4.0,
+        "p95_ms": 4.0,
+        "p99_ms": 4.8,
+        "max_ms": 5,
+        "temps_cumule_ms": 342,
+        "debit_rps": 33.32,
+        "taux_erreur_pct": 0.81,
+        "erreurs": 1,
+        "codes_erreur": {
+          "200": 1
+        },
+        "part_temps_pct": 57.1
+      },
+      "variation_pct": {
+        "moyenne": 12.0,
+        "p50": 50.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": -20.0,
+        "debit": 1.0
+      },
+      "variation_erreurs_points": 0.81,
+      "tests_statistiques": {
+        "mann_whitney_p_value": 7.56e-07,
+        "cliffs_delta": 0.236,
+        "fisher_erreurs_p_value": 0.0642,
+        "queue_seuil_ms": 6.0,
+        "queue_lentes_v1": 15,
+        "queue_lentes_v2": 0,
+        "queue_fisher_p_value": 1.0
+      }
+    },
+    {
+      "endpoint": "GET /auth/login",
+      "v1": {
+        "requetes": 905,
+        "moyenne_ms": 1.9,
+        "p50_ms": 2.0,
+        "p90_ms": 3.0,
+        "p95_ms": 3.0,
+        "p99_ms": 5.0,
+        "max_ms": 7,
+        "temps_cumule_ms": 1760,
+        "debit_rps": 16.53,
+        "taux_erreur_pct": 0.0,
+        "erreurs": 0,
+        "codes_erreur": {},
+        "part_temps_pct": 22.2
+      },
+      "v2": {
+        "requetes": 48,
+        "moyenne_ms": 2.4,
+        "p50_ms": 2.0,
+        "p90_ms": 3.0,
+        "p95_ms": 3.6,
+        "p99_ms": 7.0,
+        "max_ms": 7,
+        "temps_cumule_ms": 113,
+        "debit_rps": 13.11,
+        "taux_erreur_pct": 0.0,
+        "erreurs": 0,
+        "codes_erreur": {},
+        "part_temps_pct": 18.9
+      },
+      "variation_pct": {
+        "moyenne": 26.3,
+        "p50": 0.0,
+        "p90": 0.0,
+        "p95": 20.0,
+        "p99": 40.0,
+        "debit": -20.7
+      },
+      "variation_erreurs_points": 0.0,
+      "tests_statistiques": {
+        "mann_whitney_p_value": 0.00153,
+        "cliffs_delta": 0.229,
+        "fisher_erreurs_p_value": 1.0,
+        "queue_seuil_ms": 5.0,
+        "queue_lentes_v1": 6,
+        "queue_lentes_v2": 2,
+        "queue_fisher_p_value": 0.0573
+      }
+    },
+    {
+      "endpoint": "GET /auth/register",
+      "v1": {
+        "requetes": 875,
+        "moyenne_ms": 1.9,
+        "p50_ms": 2.0,
+        "p90_ms": 3.0,
+        "p95_ms": 4.0,
+        "p99_ms": 5.0,
+        "max_ms": 7,
+        "temps_cumule_ms": 1697,
+        "debit_rps": 16.02,
+        "taux_erreur_pct": 0.0,
+        "erreurs": 0,
+        "codes_erreur": {},
+        "part_temps_pct": 21.4
+      },
+      "v2": {
+        "requetes": 66,
+        "moyenne_ms": 2.2,
+        "p50_ms": 2.0,
+        "p90_ms": 3.0,
+        "p95_ms": 3.8,
+        "p99_ms": 5.0,
+        "max_ms": 5,
+        "temps_cumule_ms": 144,
+        "debit_rps": 18.11,
+        "taux_erreur_pct": 0.0,
+        "erreurs": 0,
+        "codes_erreur": {},
+        "part_temps_pct": 24.0
+      },
+      "variation_pct": {
+        "moyenne": 15.8,
+        "p50": 0.0,
+        "p90": 0.0,
+        "p95": -5.0,
+        "p99": 0.0,
+        "debit": 13.0
+      },
+      "variation_erreurs_points": 0.0,
+      "tests_statistiques": {
+        "mann_whitney_p_value": 0.00434,
+        "cliffs_delta": 0.175,
+        "fisher_erreurs_p_value": 1.0,
+        "queue_seuil_ms": 5.0,
+        "queue_lentes_v1": 2,
+        "queue_lentes_v2": 0,
+        "queue_fisher_p_value": 1.0
+      }
+    }
+  ],
+  "seuil_significativite": {
+    "alpha": 0.01,
+    "alpha_corrige_bonferroni": 0.00333,
+    "explication": "un test n'est significatif que si sa p-value est inférieure à alpha_corrige (correction des comparaisons multiples)"
+  }
+}

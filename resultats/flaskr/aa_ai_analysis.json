@@ -1,0 +1,55 @@
+{
+  "verdict": "REGRESSION",
+  "resume": "Deux endpoints montrent des régressions de latence significatives : l'accueil (p50 +50 %) et la connexion (p95 +20 %). Aucun endpoint ne présente de régression d'erreurs significative.",
+  "regressions": [
+    {
+      "endpoint": "GET / (accueil)",
+      "type": "latence",
+      "metrique": "p50_ms",
+      "valeur_v1": 2.0,
+      "valeur_v2": 3.0,
+      "variation_pct": 50.0,
+      "severite": "majeure",
+      "preuve": "Mann‑Whitney p‑value 7.56e-07 < alpha_corrige (0.00333) indique une hausse significative du p50 ; la variation de +50 % dépasse le seuil de 25 % pour une sévérité majeure.",
+      "cause_probable": "Possibilité d'une contention accrue sur les ressources serveur (ex. verrous, pool de connexions) lors du rendu de la page d'accueil.",
+      "confiance": 0.9
+    },
+    {
+      "endpoint": "GET /auth/login",
+      "type": "latence",
+      "metrique": "p95_ms",
+      "valeur_v1": 3.0,
+      "valeur_v2": 3.6,
+      "variation_pct": 20.0,
+      "severite": "mineure",
+      "preuve": "Mann‑Whitney p‑value 0.00153 < alpha_corrige (0.00333) montre une hausse globale de la distribution ; la variation de +20 % sur le p95 est significative et se situe dans la fourchette 10‑25 % → sévérité mineure.",
+      "cause_probable": "Modification récente du processus d'authentification (ex. appel supplémentaire à la base de données ou à un service externe) qui ralentit quelques requêtes.",
+      "confiance": 0.85
+    }
+  ],
+  "goulots": [
+    {
+      "endpoint": "GET / (accueil)",
+      "description": "Consomme 57 % du temps cumulé (part_temps_pct 57.1) et montre une hausse significative du p50 (+50 %).",
+      "metrique": "part_temps_pct",
+      "valeur": 57.1
+    }
+  ],
+  "variations_ecartees": [
+    {
+      "endpoint": "GET /auth/register",
+      "raison": "Aucune hausse significative (p95 -5 %, p‑value > alpha_corrige) ; les variations restent dans le bruit statistique."
+    }
+  ],
+  "recommandations": [
+    "Rerun le test de charge dans un environnement contrôlé pour exclure une dégradation générale due à la charge du serveur.",
+    "Analyser les logs et le profiling de l'endpoint GET / (accueil) pour identifier les éventuels goulots (verrous, I/O, requêtes DB).",
+    "Examiner les changements récents du flux d'authentification afin de réduire le temps de réponse du login."
+  ],
+  "_meta": {
+    "modele": "openai/gpt-oss-120b",
+    "fournisseur": "openai",
+    "tentatives": 1,
+    "ajouts_garde_fou": []
+  }
+}
