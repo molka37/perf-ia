@@ -1,16 +1,17 @@
 {
-  "_description": "flaskr : application ajoutée depuis l'interface.",
+  "_description": "flaskr (tutoriel Flask, code copié de pallets/flask, licence dans LICENSE-flask.txt). v1/ = original, v2/ = 3 régressions injectées (F1 à F3, voir ground_truth.json). La préparation recrée la base puis charge 1 auteur et 200 articles. python-dotenv est installé explicitement : un paquet « dotenv » homonyme fait planter la commande flask.",
   "demarrage": "{python} -m flask --app flaskr run --port {port}",
-  "installation": "{python} -m pip install flask",
+  "installation": "{python} -m pip install flask python-dotenv",
   "preparation": [
-    "{python} -m flask --app flaskr init-db"
+    "{python} -m flask --app flaskr init-db",
+    "{python} -c \"import sqlite3; c = sqlite3.connect('instance/flaskr.sqlite'); c.execute('INSERT INTO user (username, password) VALUES (?, ?)', ('auteur', 'inutilisable')); c.executemany('INSERT INTO post (author_id, title, body) VALUES (1, ?, ?)', [('Article de test ' + str(i), 'Contenu de démonstration. ' * 40) for i in range(1, 201)]); c.commit(); print('200 articles chargés')\""
   ],
   "plan_jmeter": "flaskr.jmx",
+  "contexte": "contexte.md",
+  "verite_terrain": "ground_truth.json",
   "verification": "/",
   "attente_demarrage_s": 90,
   "utilisateurs": 10,
   "montee_s": 5,
-  "duree_s": 60,
-  "dossier_app": "examples/tutorial",
-  "depot_url": "https://github.com/pallets/flask.git"
+  "duree_s": 60
 }

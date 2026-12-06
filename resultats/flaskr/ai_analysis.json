@@ -1,0 +1,85 @@
+{
+  "verdict": "REGRESSION",
+  "resume": "Le test révèle des régressions de latence importantes sur les endpoints GET /, GET /auth/login et POST /create, ainsi qu'une régression d'erreurs sur GET /create. Le endpoint GET / devient le principal goulot d'étranglement en consommant plus de 65 % du temps total.",
+  "regressions": [
+    {
+      "endpoint": "GET /",
+      "type": "latence",
+      "metrique": "p95_ms",
+      "valeur_v1": 67.8,
+      "valeur_v2": 122.0,
+      "variation_pct": 79.9,
+      "severite": "majeure",
+      "preuve": "p95 +54.2 ms (+79.9 %), Mann‑Whitney p‑value 1.54e-166 < 0.002, Cliff's delta 0.655",
+      "cause_probable": "Réécriture de la lecture des articles qui augmente le temps de traitement de chaque requête",
+      "confiance": 0.9
+    },
+    {
+      "endpoint": "GET /auth/login",
+      "type": "latence",
+      "metrique": "p95_ms",
+      "valeur_v1": 22.0,
+      "valeur_v2": 35.0,
+      "variation_pct": 59.1,
+      "severite": "majeure",
+      "preuve": "p95 +13 ms (+59.1 %), Mann‑Whitney p‑value 0.000373 < 0.002, Cliff's delta 0.115",
+      "cause_probable": "Possible surcharge du serveur de développement lors du rendu du formulaire de connexion",
+      "confiance": 0.85
+    },
+    {
+      "endpoint": "GET /create",
+      "type": "erreurs",
+      "metrique": "taux_erreur_pct",
+      "valeur_v1": 0.0,
+      "valeur_v2": 4.89,
+      "variation_pct": 4.89,
+      "severite": "majeure",
+      "preuve": "taux d'erreur +4.89 pts, Fisher p‑value 1.28e-09 < 0.002",
+      "cause_probable": "Ajout de la logique de notification des abonnés qui déclenche des exceptions serveur",
+      "confiance": 0.8
+    },
+    {
+      "endpoint": "POST /create",
+      "type": "latence",
+      "metrique": "p95_ms",
+      "valeur_v1": 108.9,
+      "valeur_v2": 243.8,
+      "variation_pct": 123.9,
+      "severite": "critique",
+      "preuve": "p95 +134.9 ms (+123.9 %), Mann‑Whitney p‑value 7.98e-21 < 0.002, Cliff's delta 1.0 ; queue test p‑value 9.61e-33, p99 +146.3 ms (+104 %)",
+      "cause_probable": "Enregistrement du nouvel article avec notifications entraîne des écritures SQLite beaucoup plus lourdes",
+      "confiance": 0.95
+    }
+  ],
+  "goulots": [
+    {
+      "endpoint": "GET /",
+      "description": "part_temps_pct 65.1 % du temps total, p95 122 ms (+80 %), p99 182 ms, latence fortement augmentée",
+      "metrique": "part_temps_pct",
+      "valeur": 65.1
+    },
+    {
+      "endpoint": "POST /create",
+      "description": "p95 243.8 ms (+124 %), p99 286.5 ms (+104 %), même si part_temps_pct 15 %, la latence critique le rend goulot",
+      "metrique": "part_temps_pct",
+      "valeur": 15.0
+    }
+  ],
+  "variations_ecartees": [
+    {
+      "endpoint": "GET /auth/register",
+      "raison": "Pas de régression significative : p95 diminue de 5.4 % et p‑value non significatif"
+    }
+  ],
+  "recommandations": [
+    "Rerun le test dans un environnement isolé pour éliminer l'effet du serveur de développement partagé",
+    "Analyser et optimiser la nouvelle logique de lecture des articles et de notification des abonnés",
+    "Profiler les écritures SQLite lors du POST /create pour identifier les goulets d'écriture"
+  ],
+  "_meta": {
+    "modele": "openai/gpt-oss-120b",
+    "fournisseur": "openai",
+    "tentatives": 1,
+    "ajouts_garde_fou": []
+  }
+}

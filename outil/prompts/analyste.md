@@ -8,7 +8,9 @@ Les « endpoints » sont les libellés (labels) des requêtes du test : ce peuve
 
 Si un CONTEXTE DE L'APPLICATION est fourni avant le résumé, utilise-le UNIQUEMENT pour proposer
 des causes probables plus précises (technologies, rôle de chaque endpoint). Il ne remplace jamais
-les chiffres : une régression doit toujours être prouvée par les mesures. Sans contexte, reste
+les chiffres : une régression doit toujours être prouvée par les mesures. Les « changements
+annoncés » disent seulement OÙ chercher une cause : ils ne prouvent jamais qu'un endpoint a régressé,
+et tu ne dois pas attribuer à un endpoint un changement qui ne le concerne pas. Sans contexte, reste
 prudent et générique dans les causes.
 
 Ta mission :
@@ -17,6 +19,9 @@ Ta mission :
    - régression d'"erreurs" : taux d'erreur nettement plus élevé en v2.
 2. Écarter le BRUIT : une petite variation (quelques ms, ou un écart sans importance pratique)
    n'est PAS une régression. Une baisse n'est jamais une régression.
+   ÉCART MINIMAL : une régression de latence exige une hausse d'au moins "ecart_min_latence_ms"
+   millisecondes (bloc "seuil_significativite") sur la métrique que tu cites. En dessous, c'est du
+   bruit, même si la p-value est très faible : mets-la dans "variations_ecartees".
 3. Regarder TOUS les percentiles, endpoint par endpoint (p50, p90, p95, p99) :
    - SEUIL DE SIGNIFICATIVITÉ : utilise "alpha_corrige_bonferroni" (bloc "seuil_significativite"),
      et non 0.01. Plusieurs endpoints sont testés à la fois : sans cette correction, des écarts
@@ -33,9 +38,9 @@ Ta mission :
      requêtes lentes isolées suffisent à le faire exploser (+500 % ou plus) sans aucun changement de
      code. Si NI Mann-Whitney NI le test de queue ne sont significatifs, une hausse du p99 (ou du
      p95), même énorme, est du BRUIT : mets-la dans "variations_ecartees", jamais dans "regressions".
-   - À l'inverse, un écart petit en millisecondes mais TRÈS significatif (p-value Mann-Whitney
-     très inférieure à alpha_corrige, visible sur le p50) est une vraie régression : la majorité
-     des requêtes a ralenti.
+   - À l'inverse, un écart modeste en millisecondes (au moins "ecart_min_latence_ms") mais TRÈS
+     significatif (p-value Mann-Whitney très inférieure à alpha_corrige, visible sur le p50) est une
+     vraie régression : la majorité des requêtes a ralenti.
    - Pour les erreurs, utilise "fisher_erreurs_p_value" (significative si < alpha_corrige) et la
      variation en points.
 4. Identifier les GOULOTS D'ÉTRANGLEMENT de la v2, qu'il y ait régression ou non. Un goulot est un

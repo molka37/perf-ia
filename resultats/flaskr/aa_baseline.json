@@ -1,0 +1,37 @@
+{
+  "detecteur": "règle statistique (sans IA)",
+  "seuils": {
+    "alpha": 0.01,
+    "latence_p95_pct": 10.0,
+    "latence_p99_pct": 25.0,
+    "latence_min_ms": 5.0,
+    "erreurs_min_points": 0.5,
+    "goulot_part_facteur": 1.5,
+    "goulot_p95_facteur": 2.0,
+    "goulot_erreurs_pct": 1.0
+  },
+  "alpha_corrige": 0.002,
+  "regressions": [],
+  "verdict": "OK",
+  "goulots": [
+    {
+      "endpoint": "GET /",
+      "raisons": [
+        "consomme 57.3 % du temps total (seuil 30.0 %)",
+        "p95 49.0 ms, >= 2 x le p95 médian (24.2 ms)"
+      ],
+      "part_temps_pct": 57.3,
+      "p95_ms": 49.0,
+      "taux_erreur_pct": 0.0
+    },
+    {
+      "endpoint": "POST /create",
+      "raisons": [
+        "p95 84.3 ms, >= 2 x le p95 médian (24.2 ms)"
+      ],
+      "part_temps_pct": 7.4,
+      "p95_ms": 84.3,
+      "taux_erreur_pct": 0.0
+    }
+  ]
+}

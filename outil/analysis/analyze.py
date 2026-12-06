@@ -206,6 +206,8 @@ def main():
         "seuil_significativite": {
             "alpha": SEUILS["alpha"],
             "alpha_corrige_bonferroni": float(f"{SEUILS['alpha'] / max(len(endpoints), 1):.3g}"),
+            # même écart minimal que la règle sans IA : l'IA et la règle jugent avec le même seuil
+            "ecart_min_latence_ms": SEUILS["latence_min_ms"],
             "explication": "un test n'est significatif que si sa p-value est inférieure à "
                            "alpha_corrige (correction des comparaisons multiples)"},
     }

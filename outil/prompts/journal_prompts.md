@@ -353,6 +353,21 @@ commits : documentation → OK, commit lent → REGRESSION sur `/users/{id}` uni
 - **Piste (non testée)** : v8 avec un seuil explicite pour les goulots et pour l'environnement ; à
   revalider sur tous les tests, comme chaque version.
 
+## Entrée 11 : écart minimal de latence et usage du contexte (test réel sur Flaskr)
+
+- **Constat** (Flaskr, application non utilisée pour écrire le prompt) : dans le test A/A, l'IA
+  signale `GET /auth/login` (p90 13 → 15 ms, « mineure »). Elle justifie la cause par les
+  « changements annoncés » du contexte, alors que les deux versions sont identiques. La règle sans IA,
+  qui exige +5 ms, ne le signale pas.
+- **Correction** : `analyze.py` transmet `ecart_min_latence_ms` (même seuil que la règle) ; le
+  prompt impose cet écart minimal sur la métrique citée et précise que le contexte dit seulement
+  où chercher une cause.
+- **Résultat** : A/A Flaskr, précision de l'IA de 0 → 100 %. v1 → v2 Flaskr : rappel 100 %
+  inchangé. Contrôle ShopAPI (v1 → v2 et A/A) : identique à avant (R2 toujours détectée, +8 ms sur
+  le p50).
+- **Reste** : `GET /auth/login` en v1 → v2 (p95 +13 ms) est un effet collatéral réel de la
+  régression N+1 (serveur de développement partagé), compté comme fausse alerte par la vérité terrain.
+
 ## Synthèse
 
 | Version | Problème corrigé | Effet de bord découvert |

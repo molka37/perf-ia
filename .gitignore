@@ -8,3 +8,4 @@ resultats/dernier/*
 resultats/commits/
 .perf-ia-app-*.log
 resultats/.demo.json
+projets-test/flaskr/v*/instance/

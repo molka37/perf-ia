@@ -1,0 +1,306 @@
+{
+  "meta": {
+    "fichier_v1": "D:\\3eme_S1_FSEG\\projet test\\perf-ia\\resultats\\flaskr\\v1.jtl",
+    "fichier_v2": "D:\\3eme_S1_FSEG\\projet test\\perf-ia\\resultats\\flaskr\\v1_bis.jtl",
+    "chauffe_ignoree_s": 5.0,
+    "unite": "millisecondes ; variations en % de v1 vers v2"
+  },
+  "global": {
+    "v1": {
+      "requetes": 3107,
+      "moyenne_ms": 17.1,
+      "p50_ms": 10.0,
+      "p90_ms": 35.0,
+      "p95_ms": 64.0,
+      "p99_ms": 101.9,
+      "max_ms": 152,
+      "temps_cumule_ms": 53164,
+      "debit_rps": 56.7,
+      "taux_erreur_pct": 0.0,
+      "erreurs": 0,
+      "codes_erreur": {}
+    },
+    "v2": {
+      "requetes": 3101,
+      "moyenne_ms": 16.2,
+      "p50_ms": 11.0,
+      "p90_ms": 33.0,
+      "p95_ms": 48.0,
+      "p99_ms": 77.0,
+      "max_ms": 156,
+      "temps_cumule_ms": 50224,
+      "debit_rps": 56.64,
+      "taux_erreur_pct": 0.0,
+      "erreurs": 0,
+      "codes_erreur": {}
+    },
+    "variation_pct": {
+      "p95": -25.0,
+      "debit": -0.1
+    },
+    "variation_erreurs_points": 0.0
+  },
+  "endpoints": [
+    {
+      "endpoint": "GET /",
+      "v1": {
+        "requetes": 1204,
+        "moyenne_ms": 24.9,
+        "p50_ms": 19.0,
+        "p90_ms": 44.0,
+        "p95_ms": 67.8,
+        "p99_ms": 113.9,
+        "max_ms": 144,
+        "temps_cumule_ms": 29957,
+        "debit_rps": 21.98,
+        "taux_erreur_pct": 0.0,
+        "erreurs": 0,
+        "codes_erreur": {},
+        "part_temps_pct": 56.3
+      },
+      "v2": {
+        "requetes": 1188,
+        "moyenne_ms": 24.2,
+        "p50_ms": 20.0,
+        "p90_ms": 38.0,
+        "p95_ms": 49.0,
+        "p99_ms": 93.3,
+        "max_ms": 156,
+        "temps_cumule_ms": 28794,
+        "debit_rps": 21.73,
+        "taux_erreur_pct": 0.0,
+        "erreurs": 0,
+        "codes_erreur": {},
+        "part_temps_pct": 57.3
+      },
+      "variation_pct": {
+        "moyenne": -2.8,
+        "p50": 5.3,
+        "p90": -13.6,
+        "p95": -27.7,
+        "p99": -18.1,
+        "debit": -1.1
+      },
+      "variation_erreurs_points": 0.0,
+      "tests_statistiques": {
+        "mann_whitney_p_value": 0.00712,
+        "cliffs_delta": 0.058,
+        "fisher_erreurs_p_value": 1.0,
+        "queue_seuil_ms": 113.9,
+        "queue_lentes_v1": 13,
+        "queue_lentes_v2": 7,
+        "queue_fisher_p_value": 0.94
+      }
+    },
+    {
+      "endpoint": "GET /auth/login",
+      "v1": {
+        "requetes": 602,
+        "moyenne_ms": 9.5,
+        "p50_ms": 7.0,
+        "p90_ms": 13.0,
+        "p95_ms": 22.0,
+        "p99_ms": 69.0,
+        "max_ms": 136,
+        "temps_cumule_ms": 5733,
+        "debit_rps": 11.11,
+        "taux_erreur_pct": 0.0,
+        "erreurs": 0,
+        "codes_erreur": {},
+        "part_temps_pct": 10.8
+      },
+      "v2": {
+        "requetes": 630,
+        "moyenne_ms": 9.7,
+        "p50_ms": 7.0,
+        "p90_ms": 15.0,
+        "p95_ms": 24.0,
+        "p99_ms": 53.4,
+        "max_ms": 82,
+        "temps_cumule_ms": 6125,
+        "debit_rps": 11.51,
+        "taux_erreur_pct": 0.0,
+        "erreurs": 0,
+        "codes_erreur": {},
+        "part_temps_pct": 12.2
+      },
+      "variation_pct": {
+        "moyenne": 2.1,
+        "p50": 0.0,
+        "p90": 15.4,
+        "p95": 9.1,
+        "p99": -22.6,
+        "debit": 3.6
+      },
+      "variation_erreurs_points": 0.0,
+      "tests_statistiques": {
+        "mann_whitney_p_value": 3.88e-07,
+        "cliffs_delta": 0.162,
+        "fisher_erreurs_p_value": 1.0,
+        "queue_seuil_ms": 69.0,
+        "queue_lentes_v1": 6,
+        "queue_lentes_v2": 1,
+        "queue_fisher_p_value": 0.993
+      }
+    },
+    {
+      "endpoint": "GET /auth/register",
+      "v1": {
+        "requetes": 649,
+        "moyenne_ms": 10.4,
+        "p50_ms": 7.0,
+        "p90_ms": 17.0,
+        "p95_ms": 33.6,
+        "p99_ms": 83.1,
+        "max_ms": 152,
+        "temps_cumule_ms": 6762,
+        "debit_rps": 11.87,
+        "taux_erreur_pct": 0.0,
+        "erreurs": 0,
+        "codes_erreur": {},
+        "part_temps_pct": 12.7
+      },
+      "v2": {
+        "requetes": 592,
+        "moyenne_ms": 9.3,
+        "p50_ms": 7.0,
+        "p90_ms": 14.9,
+        "p95_ms": 19.4,
+        "p99_ms": 67.0,
+        "max_ms": 97,
+        "temps_cumule_ms": 5491,
+        "debit_rps": 10.83,
+        "taux_erreur_pct": 0.0,
+        "erreurs": 0,
+        "codes_erreur": {},
+        "part_temps_pct": 10.9
+      },
+      "variation_pct": {
+        "moyenne": -10.6,
+        "p50": 0.0,
+        "p90": -12.4,
+        "p95": -42.3,
+        "p99": -19.4,
+        "debit": -8.8
+      },
+      "variation_erreurs_points": 0.0,
+      "tests_statistiques": {
+        "mann_whitney_p_value": 0.000967,
+        "cliffs_delta": 0.101,
+        "fisher_erreurs_p_value": 1.0,
+        "queue_seuil_ms": 83.1,
+        "queue_lentes_v1": 7,
+        "queue_lentes_v2": 2,
+        "queue_fisher_p_value": 0.973
+      }
+    },
+    {
+      "endpoint": "GET /create",
+      "v1": {
+        "requetes": 594,
+        "moyenne_ms": 10.9,
+        "p50_ms": 7.0,
+        "p90_ms": 17.0,
+        "p95_ms": 36.0,
+        "p99_ms": 91.5,
+        "max_ms": 138,
+        "temps_cumule_ms": 6459,
+        "debit_rps": 10.84,
+        "taux_erreur_pct": 0.0,
+        "erreurs": 0,
+        "codes_erreur": {},
+        "part_temps_pct": 12.1
+      },
+      "v2": {
+        "requetes": 633,
+        "moyenne_ms": 9.7,
+        "p50_ms": 7.0,
+        "p90_ms": 14.0,
+        "p95_ms": 24.2,
+        "p99_ms": 65.7,
+        "max_ms": 81,
+        "temps_cumule_ms": 6120,
+        "debit_rps": 11.6,
+        "taux_erreur_pct": 0.0,
+        "erreurs": 0,
+        "codes_erreur": {},
+        "part_temps_pct": 12.2
+      },
+      "variation_pct": {
+        "moyenne": -11.0,
+        "p50": 0.0,
+        "p90": -17.6,
+        "p95": -32.8,
+        "p99": -28.2,
+        "debit": 7.0
+      },
+      "variation_erreurs_points": 0.0,
+      "tests_statistiques": {
+        "mann_whitney_p_value": 0.0121,
+        "cliffs_delta": 0.074,
+        "fisher_erreurs_p_value": 1.0,
+        "queue_seuil_ms": 91.5,
+        "queue_lentes_v1": 6,
+        "queue_lentes_v2": 0,
+        "queue_fisher_p_value": 1.0
+      }
+    },
+    {
+      "endpoint": "POST /create",
+      "v1": {
+        "requetes": 58,
+        "moyenne_ms": 73.3,
+        "p50_ms": 68.5,
+        "p90_ms": 96.9,
+        "p95_ms": 108.9,
+        "p99_ms": 140.2,
+        "max_ms": 143,
+        "temps_cumule_ms": 4253,
+        "debit_rps": 1.11,
+        "taux_erreur_pct": 0.0,
+        "erreurs": 0,
+        "codes_erreur": {},
+        "part_temps_pct": 8.0
+      },
+      "v2": {
+        "requetes": 58,
+        "moyenne_ms": 63.7,
+        "p50_ms": 67.0,
+        "p90_ms": 76.0,
+        "p95_ms": 84.3,
+        "p99_ms": 89.3,
+        "max_ms": 91,
+        "temps_cumule_ms": 3694,
+        "debit_rps": 1.09,
+        "taux_erreur_pct": 0.0,
+        "erreurs": 0,
+        "codes_erreur": {},
+        "part_temps_pct": 7.4
+      },
+      "variation_pct": {
+        "moyenne": -13.1,
+        "p50": -2.2,
+        "p90": -21.6,
+        "p95": -22.6,
+        "p99": -36.3,
+        "debit": -1.8
+      },
+      "variation_erreurs_points": 0.0,
+      "tests_statistiques": {
+        "mann_whitney_p_value": 0.985,
+        "cliffs_delta": -0.232,
+        "fisher_erreurs_p_value": 1.0,
+        "queue_seuil_ms": 140.2,
+        "queue_lentes_v1": 1,
+        "queue_lentes_v2": 0,
+        "queue_fisher_p_value": 1.0
+      }
+    }
+  ],
+  "seuil_significativite": {
+    "alpha": 0.01,
+    "alpha_corrige_bonferroni": 0.002,
+    "ecart_min_latence_ms": 5.0,
+    "explication": "un test n'est significatif que si sa p-value est inférieure à alpha_corrige (correction des comparaisons multiples)"
+  }
+}

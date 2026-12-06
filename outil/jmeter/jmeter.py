@@ -53,7 +53,10 @@ def executer(plan, host, port, out_jtl, users=10, ramp=5, duration=60, html_dir=
            f"-Jduration={int(duration)}",
            # format CSV avec en-tête, celui qu'analyse perf-ia
            "-Jjmeter.save.saveservice.output_format=csv",
-           "-Jjmeter.save.saveservice.print_field_names=true"]
+           "-Jjmeter.save.saveservice.print_field_names=true",
+           # écrire chaque requête tout de suite : si JMeter est interrompu (arrêt, rechargement de
+           # l'interface), le .jtl garde ce qui a été mesuré au lieu de rester vide
+           "-Jjmeter.save.saveservice.autoflush=true"]
     for k, v in (extra_props or {}).items():
         cmd.append(f"-J{k}={v}")
     if html_dir:
@@ -67,6 +70,10 @@ def executer(plan, host, port, out_jtl, users=10, ramp=5, duration=60, html_dir=
     r = subprocess.run(cmd, shell=WINDOWS and jmeter.lower().endswith((".bat", ".cmd")))
     if r.returncode != 0 or not out_jtl.exists():
         raise SystemExit(f"JMeter a échoué (code {r.returncode}) : {' '.join(cmd)}")
-    lignes = sum(1 for _ in open(out_jtl, encoding="utf-8", errors="replace")) - 1
+    with open(out_jtl, encoding="utf-8", errors="replace") as f:
+        lignes = sum(1 for ligne in f if ligne.strip()) - 1      # moins la ligne d'en-tête
+    if lignes <= 0:
+        raise SystemExit(f"JMeter n'a enregistré aucune requête dans {out_jtl} : le test a été "
+                         "interrompu, ou le plan n'a envoyé aucune requête (voir jmeter.log).")
     print(f"   {lignes} requêtes enregistrées dans {out_jtl}")
     return out_jtl
