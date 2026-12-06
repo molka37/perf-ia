@@ -58,16 +58,16 @@
   },
   "causes_a_valider": [],
   "rapport_markdown": {
-    "nombres_verifies": 11,
+    "nombres_verifies": 9,
     "nombres_introuvables": [],
     "nombres_calcules_exacts": [],
     "seuils_cites": [],
     "taux_hallucination": 0.0
   },
   "cout": {
-    "duree_s": 2.74,
-    "tokens_entree": 6889,
-    "tokens_sortie": 699,
+    "duree_s": 4.18,
+    "tokens_entree": 7275,
+    "tokens_sortie": 1472,
     "modele": "openai/gpt-oss-120b",
     "tentatives_analyste": 1
   }

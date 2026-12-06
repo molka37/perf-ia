@@ -7,45 +7,32 @@
 
 | métrique          | v1   | v2   | variation |
 |-------------------|------|------|-----------|
-| moyenne (ms)      | 7.1  | 7.2  |           |
-| p50 (ms)          | 5.0  | 5.0  |           |
-| p90 (ms)          | 15.0 | 17.0 |           |
-| p95 (ms)          | 21.0 | 21.0 | 0.0 % |
-| p99 (ms)          | 25.1 | 26.0 |           |
-| max (ms)          | 31   | 34   |           |
-| débit (rps)       | 63.8 | 62.97| -1.3 % |
-| taux d’erreur (%)| 0.0  | 0.0  | 0.0 % |
+| moyenne_ms        | 7.1 ms | 7.2 ms | - |
+| p95_ms            | 21.0 ms | 21.0 ms | 0 % |
+| débit_rps         | 63.8 rps | 62.97 rps | -1.3 % |
+| taux_erreur_pct   | 0.0 % | 0.0 % | - |
 
-## Regressions détectées  
+## Régressions détectées  
 
-Aucune régression n’a été détectée (tableau vide).  
+Aucune régression statistiquement significative n’a été détectée.  
 
 ## Goulots d'étranglement  
 
-| endpoint          | part du temps total (%) | p95 (ms) | erreurs |
-|-------------------|--------------------------|----------|----------|
-| POST /checkout    | 33.3 % (v2)               | 21.0     | 0 |
-| GET /products     | 15.5 % (v2)               | 21.0     | 0 |
-
-*Ces deux endpoints restent les plus lourds du scénario, le checkout représentant plus d’un tiers du temps de réponse global.*  
+| endpoint      | part du temps total v1 | part du temps total v2 | p95_ms | erreurs | sévérité |
+|---------------|------------------------|------------------------|--------|----------|----------|
+| POST /checkout| 30,4 % | 33,3 % | 21.0 ms (v1) / 21.0 ms (v2) | 0 | élevée (cause probable : logique du checkout) |
 
 ## Variations écartées (bruit)  
 
-- GET /categories : p50 +20 % (p‑value = 0.368) → bruit.  
-- GET /orders/{user_id} : p99 -1 % (p = 0.56) → bruit.  
-- GET /products : p95 -12,5 % / p99 -10 % (p‑value = 0.677) → bruit.  
-- GET /products/{id} : p99 -7,1 % (p = 0.407) → bruit.  
-- GET /search : p95 -12,5 % / p99 -12 % (p = 0.91) → bruit.  
-- GET /users/{id} : aucune variation notable (p‑values > 0).  
-- POST /checkout : p99 +5,6 % (p‑value = 0.793) → bruit.  
+Aucune variation écartée n’a été identifiée.  
 
 ## Recommandations  
 
-1. Réaliser un nouveau run de test dans un environnement contrôlé pour confirmer l’absence de régression.  
-2. Surveiller particulièrement le endpoint **POST /checkout** en production, car il représente le plus gros pourcentage du temps de réponse.  
-3. Analyser les logs serveur pour détecter d’éventuels goulots internes liés aux opérations de checkout.  
+- Analyser le code et la logique du endpoint **POST /checkout** pour identifier les sources de latence et réduire sa part de temps.  
+- Surveiller régulièrement les métriques de ce endpoint en production et envisager un scaling ou une optimisation des ressources.  
 
 ## Limites de cette analyse  
 
-- Analyse basée sur un seul jeu de mesures ; la variabilité naturelle du système n’est pas entièrement capturée.  
-- Les p‑values indiquent que les variations observées sont statistiquement non significatives, mais un second test pourrait révéler des tendances cachées.
+- Le test repose sur un seul run ; la reproductibilité n’a pas été vérifiée.  
+- Les seuils statistiques (p‑value corrigée = 0,00143) sont stricts, mais des variations faibles pourraient rester non détectées.  
+- Les mesures d’erreur sont nulles, ce qui limite l’évaluation de la robustesse en cas de charge anormale.

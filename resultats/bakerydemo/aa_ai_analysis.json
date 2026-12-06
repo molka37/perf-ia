@@ -1,10 +1,54 @@
 {
   "verdict": "OK",
-  "resume": "Toutes les métriques de latence sont en amélioration ou stables entre v1 et v2, et aucun endpoint ne montre de régression d'erreurs. Aucun goulot d'étranglement n'est identifié.",
+  "resume": "Toutes les métriques de latence sont en baisse et aucun test statistique n'indique de régression. Aucun endpoint ne montre d'augmentation significative du taux d'erreur.",
   "regressions": [],
   "goulots": [],
-  "variations_ecartees": [],
-  "recommandations": [],
+  "variations_ecartees": [
+    {
+      "endpoint": "GET / (accueil)",
+      "raison": "Amélioration de la latence, p-value Mann‑Whitney = 1, pas de régression."
+    },
+    {
+      "endpoint": "GET /api/v2/images/",
+      "raison": "Amélioration de la latence, p-value Mann‑Whitney = 1, pas de régression."
+    },
+    {
+      "endpoint": "GET /api/v2/pages/ (blog)",
+      "raison": "Amélioration de la latence, p-value Mann‑Whitney = 1, pas de régression."
+    },
+    {
+      "endpoint": "GET /blog/",
+      "raison": "Amélioration de la latence, p-value Mann‑Whitney = 1, pas de régression."
+    },
+    {
+      "endpoint": "GET /blog/{article}/",
+      "raison": "Amélioration de la latence, p-value Mann‑Whitney = 1, pas de régression."
+    },
+    {
+      "endpoint": "GET /breads/",
+      "raison": "Amélioration de la latence, p-value Mann‑Whitney = 1, pas de régression."
+    },
+    {
+      "endpoint": "GET /breads/{pain}/",
+      "raison": "Amélioration de la latence, p-value Mann‑Whitney = 1, pas de régression."
+    },
+    {
+      "endpoint": "GET /locations/",
+      "raison": "Amélioration de la latence, p-value Mann‑Whitney = 1, pas de régression."
+    },
+    {
+      "endpoint": "GET /locations/{boulangerie}/",
+      "raison": "Amélioration de la latence, p-value Mann‑Whitney = 1, pas de régression."
+    },
+    {
+      "endpoint": "GET /search/?q=",
+      "raison": "Amélioration de la latence, p-value Mann‑Whitney = 1, pas de régression."
+    }
+  ],
+  "recommandations": [
+    "Conserver les optimisations introduites dans v2.",
+    "Vérifier que le test de charge reflète bien les scénarios réels (activer les réponses 200 plutôt que 500)."
+  ],
   "_meta": {
     "modele": "openai/gpt-oss-120b",
     "fournisseur": "openai",

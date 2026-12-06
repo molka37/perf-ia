@@ -1,18 +1,18 @@
 {
   "verdict": "REGRESSION",
-  "resume": "Plusieurs endpoints montrent des ralentissements significatifs et statistiquement confirmés, notamment GET /orders/{user_id}, GET /products, GET /products/{id} et GET /users/{id}. Les goulots majeurs sont les requêtes GET /orders/{user_id} et GET /users/{id} qui consomment une part importante du temps total et affichent des latences très élevées.",
+  "resume": "Plusieurs endpoints montrent des dégradations de latence très significatives, notamment GET /orders/{user_id}, GET /products, GET /products/{id} et GET /users/{id}. Les tests statistiques confirment que ces hausses ne sont pas dues au bruit. Un ou deux goulots d'étranglement sont identifiés et méritent une investigation approfondie.",
   "regressions": [
     {
       "endpoint": "GET /orders/{user_id}",
       "type": "latence",
       "metrique": "p95_ms",
-      "valeur_v1": 9.0,
-      "valeur_v2": 83.0,
+      "valeur_v1": 9,
+      "valeur_v2": 83,
       "variation_pct": 822.2,
       "severite": "critique",
-      "preuve": "p95 passe de 9 ms à 83 ms (+822 %), Mann‑Whitney p‑value = 2.18e-123 (< 0.00143)",
-      "cause_probable": "hypothèse : requête SQL ou appel de service devenu beaucoup plus coûteux dans v2 (ex. jointure manquante, index perdu)",
-      "confiance": 0.99
+      "preuve": "Mann‑Whitney p‑value = 2.18e-123 (< 0.00143) et hausse de +822 % du p95 ; queue_fisher p‑value = 3.39e-212 (< 0.00143) avec p99 +791 % et +79 ms",
+      "cause_probable": "Requête SQL ou appel de service beaucoup plus coûteux dans la nouvelle version (ex. jointure supplémentaire ou cache désactivé)",
+      "confiance": 0.9
     },
     {
       "endpoint": "GET /products",
@@ -22,66 +22,77 @@
       "valeur_v2": 346.9,
       "variation_pct": 3369.0,
       "severite": "critique",
-      "preuve": "queue_fisher_p_value = 4.02e-07 (< 0.00143) et p99 augmente de +3369 % (+336 ms) ; Mann‑Whitney non significatif mais le test de queue confirme une queue de requêtes lentes",
-      "cause_probable": "hypothèse : perte de cache ou appel externe très lent introduit dans v2, créant une queue de réponses très longues",
-      "confiance": 0.95
+      "preuve": "queue_fisher p‑value = 4.02e-07 (< 0.00143) ; p99 augmente de +3369 % (+336.9 ms) et dépasse de +100 % le seuil p99 de v1 ; Mann‑Whitney non significatif mais le test de queue confirme une queue de requêtes très lente",
+      "cause_probable": "Nouvelle logique de filtrage ou agrégation des produits qui crée une queue de traitements longs (ex. appel à un service externe)",
+      "confiance": 0.85
     },
     {
       "endpoint": "GET /products/{id}",
       "type": "latence",
-      "metrique": "p95_ms",
-      "valeur_v1": 12.0,
-      "valeur_v2": 14.0,
-      "variation_pct": 16.7,
-      "severite": "mineure",
-      "preuve": "p95 passe de 12 ms à 14 ms (+16.7 %), Mann‑Whitney p‑value = 5.11e-130 (< 0.00143)",
-      "cause_probable": "hypothèse : logique de récupération d'un produit individuel plus lourde (ex. sérialisation JSON plus complexe)",
-      "confiance": 0.9
+      "metrique": "p50_ms",
+      "valeur_v1": 3,
+      "valeur_v2": 11,
+      "variation_pct": 266.7,
+      "severite": "critique",
+      "preuve": "Mann‑Whitney p‑value = 5.11e-130 (< 0.00143) ; hausse de +266 % du p50",
+      "cause_probable": "Récupération détaillée du produit désormais dépendante d'une requête supplémentaire ou d'un cache manquant",
+      "confiance": 0.8
     },
     {
       "endpoint": "GET /users/{id}",
       "type": "latence",
       "metrique": "p95_ms",
-      "valeur_v1": 7.0,
-      "valeur_v2": 49.0,
+      "valeur_v1": 7,
+      "valeur_v2": 49,
       "variation_pct": 600.0,
       "severite": "critique",
-      "preuve": "p95 passe de 7 ms à 49 ms (+600 %), Mann‑Whitney p‑value = 3.59e-124 (< 0.00143)",
-      "cause_probable": "hypothèse : appel à un service d'authentification ou de profil utilisateur devenu bloquant dans v2",
-      "confiance": 0.98
+      "preuve": "Mann‑Whitney p‑value = 3.59e-124 (< 0.00143) ; hausse de +600 % du p95",
+      "cause_probable": "Enrichissement du profil utilisateur (ex. appels à plusieurs services) introduit dans v2",
+      "confiance": 0.8
     }
   ],
   "goulots": [
     {
       "endpoint": "GET /orders/{user_id}",
-      "description": "part_temps_pct = 34.8 % en v2, p95 = 83 ms (↑822 %), p99 = 90 ms",
+      "description": "Consomme 34.8 % du temps cumulé avec un p95 de 83 ms, bien au‑dessus des autres endpoints",
       "metrique": "part_temps_pct",
       "valeur": 34.8
     },
     {
       "endpoint": "GET /users/{id}",
-      "description": "part_temps_pct = 19.7 % en v2, p95 = 49 ms (↑600 %), p99 = 55.9 ms",
+      "description": "Part de temps de 19.7 % et p95 de 49 ms, latence très élevée comparée aux autres",
       "metrique": "part_temps_pct",
       "valeur": 19.7
+    },
+    {
+      "endpoint": "POST /checkout",
+      "description": "Taux d’erreur de 1.91 % (7 erreurs) alors que les autres endpoints restent à 0 %, impact potentiel sur le flux de paiement",
+      "metrique": "taux_erreur_pct",
+      "valeur": 1.91
     }
   ],
   "variations_ecartees": [
     {
       "endpoint": "GET /categories",
-      "raison": "aucune variation statistiquement significative (p‑value 0.128) et aucune hausse d'erreur"
+      "raison": "Aucune différence statistiquement significative (Mann‑Whitney p=0.128) et aucune hausse de queue"
     },
     {
       "endpoint": "GET /search",
-      "raison": "variations de p95 (+12.5 %) non significatives (p‑value 0.651) ; queue non significative"
+      "raison": "Variations de latence non significatives (Mann‑Whitney p=0.651) et pas de queue"
     },
     {
       "endpoint": "POST /checkout",
-      "raison": "augmentation du taux d'erreur de 0 % à 1.91 % mais Fisher p‑value = 0.0082 > 0.00143, donc pas de régression statistiquement confirmée"
+      "raison": "Augmentation du taux d’erreur non significative (fisher_erreurs_p=0.0082 > 0.00143) et latence stable"
+    },
+    {
+      "endpoint": "GET /products",
+      "raison": "Hausse du p95 de +12.5 % mais Mann‑Whitney non significatif (p=0.0029 > 0.00143) ; pas de queue significative"
     }
   ],
   "recommandations": [
-    "Analyser les requêtes GET /orders/{user_id} et GET /users/{id} pour identifier les appels de services ou requêtes DB qui ont ralenti.",
-    "Vérifier le cache et les dépendances externes utilisées par GET /products, notamment les appels qui pourraient créer la queue de réponses lentes."
+    "Analyser les requêtes SQL ou les appels de services associés aux endpoints GET /orders/{user_id}, GET /products/{id} et GET /users/{id} pour identifier les nouveaux coûts.",
+    "Inspecter la logique de filtrage/agrégation du endpoint GET /products qui crée une queue de requêtes lentes.",
+    "Vérifier la configuration du cache et les dépendances externes du checkout afin de réduire le taux d’erreur observé."
   ],
   "_meta": {
     "modele": "openai/gpt-oss-120b",

@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-06T14:15:53",
+  "date": "2026-12-06T14:45:47",
   "temperature": 0.0,
   "etapes": [
     {
@@ -11,7 +11,7 @@
         "entree": 6138,
         "sortie": 225
       },
-      "duree_s": 2.57,
+      "duree_s": 1.27,
       "raison_arret": "stop",
       "attente_limite_s": 0.0,
       "fournisseur": "openai",
@@ -22,12 +22,12 @@
       "role": "redacteur",
       "tentative": 1,
       "prompt_utilisateur": "ANALYSE :\n{\"verdict\":\"OK\",\"resume\":\"Toutes les métriques (p50, p95, p99, moyenne) et le taux d'erreur sont en amélioration ou stables entre v1 et v2. Aucun endpoint ne montre de régression statistiquement significative selon le seuil corrigé de 0.001.\",\"regressions\":[],\"goulots\":[],\"variations_ecartees\":[],\"recommandations\":[\"Conserver les optimisations introduites dans v2.\",\"Réaliser un nouveau test de charge sur un environnement contrôlé pour confirmer la stabilité des améliorations.\"]}\n\nRÉSUMÉ :\n{\"v1\":{\"requetes\":1208,\"moyenne_ms\":6.7,\"p50_ms\":5.0,\"p90_ms\":10.0,\"p95_ms\":17.0,\"p99_ms\":22.9,\"max_ms\":134,\"temps_cumule_ms\":8135,\"debit_rps\":10.6,\"taux_erreur_pct\":100.0,\"erreurs\":1208,\"codes_erreur\":{\"500\":1208}},\"v2\":{\"requetes\":1202,\"moyenne_ms\":5.7,\"p50_ms\":5.0,\"p90_ms\":8.0,\"p95_ms\":9.0,\"p99_ms\":11.0,\"max_ms\":42,\"temps_cumule_ms\":6828,\"debit_rps\":10.55,\"taux_erreur_pct\":100.0,\"erreurs\":1202,\"codes_erreur\":{\"500\":1202}},\"variation_pct\":{\"p95\":-47.1,\"debit\":-0.5},\"variation_erreurs_points\":0.0}",
-      "texte": "# Rapport de performance : v1 → v2  \n\n## Verdict  \n**La v2 peut être livrée.**  \n\n## Chiffres clés  \n\n| métrique | v1 | v2 | variation |\n|----------|----|----|-----------|\n| moyenne (ms) | 6.7 ms | 5.7 ms | -14.9 % |\n| p95 (ms) | 17.0 ms | 9.0 ms | -47.1 % |\n| débit (rps) | 10.6 rps | 10.55 rps | -0.5 % |\n| taux d’erreur (%) | 100.0 % | 100.0 % | 0.0 % |\n\n## Régressions détectées  \n\nAucune régression n’a été identifiée (liste vide).  \n\n## Goulots d'étranglement  \n\nAucun goulot d’étranglement n’a été détecté (liste vide).  \n\n## Variations écartées (bruit)  \n\nAucune variation n’a été écartée comme bruit (liste vide).  \n\n## Recommandations  \n- Conserver les optimisations introduites dans v2.  \n- Réaliser un nouveau test de charge sur un environnement contrôlé pour confirmer la stabilité des améliorations.  \n\n## Limites de cette analyse  \n- L’analyse repose uniquement sur les métriques fournies ; aucune donnée supplémentaire n’a été prise en compte.  \n- Le taux d’erreur reste à 100 % (toutes les requêtes retournent 500) ; la décision de livraison doit donc être validée fonctionnellement.  \n- Les variations sont présentées telles quelles, sans calcul supplémentaire.  ",
+      "texte": "# Rapport de performance : v1 → v2  \n\n## Verdict  \n**La v2 peut être livrée.**  \n\n## Chiffres clés  \n\n| métrique | v1 | v2 | variation |\n|----------|----|----|-----------|\n| moyenne (ms) | 6.7 ms | 5.7 ms | -14.9 % |\n| p95 (ms) | 17.0 ms | 9.0 ms | -47.1 % |\n| débit (rps) | 10.6 rps | 10.55 rps | -0.5 % |\n| taux d’erreur (%) | 100.0 % | 100.0 % | 0.0 % |\n\n## Régressions détectées  \n\nAucune régression n’a été identifiée (liste vide).  \n\n## Goulots d'étranglement  \n\nAucun goulot d’étranglement n’a été détecté (liste vide).  \n\n## Variations écartées (bruit)  \n\nAucune variation n’a été écartée comme bruit (liste vide).  \n\n## Recommandations  \n- Conserver les optimisations introduites dans v2.  \n- Réaliser un nouveau test de charge sur un environnement contrôlé pour confirmer la stabilité des améliorations.  \n\n## Limites de cette analyse  \n- L’analyse repose uniquement sur les métriques collectées lors de ce test unique.  \n- Le taux d’erreur reste à 100 % (toutes les requêtes retournent 500) ; la stabilité fonctionnelle n’est pas évaluée ici.  \n- Les variations sont présentées sans calcul supplémentaire ; aucune analyse statistique approfondie n’a été effectuée au‑delà du seuil de 0.001 indiqué.  ",
       "tokens": {
         "entree": 798,
-        "sortie": 456
+        "sortie": 468
       },
-      "duree_s": 2.59,
+      "duree_s": 1.41,
       "raison_arret": "stop",
       "attente_limite_s": 0.0,
       "fournisseur": "openai",
@@ -36,8 +36,8 @@
   ],
   "contexte": "C:\\Users\\damma\\Desktop\\perf-ia\\projets-test\\bakerydemo\\contexte.md",
   "total": {
-    "duree_s": 5.16,
+    "duree_s": 2.68,
     "tokens_entree": 6936,
-    "tokens_sortie": 681
+    "tokens_sortie": 693
   }
 }

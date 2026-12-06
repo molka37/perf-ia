@@ -13,21 +13,20 @@ Détecteur sans IA : REGRESSION -> GET /orders/{user_id} (latence), GET /product
 Goulots de la nouvelle version (sans IA) : GET /orders/{user_id}, GET /users/{id}, POST /checkout
 
 $ ai/agent.py --summary C:\Users\damma\Desktop\perf-ia\resultats\shopapi\summary.json --out C:\Users\damma\Desktop\perf-ia\resultats\shopapi\ai_analysis.json --report C:\Users\damma\Desktop\perf-ia\resultats\shopapi\rapport_ia.md --trace C:\Users\damma\Desktop\perf-ia\resultats\shopapi\ai_trace.json
-[analyste] tentative 1 : 4.68 s, OK
-   limite de débit atteinte : attente de 2 s puis nouvel essai...
-[rédacteur] 3.16 s
+[analyste] tentative 1 : 5.26 s, OK
+[rédacteur] 3.18 s
 Verdict IA : REGRESSION - 4 régression(s)
 
 $ evaluation/evaluate.py --ground-truth C:\Users\damma\Desktop\perf-ia\projets-test\shopapi\ground_truth.json --summary C:\Users\damma\Desktop\perf-ia\resultats\shopapi\summary.json --ai C:\Users\damma\Desktop\perf-ia\resultats\shopapi\ai_analysis.json --report C:\Users\damma\Desktop\perf-ia\resultats\shopapi\rapport_ia.md --baseline C:\Users\damma\Desktop\perf-ia\resultats\shopapi\baseline.json --trace C:\Users\damma\Desktop\perf-ia\resultats\shopapi\ai_trace.json --out C:\Users\damma\Desktop\perf-ia\resultats\shopapi\evaluation.json
 === Évaluation ===
 sans_ia   précision=1.00 rappel=0.60 f1=0.75 | FP=[] FN=['get /products/{id} | latence', 'post /checkout | erreurs']
 ia        précision=1.00 rappel=0.80 f1=0.89 | FP=[] FN=['post /checkout | erreurs']
-goulots  précision=1.00 rappel=0.67 f1=0.80 | référence=['GET /orders/{user_id}', 'GET /users/{id}', 'POST /checkout'] IA=['GET /orders/{user_id}', 'GET /users/{id}']
+goulots  précision=1.00 rappel=1.00 f1=1.00 | référence=['GET /orders/{user_id}', 'GET /users/{id}', 'POST /checkout'] IA=['GET /orders/{user_id}', 'GET /users/{id}', 'POST /checkout']
 Chiffres corrects dans le JSON IA : 1.0
-Rapport : 46 nombres vérifiés
-  introuvables (hallucinations)        : ['50 %']
-  calculés par l'IA mais exacts        : ['+190.1 %']
-  seuils cités depuis le prompt        : []
+Rapport : 23 nombres vérifiés
+  introuvables (hallucinations)        : []
+  calculés par l'IA mais exacts        : ['+188.7 %', '+234.7 %', '+1203.2 %']
+  seuils cités depuis le prompt        : ['+100.0 %']
 
 $ analysis/analyze.py --baseline C:\Users\damma\Desktop\perf-ia\resultats\shopapi\v1.jtl --candidate C:\Users\damma\Desktop\perf-ia\resultats\shopapi\v1_bis.jtl --out C:\Users\damma\Desktop\perf-ia\resultats\shopapi\aa_summary.json --rules-out C:\Users\damma\Desktop\perf-ia\resultats\shopapi\aa_baseline.json --warmup 5
 Endpoint                   p95 v1   p95 v2   Δp95%   Δp99% err v2%      p MW lentes v1/v2   p queue
@@ -43,18 +42,19 @@ Détecteur sans IA : OK ->
 Goulots de la nouvelle version (sans IA) : POST /checkout
 
 $ ai/agent.py --summary C:\Users\damma\Desktop\perf-ia\resultats\shopapi\aa_summary.json --out C:\Users\damma\Desktop\perf-ia\resultats\shopapi\aa_ai_analysis.json --report C:\Users\damma\Desktop\perf-ia\resultats\shopapi\aa_rapport_ia.md --trace C:\Users\damma\Desktop\perf-ia\resultats\shopapi\aa_ai_trace.json
-   limite de débit atteinte : attente de 50 s puis nouvel essai...
-[analyste] tentative 1 : 2.85 s, OK
-[rédacteur] 2.56 s
+   limite de débit atteinte : attente de 27 s puis nouvel essai...
+   limite de débit atteinte : attente de 10 s puis nouvel essai...
+[analyste] tentative 1 : 2.56 s, OK
+[rédacteur] 2.76 s
 Verdict IA : OK - 0 régression(s)
 
 $ evaluation/evaluate.py --ground-truth C:\Users\damma\Desktop\perf-ia\outil\evaluation\ground_truth_aa.json --summary C:\Users\damma\Desktop\perf-ia\resultats\shopapi\aa_summary.json --ai C:\Users\damma\Desktop\perf-ia\resultats\shopapi\aa_ai_analysis.json --report C:\Users\damma\Desktop\perf-ia\resultats\shopapi\aa_rapport_ia.md --baseline C:\Users\damma\Desktop\perf-ia\resultats\shopapi\aa_baseline.json --trace C:\Users\damma\Desktop\perf-ia\resultats\shopapi\aa_ai_trace.json --out C:\Users\damma\Desktop\perf-ia\resultats\shopapi\aa_evaluation.json
 === Évaluation ===
 sans_ia   précision=1.00 rappel=1.00 f1=1.00 | FP=[] FN=[]
 ia        précision=1.00 rappel=1.00 f1=1.00 | FP=[] FN=[]
-goulots  précision=0.50 rappel=1.00 f1=0.67 | référence=['POST /checkout'] IA=['POST /checkout', 'GET /products']
+goulots  précision=1.00 rappel=1.00 f1=1.00 | référence=['POST /checkout'] IA=['POST /checkout']
 Chiffres corrects dans le JSON IA : 1.0
-Rapport : 13 nombres vérifiés
+Rapport : 12 nombres vérifiés
   introuvables (hallucinations)        : []
   calculés par l'IA mais exacts        : []
   seuils cités depuis le prompt        : []
@@ -62,7 +62,7 @@ Rapport : 13 nombres vérifiés
 === Verdict (IA) : REGRESSION ===
   - [critique] GET /orders/{user_id} (latence)
   - [critique] GET /products (latence)
-  - [mineure] GET /products/{id} (latence)
+  - [critique] GET /products/{id} (latence)
   - [critique] GET /users/{id} (latence)
 
 Tableau de bord :  streamlit run outil/dashboard/app.py -- --results C:\Users\damma\Desktop\perf-ia\resultats\shopapi

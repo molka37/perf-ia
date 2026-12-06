@@ -8,7 +8,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from commun import (NOMS_APPS, REPO, applications, creer_application, git, prefs, save_prefs, style,
+from commun import (NOMS_APPS, REPO, applications, cloner_depot, creer_application, git, url_depot_valide, prefs, save_prefs, style,
                     verifier_application)
 
 style()
@@ -166,8 +166,8 @@ with tabs[-1]:
     st.markdown("#### Ajouter une application à tester")
     st.caption("Déposez son plan de test JMeter (.jmx) et dites comment la démarrer : le dossier "
                "`projets-test/<nom>/` et son `perf-ia.json` sont créés pour vous. Le code de l'application "
-               "n'est pas copié ici : à l'étape de mesure (page 3), vous indiquerez où il se trouve "
-               "(un dépôt Git avec deux commits, ou deux dossiers).")
+               "est cloné depuis l'URL du dépôt Git si vous la donnez ; à l'étape de mesure (page 3), "
+               "vous choisirez alors les deux commits à comparer (sinon : deux dossiers).")
     ajoutee = st.session_state.pop("app_ajoutee", None)
     if ajoutee:
         st.success(f"Application « {ajoutee} » ajoutée (dossier projets-test/{ajoutee}). "
@@ -181,6 +181,9 @@ with tabs[-1]:
         jmx = c2.file_uploader("Plan de test JMeter (.jmx)", type=["jmx"],
                                help="Il doit lire ${__P(host,localhost)} et ${__P(port,8001)} ; idéalement aussi "
                                     "users, ramp et duration.")
+        depot_url = st.text_input("URL du dépôt Git de l'application", placeholder="https://github.com/utilisateur/monapp.git",
+                                  help="Le dépôt est cloné pour vous dans un dossier voisin de perf-ia (depots/<nom>). "
+                                       "À la page de mesure, il suffit alors de choisir les deux commits à comparer.")
         demarrage = st.text_input("Commande de démarrage", placeholder="{python} -m uvicorn main:app --port {port}",
                                   help="Lancée dans le dossier de l'application. {port} est remplacé par le port "
                                        "choisi par l'outil, {python} par l'interpréteur Python.")
@@ -226,8 +229,21 @@ with tabs[-1]:
             st.warning(w)
         if labels:
             st.caption(f"Plan lu : {len(labels)} type(s) de requête : " + ", ".join(labels))
+        depot_url = depot_url.strip()
+        if depot_url and not url_depot_valide(depot_url):
+            erreurs.append("L'URL du dépôt doit commencer par https://, http://, ssh:// ou git@ (sans espace).")
+            st.error(erreurs[-1])
+        if not erreurs and depot_url:
+            with st.spinner("Clonage du dépôt…"):
+                ok_clone, chemin_clone, msg_clone = cloner_depot(nom, depot_url)
+            if ok_clone:
+                save_prefs(**{f"clone_{nom}": chemin_clone})
+                st.info(f"Dépôt prêt dans {chemin_clone} ({msg_clone}).")
+            else:
+                erreurs.append(f"Clonage impossible : {msg_clone}")
+                st.error(erreurs[-1])
         if not erreurs:
-            creer_application(nom, jmx_b, demarrage=demarrage, demarrage_windows=demarrage_win,
+            creer_application(nom, jmx_b, depot_url=depot_url, demarrage=demarrage, demarrage_windows=demarrage_win,
                               verification=verification, attente=attente, utilisateurs=utilisateurs,
                               montee=montee, duree=duree, installation=installation, preparation=preparation,
                               env_txt=env_txt, dossier_app=dossier_app, contexte=contexte, gt=gt_b)

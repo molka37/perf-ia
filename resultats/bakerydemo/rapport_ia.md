@@ -29,6 +29,6 @@ Aucune variation n’a été écartée comme bruit (liste vide).
 - Réaliser un nouveau test de charge sur un environnement contrôlé pour confirmer la stabilité des améliorations.  
 
 ## Limites de cette analyse  
-- L’analyse repose uniquement sur les métriques fournies ; aucune donnée supplémentaire n’a été prise en compte.  
-- Le taux d’erreur reste à 100 % (toutes les requêtes retournent 500) ; la décision de livraison doit donc être validée fonctionnellement.  
-- Les variations sont présentées telles quelles, sans calcul supplémentaire.
+- L’analyse repose uniquement sur les métriques collectées lors de ce test unique.  
+- Le taux d’erreur reste à 100 % (toutes les requêtes retournent 500) ; la stabilité fonctionnelle n’est pas évaluée ici.  
+- Les variations sont présentées sans calcul supplémentaire ; aucune analyse statistique approfondie n’a été effectuée au‑delà du seuil de 0.001 indiqué.

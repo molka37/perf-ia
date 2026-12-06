@@ -4,7 +4,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from commun import (NOMS_APPS, OUTIL, PROJETS, REPO, RESULTATS, applications, cmd_affichee, executer, git,
+from commun import (NOMS_APPS, cloner_depot, OUTIL, PROJETS, REPO, RESULTATS, applications, cmd_affichee, executer, git,
                     info_jtl, jload, prefs, save_prefs, style)
 
 style()
@@ -60,6 +60,14 @@ else:
         clone = st.text_input("Dossier du dépôt Git de l'application (clone en dehors de perf-ia)",
                               prefs().get(cle, ""), key=f"in_clone_{app}",
                               placeholder="Exemple : C:\\projets\\" + app + "  (tapez le chemin, puis Entrée)")
+        if not clone and cfg.get("depot_url"):
+            st.info(f"Dépôt enregistré pour cette application : {cfg['depot_url']}")
+            if st.button("Cloner ce dépôt maintenant"):
+                ok_clone, chemin, msg = cloner_depot(app, cfg["depot_url"])
+                if ok_clone:
+                    save_prefs(**{cle: chemin})
+                    st.rerun()
+                st.error(f"Clonage impossible : {msg}")
         if not clone:
             st.info("Indiquez où se trouve le dépôt Git de l'application (`git clone <url> C:\\projets\\" + app
                     + "`), puis les deux commits à comparer.")

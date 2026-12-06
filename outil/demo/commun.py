@@ -177,7 +177,7 @@ def verifier_application(nom, jmx, demarrage, env_txt="", installation="", prepa
 
 def creer_application(nom, jmx, *, demarrage, demarrage_windows="", verification="/", attente=90,
                       utilisateurs=10, montee=5, duree=60, installation="", preparation="", env_txt="",
-                      dossier_app="", contexte="", gt=None) -> Path:
+                      dossier_app="", contexte="", gt=None, depot_url="") -> Path:
     """Crée projets-test/<nom>/ (plan .jmx + perf-ia.json + fichiers facultatifs). À appeler après
     verifier_application. Si l'écriture échoue, le dossier à moitié créé est supprimé."""
     d = PROJETS / nom
@@ -199,6 +199,8 @@ def creer_application(nom, jmx, *, demarrage, demarrage_windows="", verification
                     "montee_s": int(montee), "duree_s": int(duree)})
         if dossier_app.strip():
             cfg["dossier_app"] = dossier_app.strip()
+        if depot_url.strip():
+            cfg["depot_url"] = depot_url.strip()
         (d / f"{nom}.jmx").write_bytes(jmx)
         if contexte.strip():
             (d / "contexte.md").write_text(contexte.strip() + "\n", encoding="utf-8")
@@ -211,6 +213,30 @@ def creer_application(nom, jmx, *, demarrage, demarrage_windows="", verification
         shutil.rmtree(d, ignore_errors=True)
         raise
     return d
+
+
+def url_depot_valide(url: str) -> bool:
+    """URL de dépôt Git acceptée : https://, http://, ssh:// ou git@hote:chemin (jamais une option git)."""
+    return bool(re.match(r"^(https?://|ssh://|git@)[^\s]+$", url.strip()))
+
+
+def cloner_depot(nom: str, url: str) -> tuple[bool, str, str]:
+    """Clone l'application EN DEHORS de perf-ia (dossier voisin « depots/<nom> »).
+    Renvoie (réussi, chemin du clone, message). Si le clone existe déjà, il est réutilisé."""
+    cible = REPO.parent / "depots" / nom
+    if (cible / ".git").exists():
+        return True, str(cible), "dépôt déjà cloné, réutilisé"
+    if cible.exists() and any(cible.iterdir()):
+        return False, str(cible), f"le dossier {cible} existe déjà et n'est pas un dépôt Git"
+    cible.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        r = subprocess.run(["git", "clone", "--", url.strip(), str(cible)], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", timeout=900)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return False, str(cible), f"git clone impossible : {exc}"
+    if r.returncode != 0:
+        return False, str(cible), (r.stderr or r.stdout).strip()[-400:]
+    return True, str(cible), "dépôt cloné"
 
 
 def experiences() -> list[Path]:

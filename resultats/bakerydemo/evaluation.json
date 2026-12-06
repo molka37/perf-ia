@@ -104,9 +104,9 @@
     "taux_hallucination": 0.0
   },
   "cout": {
-    "duree_s": 5.16,
+    "duree_s": 2.68,
     "tokens_entree": 6936,
-    "tokens_sortie": 681,
+    "tokens_sortie": 693,
     "modele": "openai/gpt-oss-120b",
     "tentatives_analyste": 1
   }
