@@ -1,0 +1,113 @@
+{
+  "verite_terrain": [
+    {
+      "id": "K1",
+      "endpoint": "GET /blog/",
+      "type": "latence",
+      "severite_attendue": "majeure",
+      "cause": "Cache de fragment ({% wagtailcache %}) supprimé du gabarit de la liste : les cartes des articles sont recalculées à chaque visite"
+    },
+    {
+      "id": "K2",
+      "endpoint": "GET /breads/{pain}/",
+      "type": "latence",
+      "severite_attendue": "majeure",
+      "cause": "« Pains similaires » : pour chaque autre pain, une requête pour ses ingrédients, une pour son origine, une pour son type (N+1, ~30 requêtes SQL)"
+    },
+    {
+      "id": "K3",
+      "endpoint": "GET /locations/{boulangerie}/",
+      "type": "erreurs",
+      "severite_attendue": "critique",
+      "cause": "Numéro de rue lu avec int() sur la 1re ligne de l'adresse : erreur 500 pour les adresses sans numéro (2 boulangeries sur 6)"
+    },
+    {
+      "id": "K4",
+      "endpoint": "GET /search/?q=",
+      "type": "latence",
+      "severite_attendue": "majeure",
+      "cause": "Suggestions recalculées de façon synchrone toutes les 10 recherches (rendu de toutes les pages) : quelques recherches très lentes (queue, p99)"
+    }
+  ],
+  "sans_ia": {
+    "vrais_positifs": [],
+    "faux_positifs": [],
+    "faux_negatifs": [
+      "get /blog/ | latence",
+      "get /breads/{pain}/ | latence",
+      "get /locations/{boulangerie}/ | erreurs",
+      "get /search/?q= | latence"
+    ],
+    "precision": 0.0,
+    "rappel": 0.0,
+    "f1": 0.0
+  },
+  "ia": {
+    "vrais_positifs": [],
+    "faux_positifs": [],
+    "faux_negatifs": [
+      "get /blog/ | latence",
+      "get /breads/{pain}/ | latence",
+      "get /locations/{boulangerie}/ | erreurs",
+      "get /search/?q= | latence"
+    ],
+    "precision": 0.0,
+    "rappel": 0.0,
+    "f1": 0.0
+  },
+  "severite": {
+    "details": [],
+    "exactitude": null
+  },
+  "goulots": {
+    "reference": [
+      "GET /search/?q=",
+      "GET /blog/",
+      "GET /breads/{pain}/",
+      "GET /breads/",
+      "GET / (accueil)",
+      "GET /locations/",
+      "GET /blog/{article}/",
+      "GET /locations/{boulangerie}/",
+      "GET /api/v2/pages/ (blog)",
+      "GET /api/v2/images/"
+    ],
+    "ia": [],
+    "vrais_positifs": [],
+    "faux_positifs": [],
+    "faux_negatifs": [
+      "get / (accueil)",
+      "get /api/v2/images/",
+      "get /api/v2/pages/ (blog)",
+      "get /blog/",
+      "get /blog/{article}/",
+      "get /breads/",
+      "get /breads/{pain}/",
+      "get /locations/",
+      "get /locations/{boulangerie}/",
+      "get /search/?q="
+    ],
+    "precision": 0.0,
+    "rappel": 0.0,
+    "f1": 0.0
+  },
+  "chiffres_json": {
+    "details": [],
+    "taux_corrects": null
+  },
+  "causes_a_valider": [],
+  "rapport_markdown": {
+    "nombres_verifies": 11,
+    "nombres_introuvables": [],
+    "nombres_calcules_exacts": [],
+    "seuils_cites": [],
+    "taux_hallucination": 0.0
+  },
+  "cout": {
+    "duree_s": 5.16,
+    "tokens_entree": 6936,
+    "tokens_sortie": 681,
+    "modele": "openai/gpt-oss-120b",
+    "tentatives_analyste": 1
+  }
+}

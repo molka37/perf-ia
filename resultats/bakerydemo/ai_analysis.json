@@ -1,0 +1,17 @@
+{
+  "verdict": "OK",
+  "resume": "Toutes les métriques (p50, p95, p99, moyenne) et le taux d'erreur sont en amélioration ou stables entre v1 et v2. Aucun endpoint ne montre de régression statistiquement significative selon le seuil corrigé de 0.001.",
+  "regressions": [],
+  "goulots": [],
+  "variations_ecartees": [],
+  "recommandations": [
+    "Conserver les optimisations introduites dans v2.",
+    "Réaliser un nouveau test de charge sur un environnement contrôlé pour confirmer la stabilité des améliorations."
+  ],
+  "_meta": {
+    "modele": "openai/gpt-oss-120b",
+    "fournisseur": "openai",
+    "tentatives": 1,
+    "ajouts_garde_fou": []
+  }
+}

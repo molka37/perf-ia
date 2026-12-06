@@ -1,7 +1,7 @@
 {
   "meta": {
-    "fichier_v1": "C:\\Users\\damma\\Desktop\\perf-ia\\resultats\\shopapi_v7\\v1.jtl",
-    "fichier_v2": "C:\\Users\\damma\\Desktop\\perf-ia\\resultats\\shopapi_v7\\v2.jtl",
+    "fichier_v1": "C:\\Users\\damma\\Desktop\\perf-ia\\resultats\\shopapi\\v1.jtl",
+    "fichier_v2": "C:\\Users\\damma\\Desktop\\perf-ia\\resultats\\shopapi\\v2.jtl",
     "chauffe_ignoree_s": 5.0,
     "unite": "millisecondes ; variations en % de v1 vers v2"
   },

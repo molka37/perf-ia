@@ -273,43 +273,53 @@ with tabs[0]:
 # 2. Distribution
 # --------------------------------------------------------------------------- #
 with tabs[1]:
-    ep = st.selectbox("Endpoint", [e["endpoint"] for e in eps],
-                      index=0)
+    _noms_ep = [e["endpoint"] for e in eps]
+    _avec_donnees = [n for n in _noms_ep
+                     if ((d1.label == n) & d1.success).any() and ((d2.label == n) & d2.success).any()]
+    ep = st.selectbox("Endpoint", _noms_ep, index=_noms_ep.index(_avec_donnees[0]) if _avec_donnees else 0)
     x1 = d1.loc[(d1.label == ep) & d1.success, "elapsed"].to_numpy()
     x2 = d2.loc[(d2.label == ep) & d2.success, "elapsed"].to_numpy()
-    qs = np.concatenate([np.arange(50, 90, 1), np.arange(90, 99.9, 0.1), [99.9]])
-    a, b = st.columns(2)
-    fig = go.Figure()
-    for lab, x, col in [("v1", x1, C_V1), (lbl2, x2, C_V2)]:
-        fig.add_scatter(x=qs, y=np.percentile(x, qs), name=lab, mode="lines",
-                        line=dict(color=col, width=2),
-                        hovertemplate=f"{lab} : p%{{x:.1f}} = %{{y:.0f}} ms<extra></extra>")
-    for q in (50, 95, 99):
-        fig.add_vline(x=q, line=dict(color=GRID, width=1, dash="dot"),
-                      annotation_text=f"p{q}", annotation_position="top", annotation_font_color=TEXT2)
-    fig.update_layout(hovermode="x unified")
-    base_layout(fig, xtitle="percentile", ytitle="temps de réponse (ms, échelle log)")
-    fig.update_yaxes(type="log", tickvals=[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000])
-    a.markdown("**Courbe des percentiles (p50 → p99,9)**")
-    a.plotly_chart(fig, width="stretch")
-    a.caption("Si les deux courbes se séparent seulement à droite, la régression touche la "
-              "« queue » (p99) : la plupart des utilisateurs ne voient rien, quelques-uns attendent beaucoup.")
+    if x1.size == 0 or x2.size == 0:
+        _vide = [n for n, x in (("v1", x1), (lbl2, x2)) if x.size == 0]
+        st.warning(f"« {ep} » : aucune requête réussie dans {' ni dans '.join(_vide)} (requêtes au total : "
+                   f"v1 = {int((d1.label == ep).sum())}, {lbl2} = {int((d2.label == ep).sum())}). "
+                   "La courbe ne peut pas être tracée. Soit toutes les requêtes de cet endpoint ont échoué "
+                   "(voir le taux d'erreurs dans l'onglet de comparaison), soit son nom dans le .jtl ne "
+                   "correspond pas à summary.json (fichiers issus de deux mesures différentes ?).")
+    else:
+        qs = np.concatenate([np.arange(50, 90, 1), np.arange(90, 99.9, 0.1), [99.9]])
+        a, b = st.columns(2)
+        fig = go.Figure()
+        for lab, x, col in [("v1", x1, C_V1), (lbl2, x2, C_V2)]:
+            fig.add_scatter(x=qs, y=np.percentile(x, qs), name=lab, mode="lines",
+                            line=dict(color=col, width=2),
+                            hovertemplate=f"{lab} : p%{{x:.1f}} = %{{y:.0f}} ms<extra></extra>")
+        for q in (50, 95, 99):
+            fig.add_vline(x=q, line=dict(color=GRID, width=1, dash="dot"),
+                          annotation_text=f"p{q}", annotation_position="top", annotation_font_color=TEXT2)
+        fig.update_layout(hovermode="x unified")
+        base_layout(fig, xtitle="percentile", ytitle="temps de réponse (ms, échelle log)")
+        fig.update_yaxes(type="log", tickvals=[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000])
+        a.markdown("**Courbe des percentiles (p50 → p99,9)**")
+        a.plotly_chart(fig, width="stretch")
+        a.caption("Si les deux courbes se séparent seulement à droite, la régression touche la "
+                  "« queue » (p99) : la plupart des utilisateurs ne voient rien, quelques-uns attendent beaucoup.")
 
-    cap = max(float(np.percentile(np.concatenate([x1, x2]), 97)), 5.0)
-    over1, over2 = int((x1 > cap).sum()), int((x2 > cap).sum())
-    fig = go.Figure()
-    for lab, x, col in [("v1", x1, C_V1), (lbl2, x2, C_V2)]:
-        fig.add_histogram(x=x[x <= cap], name=lab, marker_color=col, 
-                          histnorm="percent", xbins=dict(start=-0.5, end=cap + 0.5,
-                                                         size=max(1.0, round(cap / 40))),
-                          hovertemplate=f"{lab} : %{{x}} ms → %{{y:.1f}} %<extra></extra>")
-    fig.update_layout(barmode="group", bargap=0.15, bargroupgap=0.05)
-    base_layout(fig, xtitle="temps de réponse (ms)", ytitle="% des requêtes")
-    b.markdown("**Répartition des temps de réponse**")
-    b.plotly_chart(fig, width="stretch")
-    b.caption(f"Zoom sur le « corps » de la distribution (≤ {cap:.0f} ms). Au-delà : "
-              f"{over1} requêtes v1 ({100 * over1 / max(len(x1), 1):.1f} %) et "
-              f"{over2} requêtes {lbl2} ({100 * over2 / max(len(x2), 1):.1f} %).")
+        cap = max(float(np.percentile(np.concatenate([x1, x2]), 97)), 5.0)
+        over1, over2 = int((x1 > cap).sum()), int((x2 > cap).sum())
+        fig = go.Figure()
+        for lab, x, col in [("v1", x1, C_V1), (lbl2, x2, C_V2)]:
+            fig.add_histogram(x=x[x <= cap], name=lab, marker_color=col, 
+                              histnorm="percent", xbins=dict(start=-0.5, end=cap + 0.5,
+                                                             size=max(1.0, round(cap / 40))),
+                              hovertemplate=f"{lab} : %{{x}} ms → %{{y:.1f}} %<extra></extra>")
+        fig.update_layout(barmode="group", bargap=0.15, bargroupgap=0.05)
+        base_layout(fig, xtitle="temps de réponse (ms)", ytitle="% des requêtes")
+        b.markdown("**Répartition des temps de réponse**")
+        b.plotly_chart(fig, width="stretch")
+        b.caption(f"Zoom sur le « corps » de la distribution (≤ {cap:.0f} ms). Au-delà : "
+                  f"{over1} requêtes v1 ({100 * over1 / max(len(x1), 1):.1f} %) et "
+                  f"{over2} requêtes {lbl2} ({100 * over2 / max(len(x2), 1):.1f} %).")
 
 # --------------------------------------------------------------------------- #
 # 3. Dans le temps

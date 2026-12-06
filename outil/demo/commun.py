@@ -1,6 +1,9 @@
 """Fonctions et styles partagés par les pages de l'interface de démonstration."""
 import json
+import re
+import shutil
 import subprocess
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import streamlit as st
@@ -72,8 +75,142 @@ def applications() -> list[dict]:
 
 NOMS_APPS = {"shopapi": "ShopAPI (API e-commerce, créée pour le projet)",
              "bibliotheque": "Bibliothèque (API, créée pour le projet)",
-             "bakerydemo": "Wagtail Bakery Demo (vraie application GitHub)",
-             "petclinic": "Spring PetClinic REST (Java, exemple de configuration)"}
+             "bakerydemo": "Wagtail Bakery Demo (vraie application GitHub)"}
+
+
+# --------------------------------------------------------------------------- #
+# Ajouter une application depuis l'interface (formulaire de la page 2)
+# --------------------------------------------------------------------------- #
+NOM_VALIDE = re.compile(r"[a-z0-9][a-z0-9_-]{1,29}")
+
+
+def lire_env(texte: str):
+    """Lignes « NOM=valeur » -> ({nom: valeur}, [erreurs])."""
+    env, erreurs = {}, []
+    for i, ligne in enumerate((texte or "").splitlines(), 1):
+        ligne = ligne.strip()
+        if not ligne or ligne.startswith("#"):
+            continue
+        if "=" not in ligne:
+            erreurs.append(f"Variables d'environnement, ligne {i} : « {ligne} » (attendu : NOM=valeur).")
+            continue
+        k, v = ligne.split("=", 1)
+        env[k.strip()] = v.strip()
+    return env, erreurs
+
+
+def _lignes(texte: str) -> list[str]:
+    return [l.strip() for l in (texte or "").splitlines() if l.strip()]
+
+
+def verifier_application(nom, jmx, demarrage, env_txt="", installation="", preparation="", gt=None):
+    """Vérifie les données du formulaire AVANT de rien écrire.
+    Retourne (erreurs, avertissements, labels des requêtes du plan JMeter)."""
+    erreurs, avertissements, labels = [], [], []
+    if not NOM_VALIDE.fullmatch(nom or ""):
+        erreurs.append("Nom invalide : 2 à 30 caractères, lettres minuscules, chiffres, - et _ (ex. monapp).")
+    elif (PROJETS / nom).exists():
+        erreurs.append(f"Une application « {nom} » existe déjà (dossier projets-test/{nom}).")
+
+    # Le plan JMeter
+    if not jmx:
+        erreurs.append("Déposez le plan de test JMeter (.jmx).")
+    else:
+        try:
+            root = ET.fromstring(jmx)
+        except ET.ParseError as e:
+            root = None
+            erreurs.append(f"Le fichier .jmx n'est pas un XML valide ({e}).")
+        if root is not None:
+            if root.tag != "jmeterTestPlan":
+                erreurs.append("Ce fichier n'est pas un plan de test JMeter (balise <jmeterTestPlan> absente).")
+            else:
+                labels = sorted({s.get("testname") or "(sans nom)" for s in root.iter("HTTPSamplerProxy")})
+                if not labels:
+                    erreurs.append("Le plan ne contient aucune requête HTTP (élément « HTTP Request »).")
+                texte = jmx.decode("utf-8", errors="replace")
+
+                def lit(prop):
+                    return f"__P({prop}" in texte or f"__property({prop}" in texte
+                for prop, quoi in (("host", "l'adresse du serveur"), ("port", "le port")):
+                    if not lit(prop):
+                        erreurs.append(f"Le plan doit lire {quoi} par la propriété JMeter ${{__P({prop},valeur)}} : "
+                                       "l'outil démarre l'application sur un port qu'il choisit lui-même.")
+                for prop, quoi in (("users", "le nombre d'utilisateurs"), ("ramp", "la montée en charge"),
+                                   ("duration", "la durée")):
+                    if not lit(prop):
+                        avertissements.append(f"Le plan ne lit pas ${{__P({prop},valeur)}} : {quoi} du formulaire "
+                                              "sera ignoré (ce sont les valeurs écrites dans le plan qui comptent).")
+
+    # Les commandes
+    demarrage = (demarrage or "").strip()
+    env, e_env = lire_env(env_txt)
+    erreurs += e_env
+    if not demarrage:
+        erreurs.append("Indiquez la commande de démarrage de l'application.")
+    else:
+        try:
+            demarrage.format(port=8101, python="python")
+        except (KeyError, IndexError, ValueError) as e:
+            erreurs.append("Dans la commande de démarrage, seuls {port} et {python} sont permis entre accolades "
+                           f"({e!r}).")
+        if "{port}" not in demarrage and not any("{port}" in v for v in env.values()):
+            erreurs.append("L'application doit écouter sur le port choisi par l'outil : mettez {port} dans la "
+                           "commande (ex. --port {port}) ou dans une variable d'environnement (ex. SERVER_PORT={port}).")
+    for titre, cmds in (("installation", _lignes(installation)), ("préparation", _lignes(preparation))):
+        for c in cmds:
+            try:
+                c.format(python="python")
+            except (KeyError, IndexError, ValueError) as e:
+                erreurs.append(f"Commande de {titre} « {c} » : seul {{python}} est permis entre accolades ({e!r}).")
+
+    # Vérité terrain facultative
+    if gt:
+        try:
+            data = json.loads(gt.decode("utf-8-sig"))
+            if not isinstance(data, dict) or not isinstance(data.get("regressions"), list):
+                raise ValueError("clé « regressions » (liste) absente")
+        except (ValueError, UnicodeDecodeError) as e:
+            erreurs.append(f"Vérité terrain : JSON invalide ({e}). Modèle : projets-test/shopapi/ground_truth.json.")
+    return erreurs, avertissements, labels
+
+
+def creer_application(nom, jmx, *, demarrage, demarrage_windows="", verification="/", attente=90,
+                      utilisateurs=10, montee=5, duree=60, installation="", preparation="", env_txt="",
+                      dossier_app="", contexte="", gt=None) -> Path:
+    """Crée projets-test/<nom>/ (plan .jmx + perf-ia.json + fichiers facultatifs). À appeler après
+    verifier_application. Si l'écriture échoue, le dossier à moitié créé est supprimé."""
+    d = PROJETS / nom
+    d.mkdir(parents=True, exist_ok=False)
+    try:
+        cfg = {"_description": f"{nom} : application ajoutée depuis l'interface.",
+               "demarrage": demarrage.strip()}
+        if demarrage_windows.strip():
+            cfg["demarrage_windows"] = demarrage_windows.strip()
+        env, _ = lire_env(env_txt)
+        if env:
+            cfg["env"] = env
+        if installation.strip():
+            cfg["installation"] = installation.strip()
+        if _lignes(preparation):
+            cfg["preparation"] = _lignes(preparation)
+        cfg.update({"plan_jmeter": f"{nom}.jmx", "verification": verification.strip() or "/",
+                    "attente_demarrage_s": int(attente), "utilisateurs": int(utilisateurs),
+                    "montee_s": int(montee), "duree_s": int(duree)})
+        if dossier_app.strip():
+            cfg["dossier_app"] = dossier_app.strip()
+        (d / f"{nom}.jmx").write_bytes(jmx)
+        if contexte.strip():
+            (d / "contexte.md").write_text(contexte.strip() + "\n", encoding="utf-8")
+            cfg["contexte"] = "contexte.md"
+        if gt:
+            (d / "ground_truth.json").write_bytes(gt)
+            cfg["verite_terrain"] = "ground_truth.json"
+        (d / "perf-ia.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception:
+        shutil.rmtree(d, ignore_errors=True)
+        raise
+    return d
 
 
 def experiences() -> list[Path]:
@@ -96,6 +233,8 @@ def git(repo, *args) -> str:
 def app_de(dossier: Path) -> str:
     """Application testée dans une expérience (d'après versions.json ou le nom du dossier)."""
     v = jload(dossier / "versions.json") or {}
+    if isinstance(v.get("application"), str) and (PROJETS / v["application"]).is_dir():
+        return v["application"]          # écrit par mesurer.py : fonctionne pour toute application ajoutée
     texte = " ".join(str(v.get(k, {}).get("message", "")) for k in ("v1", "v2")).replace("\\", "/")
     for nom in NOMS_APPS:
         if f"projets-test/{nom}/" in texte + "/" or dossier.name.lower().startswith(nom):

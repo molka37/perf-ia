@@ -83,16 +83,16 @@
         "correct": false
       },
       {
-        "endpoint": "GET /users/{id}",
+        "endpoint": "GET /products/{id}",
         "type": "latence",
-        "ia": "critique",
+        "ia": "mineure",
         "attendue": "majeure",
         "correct": false
       },
       {
-        "endpoint": "GET /products/{id}",
+        "endpoint": "GET /users/{id}",
         "type": "latence",
-        "ia": "mineure",
+        "ia": "critique",
         "attendue": "majeure",
         "correct": false
       }
@@ -172,30 +172,6 @@
         "correct": true
       },
       {
-        "endpoint": "GET /users/{id}",
-        "metrique": "p95_ms",
-        "champ": "valeur_v1",
-        "valeur_ia": 7.0,
-        "valeur_reelle": 7.0,
-        "correct": true
-      },
-      {
-        "endpoint": "GET /users/{id}",
-        "metrique": "p95_ms",
-        "champ": "valeur_v2",
-        "valeur_ia": 49.0,
-        "valeur_reelle": 49.0,
-        "correct": true
-      },
-      {
-        "endpoint": "GET /users/{id}",
-        "metrique": "p95_ms",
-        "champ": "variation_pct",
-        "valeur_ia": 600.0,
-        "valeur_reelle": 600.0,
-        "correct": true
-      },
-      {
         "endpoint": "GET /products/{id}",
         "metrique": "p95_ms",
         "champ": "valeur_v1",
@@ -217,6 +193,30 @@
         "champ": "variation_pct",
         "valeur_ia": 16.7,
         "valeur_reelle": 16.7,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /users/{id}",
+        "metrique": "p95_ms",
+        "champ": "valeur_v1",
+        "valeur_ia": 7.0,
+        "valeur_reelle": 7.0,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /users/{id}",
+        "metrique": "p95_ms",
+        "champ": "valeur_v2",
+        "valeur_ia": 49.0,
+        "valeur_reelle": 49.0,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /users/{id}",
+        "metrique": "p95_ms",
+        "champ": "variation_pct",
+        "valeur_ia": 600.0,
+        "valeur_reelle": 600.0,
         "correct": true
       },
       {
@@ -242,45 +242,47 @@
     {
       "endpoint": "GET /orders/{user_id}",
       "type": "latence",
-      "cause_ia": "Modification de la requête qui entraîne un accès DB beaucoup plus lourd ou un appel réseau supplémentaire",
+      "cause_ia": "hypothèse : requête SQL ou appel de service devenu beaucoup plus coûteux dans v2 (ex. jointure manquante, index perdu)",
       "cause_reelle": "Problème N+1 : une requête SQL par commande au lieu d'une jointure",
       "valide_par_etudiant": null
     },
     {
       "endpoint": "GET /products",
       "type": "latence",
-      "cause_ia": "Introduction d’un goulot de contention (ex. lock DB ou cache) qui crée de rares réponses très lentes",
+      "cause_ia": "hypothèse : perte de cache ou appel externe très lent introduit dans v2, créant une queue de réponses très longues",
       "cause_reelle": "Recalcul synchrone du cache de recommandations sur ~3 % des requêtes (latence de queue : surtout visible sur le p99)",
-      "valide_par_etudiant": null
-    },
-    {
-      "endpoint": "GET /users/{id}",
-      "type": "latence",
-      "cause_ia": "Récupération de données utilisateur plus lourde (jointures supplémentaires ou appel à un service externe)",
-      "cause_reelle": "Journal d'audit écrit de façon synchrone à chaque consultation (+30 ms)",
       "valide_par_etudiant": null
     },
     {
       "endpoint": "GET /products/{id}",
       "type": "latence",
-      "cause_ia": "Ajout d’une validation ou d’un calcul supplémentaire sur le produit demandé",
+      "cause_ia": "hypothèse : logique de récupération d'un produit individuel plus lourde (ex. sérialisation JSON plus complexe)",
       "cause_reelle": "Cache mémoire des fiches produit supprimé lors d'un refactoring",
+      "valide_par_etudiant": null
+    },
+    {
+      "endpoint": "GET /users/{id}",
+      "type": "latence",
+      "cause_ia": "hypothèse : appel à un service d'authentification ou de profil utilisateur devenu bloquant dans v2",
+      "cause_reelle": "Journal d'audit écrit de façon synchrone à chaque consultation (+30 ms)",
       "valide_par_etudiant": null
     }
   ],
   "rapport_markdown": {
-    "nombres_verifies": 35,
-    "nombres_introuvables": [],
+    "nombres_verifies": 46,
+    "nombres_introuvables": [
+      "50 %"
+    ],
     "nombres_calcules_exacts": [
-      "+188 %"
+      "+190.1 %"
     ],
     "seuils_cites": [],
-    "taux_hallucination": 0.0
+    "taux_hallucination": 0.022
   },
   "cout": {
-    "duree_s": 7.9,
-    "tokens_entree": 6333,
-    "tokens_sortie": 2912,
+    "duree_s": 7.84,
+    "tokens_entree": 6408,
+    "tokens_sortie": 3245,
     "modele": "openai/gpt-oss-120b",
     "tentatives_analyste": 1
   }

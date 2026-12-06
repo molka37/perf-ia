@@ -1,0 +1,1244 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1796562030947,110,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,191,2,2,http://127.0.0.1:8101/blog/sliced-bread/,95,0,58
+1796562031435,24,GET / (accueil),500,Internal Server Error,Visiteurs 1-2,text,false,,445,173,3,3,http://127.0.0.1:8101/,23,0,3
+1796562032009,35,GET /blog/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,178,4,4,http://127.0.0.1:8101/blog/,35,0,3
+1796562032023,36,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,191,4,4,http://127.0.0.1:8101/blog/sliced-bread/,36,0,3
+1796562032039,30,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-1,text,false,,459,214,4,4,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,30,0,6
+1796562032666,19,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-2,text,false,,459,187,5,5,http://127.0.0.1:8101/api/v2/images/,19,0,3
+1796562032744,37,GET /search/?q=,500,Internal Server Error,Visiteurs 1-4,text,false,,445,190,5,5,http://127.0.0.1:8101/search/?q=iceland,37,0,12
+1796562032806,24,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,191,5,5,http://127.0.0.1:8101/locations/akranes/,23,0,5
+1796562032868,18,GET /breads/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,187,5,5,http://127.0.0.1:8101/breads/?page=2,18,0,2
+1796562033258,21,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-5,text,false,,459,187,6,6,http://127.0.0.1:8101/api/v2/images/,21,0,5
+1796562033475,21,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,195,6,6,http://127.0.0.1:8101/blog/icelandic-baking/,20,0,3
+1796562033491,22,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,187,6,6,http://127.0.0.1:8101/locations/hof/,21,0,4
+1796562033600,12,GET / (accueil),500,Internal Server Error,Visiteurs 1-3,text,false,,445,173,6,6,http://127.0.0.1:8101/,11,0,2
+1796562033770,13,GET /search/?q=,500,Internal Server Error,Visiteurs 1-1,text,false,,445,189,6,6,http://127.0.0.1:8101/search/?q=baking,12,0,2
+1796562033849,19,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-5,text,false,,459,214,7,7,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,19,0,5
+1796562033960,19,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-6,text,false,,459,187,7,7,http://127.0.0.1:8101/api/v2/images/,18,0,3
+1796562034130,21,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,7,7,http://127.0.0.1:8101/blog/,21,0,3
+1796562034378,18,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,194,7,7,http://127.0.0.1:8101/breads/anadama-bread/,18,0,3
+1796562034409,20,GET / (accueil),500,Internal Server Error,Visiteurs 1-5,text,false,,445,173,8,8,http://127.0.0.1:8101/,19,0,4
+1796562034471,39,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,194,8,8,http://127.0.0.1:8101/breads/anadama-bread/,38,0,3
+1796562034488,23,GET /search/?q=,500,Internal Server Error,Visiteurs 1-3,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,22,0,3
+1796562034472,44,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,187,8,8,http://127.0.0.1:8101/locations/vik/,44,0,2
+1796562034598,13,GET / (accueil),500,Internal Server Error,Visiteurs 1-6,text,false,,445,173,8,8,http://127.0.0.1:8101/,13,0,3
+1796562034799,18,GET /search/?q=,500,Internal Server Error,Visiteurs 1-4,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,18,0,2
+1796562035048,34,GET /breads/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,34,0,5
+1796562035065,31,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-8,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,30,0,5
+1796562035096,22,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-3,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,21,0,3
+1796562035204,28,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,189,8,8,http://127.0.0.1:8101/breads/baguette/,28,0,4
+1796562035220,22,GET / (accueil),500,Internal Server Error,Visiteurs 1-6,text,false,,445,173,8,8,http://127.0.0.1:8101/,22,0,2
+1796562035298,18,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-2,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,18,0,2
+1796562035345,22,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,22,0,3
+1796562035470,19,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-7,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,18,0,3
+1796562035595,20,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/akranes/,20,0,4
+1796562035739,24,GET /blog/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,23,0,3
+1796562035754,20,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-1,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,19,0,3
+1796562036021,19,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-3,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,19,0,3
+1796562036052,28,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-7,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,27,0,1
+1796562036052,34,GET /blog/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,33,0,5
+1796562036144,12,GET /search/?q=,500,Internal Server Error,Visiteurs 1-6,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,11,0,1
+1796562036224,10,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-4,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,10,0,2
+1796562036568,18,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-5,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,17,0,3
+1796562036599,21,GET /locations/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,21,0,2
+1796562036694,20,GET / (accueil),500,Internal Server Error,Visiteurs 1-1,text,false,,445,173,8,8,http://127.0.0.1:8101/,20,0,1
+1796562036710,24,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bammy/,24,0,3
+1796562036836,17,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-2,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,17,0,3
+1796562036852,15,GET /blog/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,15,0,2
+1796562037009,134,GET /locations/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,134,0,3
+1796562037088,65,GET /breads/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,64,0,3
+1796562037153,21,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,195,8,8,http://127.0.0.1:8101/blog/icelandic-baking/,20,0,3
+1796562037386,18,GET /locations/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,17,0,2
+1796562037432,41,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-2,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,41,0,4
+1796562037432,47,GET /blog/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,47,0,4
+1796562037448,37,GET /breads/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,36,0,3
+1796562037651,19,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-1,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,17,0,2
+1796562037714,18,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,189,8,8,http://127.0.0.1:8101/blog/wild-yeast/,18,0,2
+1796562037868,19,GET /search/?q=,500,Internal Server Error,Visiteurs 1-5,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,19,0,2
+1796562037900,18,GET /blog/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,17,0,1
+1796562038178,18,GET /search/?q=,500,Internal Server Error,Visiteurs 1-7,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,18,0,2
+1796562038227,20,GET /blog/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,19,0,2
+1796562038304,19,GET /blog/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,19,0,3
+1796562038352,13,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/appam/,12,0,2
+1796562038540,15,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-1,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,15,0,4
+1796562038697,20,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-3,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,20,0,4
+1796562038713,21,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-4,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,20,0,4
+1796562038775,18,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,191,8,8,http://127.0.0.1:8101/blog/sliced-bread/,18,0,2
+1796562038822,17,GET /breads/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,16,0,2
+1796562039058,20,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,187,8,8,http://127.0.0.1:8101/locations/vik/,20,0,3
+1796562039154,19,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-1,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,18,0,3
+1796562039169,21,GET /search/?q=,500,Internal Server Error,Visiteurs 1-2,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,20,0,3
+1796562039327,24,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bazin/,23,0,3
+1796562039359,24,GET /breads/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,24,0,3
+1796562039471,21,GET /blog/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,20,0,4
+1796562039502,23,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bazin/,22,0,3
+1796562039582,20,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-5,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,19,0,3
+1796562039614,22,GET /blog/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,21,0,2
+1796562039909,12,GET /search/?q=,500,Internal Server Error,Visiteurs 1-8,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,12,0,2
+1796562039941,9,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-1,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,9,0,1
+1796562039987,11,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,194,8,8,http://127.0.0.1:8101/blog/joy-baking-soda/,11,0,2
+1796562040003,19,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,196,8,8,http://127.0.0.1:8101/blog/desserts-benefits/,19,0,3
+1796562040082,17,GET /search/?q=,500,Internal Server Error,Visiteurs 1-3,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,17,0,3
+1796562040222,21,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/appam/,21,0,3
+1796562040314,11,GET /locations/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,11,0,2
+1796562040409,20,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,188,8,8,http://127.0.0.1:8101/locations/hofn/,20,0,2
+1796562040471,17,GET / (accueil),500,Internal Server Error,Visiteurs 1-1,text,false,,445,173,8,8,http://127.0.0.1:8101/,17,0,2
+1796562040501,22,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,189,8,8,http://127.0.0.1:8101/blog/wild-yeast/,21,0,2
+1796562040673,19,GET /search/?q=,500,Internal Server Error,Visiteurs 1-2,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,19,0,4
+1796562040705,21,GET /breads/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,20,0,3
+1796562040860,15,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,14,0,1
+1796562040922,19,GET /locations/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,19,0,3
+1796562041015,19,GET /search/?q=,500,Internal Server Error,Visiteurs 1-3,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,18,0,4
+1796562041078,10,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-1,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,10,0,2
+1796562041218,20,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/selfoss/,20,0,2
+1796562041454,18,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bagel/,18,0,2
+1796562041532,11,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-2,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,10,0,2
+1796562041563,20,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-4,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,19,0,4
+1796562041641,20,GET /search/?q=,500,Internal Server Error,Visiteurs 1-6,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,19,0,4
+1796562041672,12,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/anpan/,11,0,1
+1796562041859,19,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,19,0,1
+1796562041876,20,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/bhakri/,20,0,3
+1796562041969,11,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-3,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,11,0,2
+1796562042189,18,GET /search/?q=,500,Internal Server Error,Visiteurs 1-2,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,18,0,3
+1796562042360,14,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,188,8,8,http://127.0.0.1:8101/locations/hofn/,14,0,2
+1796562042424,22,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,189,8,8,http://127.0.0.1:8101/breads/baguette/,21,0,3
+1796562042454,22,GET /breads/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,21,0,4
+1796562042595,17,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-7,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,17,0,3
+1796562042657,26,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-5,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,26,0,4
+1796562042672,20,GET /search/?q=,500,Internal Server Error,Visiteurs 1-1,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,20,0,2
+1796562042750,11,GET /search/?q=,500,Internal Server Error,Visiteurs 1-2,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,11,0,2
+1796562042967,28,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,189,8,8,http://127.0.0.1:8101/blog/wild-yeast/,27,0,4
+1796562042983,21,GET /locations/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,21,0,3
+1796562043046,17,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/bhakri/,17,0,1
+1796562043248,16,GET /search/?q=,500,Internal Server Error,Visiteurs 1-5,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,16,0,1
+1796562043390,17,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,192,8,8,http://127.0.0.1:8101/breads/black-bread/,17,0,2
+1796562043423,16,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,195,8,8,http://127.0.0.1:8101/blog/icelandic-baking/,16,0,1
+1796562043582,15,GET /blog/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,15,0,1
+1796562043597,18,GET /blog/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,18,0,2
+1796562043644,11,GET /blog/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,11,0,2
+1796562043894,21,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bazin/,20,0,4
+1796562043972,13,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,192,8,8,http://127.0.0.1:8101/breads/black-bread/,13,0,1
+1796562043987,17,GET /locations/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,16,0,1
+1796562044003,20,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bagel/,20,0,3
+1796562044176,17,GET /breads/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,16,0,1
+1796562044474,8,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/bhakri/,8,0,1
+1796562044506,5,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-7,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,5,0,1
+1796562044600,4,GET /blog/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,0
+1796562044646,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-1,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,5,0,0
+1796562044738,7,GET /locations/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,7,0,2
+1796562044771,6,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/arepa/,5,0,1
+1796562044927,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-4,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,5,0,1
+1796562045036,5,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562045064,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,192,8,8,http://127.0.0.1:8101/breads/black-bread/,4,0,0
+1796562045191,5,GET /blog/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562045298,6,GET /search/?q=,500,Internal Server Error,Visiteurs 1-6,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,6,0,1
+1796562045318,5,GET /blog/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562045392,9,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,189,8,8,http://127.0.0.1:8101/breads/baguette/,9,0,2
+1796562045442,8,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,8,0,1
+1796562045554,8,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,189,8,8,http://127.0.0.1:8101/breads/baguette/,8,0,2
+1796562045562,4,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-5,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,3,0,0
+1796562045598,7,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/arepa/,7,0,2
+1796562046031,6,GET /search/?q=,500,Internal Server Error,Visiteurs 1-1,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,6,0,0
+1796562046048,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-7,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,4,0,1
+1796562046085,6,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,6,0,1
+1796562046168,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-3,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,4,0,0
+1796562046250,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/bolani/,5,0,1
+1796562046378,5,GET /blog/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562046516,5,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-5,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,5,0,0
+1796562046570,6,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/arepa/,6,0,1
+1796562046625,6,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bagel/,6,0,0
+1796562046698,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-1,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,5,0,1
+1796562046774,7,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/bhakri/,6,0,1
+1796562046845,6,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,189,8,8,http://127.0.0.1:8101/breads/baguette/,6,0,1
+1796562046919,6,GET /search/?q=,500,Internal Server Error,Visiteurs 1-7,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,5,0,1
+1796562047184,4,GET /blog/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,0
+1796562047415,4,GET /locations/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,4,0,0
+1796562047487,5,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-8,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,5,0,1
+1796562047486,19,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,19,0,1
+1796562047594,9,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,196,8,8,http://127.0.0.1:8101/blog/desserts-benefits/,8,0,2
+1796562047662,4,GET /breads/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,4,0,0
+1796562047726,7,GET /blog/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,6,0,2
+1796562047900,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-7,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,4,0,0
+1796562048165,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bazin/,4,0,0
+1796562048204,5,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/akranes/,5,0,1
+1796562048292,5,GET /breads/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,5,0,0
+1796562048326,5,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,0
+1796562048439,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-8,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,4,0,0
+1796562048561,4,GET /blog/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562048586,4,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,193,8,8,http://127.0.0.1:8101/blog/bread-circuses/,4,0,1
+1796562048657,5,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/selfoss/,5,0,1
+1796562048859,5,GET / (accueil),500,Internal Server Error,Visiteurs 1-1,text,false,,445,173,8,8,http://127.0.0.1:8101/,5,0,1
+1796562048943,4,GET / (accueil),500,Internal Server Error,Visiteurs 1-5,text,false,,445,173,8,8,http://127.0.0.1:8101/,4,0,0
+1796562049020,5,GET / (accueil),500,Internal Server Error,Visiteurs 1-2,text,false,,445,173,8,8,http://127.0.0.1:8101/,5,0,0
+1796562049052,4,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-4,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,3,0,0
+1796562049319,7,GET /blog/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,6,0,1
+1796562049347,5,GET /blog/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562049414,6,GET /locations/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,5,0,0
+1796562049432,5,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/selfoss/,5,0,1
+1796562049449,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bammy/,4,0,1
+1796562049644,4,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,187,8,8,http://127.0.0.1:8101/locations/vik/,4,0,1
+1796562049819,5,GET /locations/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,5,0,1
+1796562049989,4,GET / (accueil),500,Internal Server Error,Visiteurs 1-3,text,false,,445,173,8,8,http://127.0.0.1:8101/,4,0,1
+1796562050049,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-4,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,4,0,1
+1796562050076,6,GET / (accueil),500,Internal Server Error,Visiteurs 1-8,text,false,,445,173,8,8,http://127.0.0.1:8101/,6,0,1
+1796562050177,6,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/selfoss/,6,0,1
+1796562050244,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-7,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,4,0,0
+1796562050253,3,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-5,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,3,0,1
+1796562050320,5,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,194,8,8,http://127.0.0.1:8101/blog/joy-baking-soda/,5,0,0
+1796562050588,9,GET /search/?q=,500,Internal Server Error,Visiteurs 1-3,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,8,0,2
+1796562050666,9,GET /breads/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,9,0,2
+1796562050749,5,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,193,8,8,http://127.0.0.1:8101/blog/bread-circuses/,5,0,1
+1796562050952,6,GET / (accueil),500,Internal Server Error,Visiteurs 1-6,text,false,,445,173,8,8,http://127.0.0.1:8101/,6,0,1
+1796562050965,5,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,189,8,8,http://127.0.0.1:8101/blog/wild-yeast/,5,0,1
+1796562051017,5,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,2
+1796562051222,6,GET /search/?q=,500,Internal Server Error,Visiteurs 1-7,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,6,0,1
+1796562051287,5,GET / (accueil),500,Internal Server Error,Visiteurs 1-3,text,false,,445,173,8,8,http://127.0.0.1:8101/,5,0,1
+1796562051313,5,GET /blog/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562051469,6,GET /locations/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,6,0,2
+1796562051507,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/bolani/,5,0,1
+1796562051590,7,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/anpan/,7,0,3
+1796562051873,6,GET /breads/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,6,0,2
+1796562051884,4,GET / (accueil),500,Internal Server Error,Visiteurs 1-3,text,false,,445,173,8,8,http://127.0.0.1:8101/,4,0,1
+1796562051985,9,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,8,0,2
+1796562052010,4,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-1,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,4,0,1
+1796562052105,6,GET /search/?q=,500,Internal Server Error,Visiteurs 1-8,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,5,0,1
+1796562052134,5,GET / (accueil),500,Internal Server Error,Visiteurs 1-2,text,false,,445,173,8,8,http://127.0.0.1:8101/,5,0,1
+1796562052192,6,GET /breads/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,6,0,2
+1796562052314,8,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-6,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,8,0,2
+1796562052551,8,GET /blog/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,8,0,1
+1796562052643,9,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/bhakri/,9,0,2
+1796562052670,8,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,8,0,2
+1796562052725,6,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562052869,4,GET /blog/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,0
+1796562052962,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bammy/,4,0,0
+1796562052983,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,189,8,8,http://127.0.0.1:8101/breads/baguette/,4,0,1
+1796562053047,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-7,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,4,0,0
+1796562053211,9,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,192,8,8,http://127.0.0.1:8101/breads/black-bread/,8,0,2
+1796562053304,6,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,6,0,1
+1796562053366,6,GET /locations/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,6,0,2
+1796562053483,6,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-6,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,6,0,1
+1796562053576,4,GET /blog/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562053581,3,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-8,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,3,0,0
+1796562053604,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,192,8,8,http://127.0.0.1:8101/breads/black-bread/,4,0,1
+1796562053633,8,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-2,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,8,0,2
+1796562053852,8,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-5,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,8,0,2
+1796562053996,7,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,193,8,8,http://127.0.0.1:8101/blog/bread-circuses/,7,0,2
+1796562054062,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bagel/,5,0,2
+1796562054237,5,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,195,8,8,http://127.0.0.1:8101/blog/icelandic-baking/,5,0,1
+1796562054286,4,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-6,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,4,0,1
+1796562054325,6,GET /search/?q=,500,Internal Server Error,Visiteurs 1-1,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,5,0,1
+1796562054399,8,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,8,0,1
+1796562054400,8,GET /blog/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,8,0,1
+1796562054564,7,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,193,8,8,http://127.0.0.1:8101/blog/bread-circuses/,6,0,1
+1796562054711,7,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-3,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,7,0,1
+1796562054850,8,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-4,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,7,0,3
+1796562055010,7,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-6,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,7,0,2
+1796562055062,4,GET /breads/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,4,0,1
+1796562055136,4,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,188,8,8,http://127.0.0.1:8101/locations/hofn/,4,0,1
+1796562055204,6,GET /search/?q=,500,Internal Server Error,Visiteurs 1-1,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,6,0,2
+1796562055224,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-2,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,4,0,1
+1796562055328,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/arepa/,4,0,1
+1796562055334,4,GET /blog/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,0
+1796562055484,4,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,0
+1796562055584,6,GET /breads/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,6,0,2
+1796562055583,11,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bazin/,11,0,3
+1796562055840,7,GET /breads/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,7,0,1
+1796562055841,7,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/arepa/,7,0,1
+1796562055919,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-1,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,4,0,1
+1796562055928,4,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-3,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,4,0,0
+1796562056010,6,GET /blog/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,6,0,1
+1796562056159,6,GET / (accueil),500,Internal Server Error,Visiteurs 1-8,text,false,,445,173,8,8,http://127.0.0.1:8101/,6,0,1
+1796562056248,8,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,8,0,2
+1796562056270,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-6,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,4,0,1
+1796562056539,7,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/bolani/,7,0,2
+1796562056610,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-5,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,5,0,1
+1796562056749,5,GET /breads/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,5,0,1
+1796562056757,6,GET /search/?q=,500,Internal Server Error,Visiteurs 1-2,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,5,0,1
+1796562056915,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-1,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,4,0,1
+1796562057084,6,GET /breads/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,6,0,1
+1796562057144,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/anpan/,5,0,1
+1796562057167,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,192,8,8,http://127.0.0.1:8101/breads/black-bread/,5,0,1
+1796562057316,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bammy/,4,0,0
+1796562057422,6,GET /breads/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,6,0,0
+1796562057424,6,GET /breads/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,5,0,1
+1796562057477,5,GET / (accueil),500,Internal Server Error,Visiteurs 1-7,text,false,,445,173,8,8,http://127.0.0.1:8101/,5,0,1
+1796562057668,5,GET /breads/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,5,0,1
+1796562057820,7,GET /locations/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,7,0,1
+1796562057856,5,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-4,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,5,0,2
+1796562057979,6,GET /search/?q=,500,Internal Server Error,Visiteurs 1-3,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,6,0,1
+1796562057985,3,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/selfoss/,3,0,0
+1796562058163,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-6,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,4,0,1
+1796562058228,7,GET /blog/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,7,0,1
+1796562058402,9,GET /search/?q=,500,Internal Server Error,Visiteurs 1-5,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,9,0,2
+1796562058481,9,GET /blog/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,9,0,2
+1796562058693,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-4,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,5,0,0
+1796562058742,5,GET /blog/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562058816,4,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-1,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,4,0,1
+1796562058829,6,GET /breads/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,5,0,1
+1796562058844,4,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-2,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,4,0,1
+1796562058904,4,GET /breads/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,4,0,1
+1796562059034,4,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,195,8,8,http://127.0.0.1:8101/blog/icelandic-baking/,4,0,0
+1796562059121,5,GET /breads/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,4,0,1
+1796562059321,4,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-1,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,4,0,1
+1796562059330,3,GET / (accueil),500,Internal Server Error,Visiteurs 1-4,text,false,,445,173,8,8,http://127.0.0.1:8101/,3,0,0
+1796562059372,4,GET /blog/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,0
+1796562059560,8,GET /search/?q=,500,Internal Server Error,Visiteurs 1-3,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,7,0,1
+1796562059667,10,GET /locations/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,9,0,2
+1796562059721,8,GET /locations/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,8,0,2
+1796562059743,7,GET /locations/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,7,0,1
+1796562059786,6,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bazin/,6,0,1
+1796562059965,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,192,8,8,http://127.0.0.1:8101/breads/black-bread/,4,0,1
+1796562060109,9,GET /blog/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,9,0,2
+1796562060253,4,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,191,8,8,http://127.0.0.1:8101/blog/sliced-bread/,4,0,1
+1796562060279,4,GET /locations/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,4,0,0
+1796562060290,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-4,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,4,0,0
+1796562060309,5,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,194,8,8,http://127.0.0.1:8101/blog/joy-baking-soda/,4,0,1
+1796562060548,9,GET / (accueil),500,Internal Server Error,Visiteurs 1-8,text,false,,445,173,8,8,http://127.0.0.1:8101/,9,0,2
+1796562060559,3,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,189,8,8,http://127.0.0.1:8101/breads/baguette/,3,0,0
+1796562060781,4,GET /blog/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,0
+1796562061006,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/anpan/,4,0,0
+1796562061019,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/arepa/,4,0,1
+1796562061029,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-4,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,4,0,0
+1796562061089,4,GET / (accueil),500,Internal Server Error,Visiteurs 1-3,text,false,,445,173,8,8,http://127.0.0.1:8101/,4,0,0
+1796562061104,4,GET /blog/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562061301,4,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-7,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,4,0,1
+1796562061397,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-8,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,4,0,1
+1796562061707,6,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,187,8,8,http://127.0.0.1:8101/locations/vik/,6,0,1
+1796562061738,5,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562061746,4,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,187,8,8,http://127.0.0.1:8101/locations/hof/,4,0,0
+1796562061756,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-2,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,4,0,0
+1796562061778,4,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-4,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,4,0,0
+1796562061950,5,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-6,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,5,0,1
+1796562061959,3,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-8,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,3,0,0
+1796562062196,5,GET /breads/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,5,0,1
+1796562062269,4,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-2,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,4,0,0
+1796562062375,4,GET /breads/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,4,0,0
+1796562062475,5,GET / (accueil),500,Internal Server Error,Visiteurs 1-3,text,false,,445,173,8,8,http://127.0.0.1:8101/,5,0,1
+1796562062483,4,GET / (accueil),500,Internal Server Error,Visiteurs 1-4,text,false,,445,173,8,8,http://127.0.0.1:8101/,4,0,0
+1796562062580,4,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,187,8,8,http://127.0.0.1:8101/locations/vik/,4,0,1
+1796562062599,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/bhakri/,4,0,0
+1796562062646,4,GET /locations/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,4,0,1
+1796562062796,5,GET /breads/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,5,0,1
+1796562063047,4,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-2,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,4,0,1
+1796562063198,8,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,189,8,8,http://127.0.0.1:8101/breads/baguette/,7,0,1
+1796562063230,7,GET /breads/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,7,0,2
+1796562063303,7,GET /search/?q=,500,Internal Server Error,Visiteurs 1-1,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,7,0,3
+1796562063472,4,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-3,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,4,0,0
+1796562063523,6,GET / (accueil),500,Internal Server Error,Visiteurs 1-7,text,false,,445,173,8,8,http://127.0.0.1:8101/,6,0,1
+1796562063526,4,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,194,8,8,http://127.0.0.1:8101/blog/joy-baking-soda/,4,0,0
+1796562063598,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-6,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,4,0,0
+1796562063881,4,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,0
+1796562063977,5,GET /breads/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,5,0,1
+1796562063994,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bazin/,3,0,1
+1796562064004,4,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-4,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,4,0,1
+1796562064331,7,GET /search/?q=,500,Internal Server Error,Visiteurs 1-8,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,7,0,2
+1796562064337,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-7,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,4,0,1
+1796562064405,4,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-3,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,4,0,0
+1796562064435,4,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,195,8,8,http://127.0.0.1:8101/blog/icelandic-baking/,4,0,1
+1796562064505,6,GET /locations/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,6,0,1
+1796562064617,4,GET /breads/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,4,0,1
+1796562064742,7,GET /search/?q=,500,Internal Server Error,Visiteurs 1-2,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,6,0,1
+1796562064924,8,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,187,8,8,http://127.0.0.1:8101/locations/vik/,8,0,2
+1796562064969,9,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,189,8,8,http://127.0.0.1:8101/blog/wild-yeast/,9,0,2
+1796562065003,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-7,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,4,0,1
+1796562065100,4,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-5,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,4,0,1
+1796562065208,7,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/anpan/,7,0,1
+1796562065227,4,GET /breads/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,4,0,0
+1796562065435,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-1,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,4,0,0
+1796562065520,6,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-4,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,5,0,1
+1796562065533,5,GET /breads/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,5,0,1
+1796562065701,5,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-5,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,5,0,1
+1796562065717,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-7,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,5,0,1
+1796562065798,5,GET /blog/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562065910,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,189,8,8,http://127.0.0.1:8101/breads/baguette/,5,0,1
+1796562066040,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-8,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,4,0,0
+1796562066126,4,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562066277,6,GET /breads/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,6,0,1
+1796562066308,6,GET /blog/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562066370,6,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-5,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,6,0,1
+1796562066382,4,GET /locations/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,4,0,1
+1796562066459,5,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-2,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,5,0,1
+1796562066763,5,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,196,8,8,http://127.0.0.1:8101/blog/desserts-benefits/,5,0,1
+1796562066793,3,GET / (accueil),500,Internal Server Error,Visiteurs 1-8,text,false,,445,173,8,8,http://127.0.0.1:8101/,3,0,0
+1796562066952,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-4,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,5,0,1
+1796562066961,4,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562066978,3,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-2,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,3,0,0
+1796562067182,8,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-7,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,8,0,3
+1796562067195,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-1,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,5,0,1
+1796562067200,3,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-6,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,3,0,0
+1796562067593,6,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-4,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,6,0,1
+1796562067745,9,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,192,8,8,http://127.0.0.1:8101/breads/black-bread/,8,0,2
+1796562067763,7,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-3,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,7,0,1
+1796562067763,9,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,187,8,8,http://127.0.0.1:8101/locations/hof/,9,0,1
+1796562067781,3,GET / (accueil),500,Internal Server Error,Visiteurs 1-1,text,false,,445,173,8,8,http://127.0.0.1:8101/,3,0,0
+1796562067794,5,GET /locations/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,5,0,1
+1796562067916,8,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-2,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,8,0,2
+1796562068008,5,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-6,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,5,0,1
+1796562068271,4,GET /blog/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,0
+1796562068330,3,GET /search/?q=,500,Internal Server Error,Visiteurs 1-4,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,3,0,0
+1796562068386,7,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,192,8,8,http://127.0.0.1:8101/breads/black-bread/,7,0,1
+1796562068487,10,GET / (accueil),500,Internal Server Error,Visiteurs 1-5,text,false,,445,173,8,8,http://127.0.0.1:8101/,9,0,2
+1796562068571,4,GET /locations/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,4,0,0
+1796562068644,6,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,191,8,8,http://127.0.0.1:8101/blog/sliced-bread/,6,0,1
+1796562068767,9,GET /breads/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,9,0,2
+1796562068785,5,GET / (accueil),500,Internal Server Error,Visiteurs 1-7,text,false,,445,173,8,8,http://127.0.0.1:8101/,5,0,1
+1796562068936,8,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-6,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,7,0,2
+1796562069015,6,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-4,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,6,0,1
+1796562069309,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-1,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,5,0,1
+1796562069331,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-8,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,4,0,0
+1796562069382,5,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,194,8,8,http://127.0.0.1:8101/blog/joy-baking-soda/,5,0,1
+1796562069402,3,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,191,8,8,http://127.0.0.1:8101/blog/sliced-bread/,3,0,1
+1796562069427,4,GET / (accueil),500,Internal Server Error,Visiteurs 1-7,text,false,,445,173,8,8,http://127.0.0.1:8101/,4,0,0
+1796562069430,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-2,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,3,0,0
+1796562069671,9,GET /locations/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,9,0,2
+1796562069863,5,GET /blog/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562069946,4,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-1,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,4,0,1
+1796562070143,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-3,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,4,0,0
+1796562070172,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/anpan/,5,0,0
+1796562070182,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-5,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,4,0,1
+1796562070236,5,GET /locations/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,5,0,1
+1796562070279,5,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,194,8,8,http://127.0.0.1:8101/blog/joy-baking-soda/,5,0,2
+1796562070361,5,GET /blog/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562070472,5,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,196,8,8,http://127.0.0.1:8101/blog/desserts-benefits/,5,0,1
+1796562070663,4,GET /blog/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562070696,4,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562070874,4,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-7,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,4,0,0
+1796562070919,4,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-1,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,4,0,0
+1796562070933,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/anpan/,4,0,1
+1796562071198,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/appam/,4,0,1
+1796562071227,5,GET /breads/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,5,0,1
+1796562071359,6,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/akranes/,6,0,1
+1796562071396,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/anpan/,5,0,1
+1796562071459,4,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-6,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,4,0,1
+1796562071493,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-7,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,4,0,1
+1796562071732,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-8,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,5,0,1
+1796562071754,4,GET /blog/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,0
+1796562071934,5,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562071976,3,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-3,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,3,0,1
+1796562072075,11,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,194,8,8,http://127.0.0.1:8101/breads/anadama-bread/,10,0,1
+1796562072085,10,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/bhakri/,10,0,2
+1796562072266,5,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,189,8,8,http://127.0.0.1:8101/blog/wild-yeast/,5,0,1
+1796562072409,6,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,195,8,8,http://127.0.0.1:8101/blog/icelandic-baking/,6,0,1
+1796562072460,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,192,8,8,http://127.0.0.1:8101/breads/black-bread/,5,0,1
+1796562072526,5,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,194,8,8,http://127.0.0.1:8101/blog/joy-baking-soda/,5,0,1
+1796562072595,4,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,187,8,8,http://127.0.0.1:8101/locations/hof/,4,0,0
+1796562072620,4,GET /breads/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,4,0,1
+1796562072669,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,192,8,8,http://127.0.0.1:8101/breads/black-bread/,5,0,1
+1796562072681,5,GET /locations/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,5,0,1
+1796562072895,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-7,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,4,0,1
+1796562072919,4,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,195,8,8,http://127.0.0.1:8101/blog/icelandic-baking/,4,0,1
+1796562072996,8,GET /breads/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,7,0,1
+1796562073334,8,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,187,8,8,http://127.0.0.1:8101/locations/hof/,8,0,2
+1796562073353,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-3,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,5,0,1
+1796562073459,5,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,193,8,8,http://127.0.0.1:8101/locations/reykjavik/,5,0,1
+1796562073474,4,GET / (accueil),500,Internal Server Error,Visiteurs 1-7,text,false,,445,173,8,8,http://127.0.0.1:8101/,3,0,0
+1796562073562,8,GET /search/?q=,500,Internal Server Error,Visiteurs 1-8,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,8,0,1
+1796562073625,6,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-4,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,6,0,2
+1796562073650,3,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,194,8,8,http://127.0.0.1:8101/breads/anadama-bread/,3,0,1
+1796562073782,8,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,192,8,8,http://127.0.0.1:8101/breads/black-bread/,8,0,3
+1796562073997,8,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,188,8,8,http://127.0.0.1:8101/locations/hofn/,7,0,1
+1796562074038,8,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-5,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,8,0,1
+1796562074311,8,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-8,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,8,0,2
+1796562074326,6,GET /blog/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,6,0,1
+1796562074378,9,GET / (accueil),500,Internal Server Error,Visiteurs 1-2,text,false,,445,173,8,8,http://127.0.0.1:8101/,9,0,2
+1796562074396,5,GET /locations/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,4,0,1
+1796562074405,4,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/akranes/,4,0,1
+1796562074598,9,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,191,8,8,http://127.0.0.1:8101/blog/sliced-bread/,9,0,2
+1796562074643,7,GET /locations/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,7,0,2
+1796562074889,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-1,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,4,0,1
+1796562074912,4,GET /locations/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,4,0,1
+1796562074919,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/appam/,4,0,0
+1796562074926,3,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/appam/,3,0,0
+1796562075003,4,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,187,8,8,http://127.0.0.1:8101/locations/vik/,4,0,0
+1796562075120,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-8,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,4,0,1
+1796562075410,5,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562075532,6,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-6,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,6,0,1
+1796562075537,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-3,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,5,0,1
+1796562075551,4,GET /blog/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562075564,4,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562075619,7,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,187,8,8,http://127.0.0.1:8101/locations/vik/,7,0,1
+1796562075765,9,GET /breads/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,8,0,1
+1796562075925,7,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,7,0,1
+1796562076038,9,GET /blog/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,9,0,2
+1796562076171,8,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-4,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,8,0,2
+1796562076169,12,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-3,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,12,0,4
+1796562076271,5,GET /breads/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,5,0,1
+1796562076290,5,GET / (accueil),500,Internal Server Error,Visiteurs 1-2,text,false,,445,173,8,8,http://127.0.0.1:8101/,5,0,0
+1796562076529,5,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,195,8,8,http://127.0.0.1:8101/blog/icelandic-baking/,5,0,1
+1796562076553,7,GET /locations/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,6,0,1
+1796562076703,5,GET /breads/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,5,0,1
+1796562076813,9,GET /search/?q=,500,Internal Server Error,Visiteurs 1-5,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,9,0,3
+1796562076886,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,194,8,8,http://127.0.0.1:8101/breads/anadama-bread/,4,0,1
+1796562077030,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-2,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,4,0,1
+1796562077090,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-3,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,4,0,1
+1796562077200,9,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bammy/,9,0,2
+1796562077309,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bammy/,5,0,1
+1796562077330,5,GET /locations/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,5,0,1
+1796562077504,5,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-4,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,4,0,1
+1796562077557,5,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-8,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,5,0,2
+1796562077593,4,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/akranes/,4,0,0
+1796562077618,5,GET /breads/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,5,0,1
+1796562077968,6,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,196,8,8,http://127.0.0.1:8101/blog/desserts-benefits/,6,0,1
+1796562078013,5,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-4,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,4,0,1
+1796562078038,5,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-6,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,4,0,1
+1796562078055,5,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,188,8,8,http://127.0.0.1:8101/locations/hofn/,4,0,0
+1796562078184,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bagel/,5,0,1
+1796562078193,5,GET / (accueil),500,Internal Server Error,Visiteurs 1-1,text,false,,445,173,8,8,http://127.0.0.1:8101/,5,0,1
+1796562078228,4,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,187,8,8,http://127.0.0.1:8101/locations/hof/,4,0,1
+1796562078499,5,GET /breads/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,5,0,1
+1796562078631,6,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,6,0,1
+1796562078678,7,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bagel/,7,0,1
+1796562078751,9,GET /search/?q=,500,Internal Server Error,Visiteurs 1-1,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,8,0,2
+1796562078912,6,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/appam/,6,0,1
+1796562079006,9,GET /locations/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,8,0,2
+1796562079014,4,GET /breads/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,4,0,0
+1796562079053,9,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-3,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,8,0,2
+1796562079133,6,GET /locations/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,6,0,1
+1796562079373,5,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,196,8,8,http://127.0.0.1:8101/blog/desserts-benefits/,5,0,1
+1796562079408,5,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/akranes/,5,0,1
+1796562079462,5,GET / (accueil),500,Internal Server Error,Visiteurs 1-6,text,false,,445,173,8,8,http://127.0.0.1:8101/,5,0,1
+1796562079582,8,GET /search/?q=,500,Internal Server Error,Visiteurs 1-3,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,8,0,2
+1796562079590,5,GET /locations/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,4,0,1
+1796562079736,7,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-5,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,7,0,2
+1796562079759,7,GET /locations/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,7,0,1
+1796562079789,8,GET /breads/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,8,0,1
+1796562080197,8,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-7,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,8,0,2
+1796562080218,5,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,195,8,8,http://127.0.0.1:8101/blog/icelandic-baking/,4,0,1
+1796562080315,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-5,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,4,0,1
+1796562080358,8,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/bolani/,8,0,1
+1796562080431,8,GET /locations/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,8,0,2
+1796562080456,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-3,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,5,0,1
+1796562080473,4,GET /blog/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562080669,7,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bazin/,7,0,2
+1796562080776,9,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,189,8,8,http://127.0.0.1:8101/breads/baguette/,8,0,1
+1796562081048,8,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/selfoss/,8,0,2
+1796562081078,6,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/akranes/,6,0,1
+1796562081178,5,GET /blog/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562081223,7,GET /search/?q=,500,Internal Server Error,Visiteurs 1-6,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,7,0,1
+1796562081226,5,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562081287,8,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-3,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,8,0,2
+1796562081422,5,GET /breads/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,5,0,1
+1796562081513,6,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-1,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,6,0,1
+1796562081757,6,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,194,8,8,http://127.0.0.1:8101/breads/anadama-bread/,5,0,1
+1796562081793,6,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-7,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,6,0,1
+1796562081848,4,GET /breads/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,4,0,0
+1796562081872,5,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,187,8,8,http://127.0.0.1:8101/locations/vik/,5,0,1
+1796562081885,4,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,0
+1796562082117,6,GET /breads/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,6,0,1
+1796562082239,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/bolani/,4,0,1
+1796562082412,4,GET /locations/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,4,0,1
+1796562082427,4,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/selfoss/,4,0,1
+1796562082560,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-2,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,5,0,1
+1796562082602,6,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/arepa/,6,0,1
+1796562082648,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-7,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,5,0,1
+1796562082778,6,GET /search/?q=,500,Internal Server Error,Visiteurs 1-4,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,6,0,1
+1796562083056,5,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,188,8,8,http://127.0.0.1:8101/locations/hofn/,5,0,1
+1796562083177,4,GET /locations/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,4,0,1
+1796562083208,4,GET /locations/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,4,0,0
+1796562083233,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/appam/,4,0,1
+1796562083316,6,GET /locations/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,6,0,1
+1796562083420,8,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,8,0,1
+1796562083489,7,GET /locations/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,6,0,1
+1796562083515,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bagel/,5,0,0
+1796562083944,4,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-5,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,4,0,1
+1796562083984,4,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-8,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,4,0,1
+1796562084000,4,GET /breads/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,4,0,1
+1796562084111,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,192,8,8,http://127.0.0.1:8101/breads/black-bread/,5,0,1
+1796562084158,4,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,196,8,8,http://127.0.0.1:8101/blog/desserts-benefits/,4,0,1
+1796562084185,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bammy/,4,0,1
+1796562084398,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/arepa/,5,0,1
+1796562084469,10,GET /breads/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,10,0,2
+1796562084475,5,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,193,8,8,http://127.0.0.1:8101/blog/bread-circuses/,5,0,1
+1796562084621,10,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,192,8,8,http://127.0.0.1:8101/breads/black-bread/,9,0,2
+1796562084657,7,GET / (accueil),500,Internal Server Error,Visiteurs 1-1,text,false,,445,173,8,8,http://127.0.0.1:8101/,6,0,1
+1796562084717,7,GET /blog/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,7,0,2
+1796562084834,8,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/bhakri/,8,0,3
+1796562085028,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-5,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,5,0,1
+1796562085039,3,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,193,8,8,http://127.0.0.1:8101/locations/reykjavik/,3,0,0
+1796562085135,5,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,188,8,8,http://127.0.0.1:8101/locations/hofn/,5,0,0
+1796562085140,3,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-6,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,3,0,0
+1796562085489,4,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,188,8,8,http://127.0.0.1:8101/locations/hofn/,4,0,1
+1796562085541,9,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,9,0,3
+1796562085565,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bagel/,4,0,1
+1796562085594,6,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,194,8,8,http://127.0.0.1:8101/blog/joy-baking-soda/,6,0,1
+1796562085636,4,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-5,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,4,0,1
+1796562085692,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-2,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,4,0,1
+1796562085778,6,GET /search/?q=,500,Internal Server Error,Visiteurs 1-6,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,6,0,1
+1796562085969,8,GET /blog/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,8,0,2
+1796562086076,9,GET /locations/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,9,0,3
+1796562086096,6,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-8,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,6,0,1
+1796562086343,7,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,7,0,1
+1796562086404,6,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/anpan/,5,0,1
+1796562086445,5,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,187,8,8,http://127.0.0.1:8101/locations/vik/,5,0,1
+1796562086485,10,GET /blog/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,10,0,1
+1796562086531,10,GET /breads/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,10,0,2
+1796562086694,10,GET /locations/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,10,0,3
+1796562086882,9,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,189,8,8,http://127.0.0.1:8101/blog/wild-yeast/,8,0,2
+1796562086912,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/arepa/,3,0,1
+1796562087035,5,GET /blog/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562087091,4,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562087232,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-3,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,4,0,1
+1796562087267,9,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,9,0,1
+1796562087272,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-1,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,5,0,1
+1796562087501,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-7,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,5,0,1
+1796562087582,4,GET /blog/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562087669,6,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-4,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,6,0,1
+1796562087704,8,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,194,8,8,http://127.0.0.1:8101/breads/anadama-bread/,8,0,2
+1796562088040,5,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,191,8,8,http://127.0.0.1:8101/blog/sliced-bread/,5,0,1
+1796562088080,7,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-3,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,7,0,2
+1796562088159,5,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,193,8,8,http://127.0.0.1:8101/blog/bread-circuses/,5,0,1
+1796562088186,4,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562088270,5,GET /locations/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,4,0,1
+1796562088351,4,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,191,8,8,http://127.0.0.1:8101/blog/sliced-bread/,4,0,0
+1796562088392,7,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,194,8,8,http://127.0.0.1:8101/breads/anadama-bread/,6,0,1
+1796562088439,7,GET /breads/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,7,0,2
+1796562088602,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-2,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,4,0,1
+1796562088777,4,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/akranes/,4,0,0
+1796562088786,3,GET /search/?q=,500,Internal Server Error,Visiteurs 1-1,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,3,0,1
+1796562088886,8,GET /breads/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,8,0,1
+1796562088943,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-8,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,5,0,1
+1796562088985,4,GET /blog/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,0
+1796562089043,6,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,191,8,8,http://127.0.0.1:8101/blog/sliced-bread/,6,0,1
+1796562089253,7,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,195,8,8,http://127.0.0.1:8101/blog/icelandic-baking/,7,0,2
+1796562089417,7,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-6,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,7,0,2
+1796562089425,3,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,188,8,8,http://127.0.0.1:8101/locations/hofn/,3,0,0
+1796562089650,8,GET /breads/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,7,0,2
+1796562089695,8,GET /search/?q=,500,Internal Server Error,Visiteurs 1-7,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,8,0,3
+1796562089732,7,GET /locations/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,7,0,1
+1796562089782,7,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-5,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,7,0,2
+1796562089817,4,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-8,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,4,0,1
+1796562090130,5,GET / (accueil),500,Internal Server Error,Visiteurs 1-2,text,false,,445,173,8,8,http://127.0.0.1:8101/,5,0,1
+1796562090185,4,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-6,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,3,0,0
+1796562090331,5,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-1,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,5,0,1
+1796562090557,10,GET /search/?q=,500,Internal Server Error,Visiteurs 1-4,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,10,0,2
+1796562090599,4,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-7,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,4,0,1
+1796562090629,5,GET / (accueil),500,Internal Server Error,Visiteurs 1-3,text,false,,445,173,8,8,http://127.0.0.1:8101/,5,0,1
+1796562090676,10,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,195,8,8,http://127.0.0.1:8101/blog/icelandic-baking/,10,0,2
+1796562090731,5,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,191,8,8,http://127.0.0.1:8101/blog/sliced-bread/,5,0,1
+1796562090852,8,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-6,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,8,0,2
+1796562091057,6,GET /blog/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,6,0,2
+1796562091080,4,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-1,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,4,0,0
+1796562091265,4,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,0
+1796562091356,7,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,7,0,1
+1796562091400,5,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,189,8,8,http://127.0.0.1:8101/blog/wild-yeast/,5,0,1
+1796562091432,4,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/selfoss/,3,0,0
+1796562091445,5,GET /blog/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562091681,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bammy/,4,0,0
+1796562091824,7,GET /search/?q=,500,Internal Server Error,Visiteurs 1-6,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,7,0,2
+1796562091941,8,GET /blog/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,8,0,2
+1796562091951,3,GET /search/?q=,500,Internal Server Error,Visiteurs 1-2,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,3,0,0
+1796562091964,6,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-8,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,5,0,1
+1796562092012,5,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-5,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,5,0,1
+1796562092217,8,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,8,0,1
+1796562092230,6,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-1,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,6,0,2
+1796562092349,5,GET /blog/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562092474,10,GET /locations/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,9,0,2
+1796562092594,10,GET /breads/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,10,0,2
+1796562092639,10,GET /breads/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,9,0,2
+1796562092814,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-6,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,4,0,1
+1796562092838,4,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562092898,5,GET / (accueil),500,Internal Server Error,Visiteurs 1-2,text,false,,445,173,8,8,http://127.0.0.1:8101/,5,0,1
+1796562092988,4,GET / (accueil),500,Internal Server Error,Visiteurs 1-1,text,false,,445,173,8,8,http://127.0.0.1:8101/,4,0,0
+1796562093117,9,GET /breads/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,9,0,1
+1796562093176,4,GET /breads/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,4,0,1
+1796562093219,4,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,194,8,8,http://127.0.0.1:8101/blog/joy-baking-soda/,4,0,1
+1796562093285,5,GET / (accueil),500,Internal Server Error,Visiteurs 1-3,text,false,,445,173,8,8,http://127.0.0.1:8101/,5,0,1
+1796562093367,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-6,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,4,0,0
+1796562093669,4,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,0
+1796562093675,4,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/akranes/,4,0,0
+1796562093823,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-3,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,4,0,1
+1796562093831,5,GET /locations/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,4,0,1
+1796562093929,5,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-5,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,5,0,1
+1796562093965,4,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-1,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,4,0,1
+1796562094064,4,GET /blog/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562094114,5,GET /blog/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562094289,6,GET /breads/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,6,0,1
+1796562094409,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-3,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,4,0,0
+1796562094530,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/anpan/,5,0,1
+1796562094534,4,GET /blog/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562094570,4,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562094615,7,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,194,8,8,http://127.0.0.1:8101/blog/joy-baking-soda/,7,0,0
+1796562094729,5,GET /locations/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,5,0,1
+1796562094761,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-6,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,4,0,1
+1796562095128,5,GET / (accueil),500,Internal Server Error,Visiteurs 1-2,text,false,,445,173,8,8,http://127.0.0.1:8101/,5,0,1
+1796562095177,6,GET /search/?q=,500,Internal Server Error,Visiteurs 1-4,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,6,0,1
+1796562095322,6,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,192,8,8,http://127.0.0.1:8101/breads/black-bread/,6,0,1
+1796562095402,7,GET / (accueil),500,Internal Server Error,Visiteurs 1-1,text,false,,445,173,8,8,http://127.0.0.1:8101/,7,0,2
+1796562095445,6,GET /search/?q=,500,Internal Server Error,Visiteurs 1-5,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,6,0,1
+1796562095451,6,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,189,8,8,http://127.0.0.1:8101/blog/wild-yeast/,6,0,1
+1796562095451,7,GET /locations/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,7,0,1
+1796562095521,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/bolani/,5,0,1
+1796562095699,6,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,194,8,8,http://127.0.0.1:8101/blog/joy-baking-soda/,6,0,1
+1796562095847,8,GET /breads/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,8,0,1
+1796562095845,10,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bagel/,10,0,1
+1796562095974,8,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-6,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,8,0,1
+1796562096095,4,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,189,8,8,http://127.0.0.1:8101/blog/wild-yeast/,4,0,1
+1796562096206,11,GET /locations/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,11,0,2
+1796562096218,7,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,193,8,8,http://127.0.0.1:8101/locations/reykjavik/,6,0,1
+1796562096272,6,GET / (accueil),500,Internal Server Error,Visiteurs 1-5,text,false,,445,173,8,8,http://127.0.0.1:8101/,6,0,1
+1796562096666,4,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-4,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,4,0,0
+1796562096686,3,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-3,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,3,0,1
+1796562096755,4,GET /blog/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562096759,3,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-8,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,3,0,0
+1796562096811,6,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-7,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,6,0,1
+1796562096888,7,GET /search/?q=,500,Internal Server Error,Visiteurs 1-5,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,7,0,2
+1796562096919,6,GET /locations/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,6,0,1
+1796562097016,5,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-1,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,5,0,1
+1796562097192,8,GET /blog/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,8,0,2
+1796562097253,4,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562097371,5,GET /breads/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,5,0,1
+1796562097487,7,GET / (accueil),500,Internal Server Error,Visiteurs 1-5,text,false,,445,173,8,8,http://127.0.0.1:8101/,7,0,2
+1796562097537,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-6,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,4,0,0
+1796562097542,4,GET /blog/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562097581,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/bhakri/,5,0,1
+1796562097612,5,GET / (accueil),500,Internal Server Error,Visiteurs 1-1,text,false,,445,173,8,8,http://127.0.0.1:8101/,5,0,0
+1796562097965,7,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,187,8,8,http://127.0.0.1:8101/locations/hof/,7,0,1
+1796562098093,6,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,187,8,8,http://127.0.0.1:8101/locations/vik/,6,0,1
+1796562098112,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bammy/,4,0,1
+1796562098155,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,189,8,8,http://127.0.0.1:8101/breads/baguette/,5,0,1
+1796562098258,5,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-6,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,5,0,1
+1796562098332,7,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/arepa/,7,0,1
+1796562098335,6,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-8,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,6,0,1
+1796562098364,4,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,194,8,8,http://127.0.0.1:8101/blog/joy-baking-soda/,4,0,0
+1796562098710,7,GET /search/?q=,500,Internal Server Error,Visiteurs 1-3,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,7,0,2
+1796562098742,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-4,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,4,0,1
+1796562098806,8,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-5,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,8,0,2
+1796562098903,5,GET /locations/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,5,0,1
+1796562098923,8,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-6,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,8,0,0
+1796562098925,9,GET / (accueil),500,Internal Server Error,Visiteurs 1-7,text,false,,445,173,8,8,http://127.0.0.1:8101/,9,0,0
+1796562098931,12,GET / (accueil),500,Internal Server Error,Visiteurs 1-2,text,false,,445,173,8,8,http://127.0.0.1:8101/,12,0,2
+1796562099183,4,GET /locations/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,4,0,1
+1796562099373,9,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,196,8,8,http://127.0.0.1:8101/blog/desserts-benefits/,9,0,1
+1796562099390,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/appam/,5,0,1
+1796562099507,9,GET /blog/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,9,0,1
+1796562099531,9,GET /breads/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,9,0,2
+1796562099657,5,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-7,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,5,0,1
+1796562099664,4,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,191,8,8,http://127.0.0.1:8101/blog/sliced-bread/,4,0,0
+1796562099786,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/appam/,5,0,1
+1796562100140,6,GET /breads/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,6,0,1
+1796562100172,5,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-3,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,5,0,1
+1796562100212,9,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,196,8,8,http://127.0.0.1:8101/blog/desserts-benefits/,8,0,2
+1796562100363,10,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/akranes/,10,0,3
+1796562100437,8,GET /search/?q=,500,Internal Server Error,Visiteurs 1-6,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,8,0,2
+1796562100554,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-7,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,4,0,1
+1796562100647,7,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/selfoss/,7,0,1
+1796562100662,6,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/appam/,6,0,1
+1796562100737,12,GET /blog/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,12,0,3
+1796562101009,5,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,196,8,8,http://127.0.0.1:8101/blog/desserts-benefits/,5,0,1
+1796562101047,5,GET /blog/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562101237,5,GET /locations/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,5,0,1
+1796562101373,11,GET /search/?q=,500,Internal Server Error,Visiteurs 1-5,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,10,0,2
+1796562101403,9,GET /breads/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,9,0,1
+1796562101431,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-7,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,5,0,1
+1796562101427,11,GET /search/?q=,500,Internal Server Error,Visiteurs 1-1,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,11,0,2
+1796562101490,8,GET /search/?q=,500,Internal Server Error,Visiteurs 1-2,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,8,0,2
+1796562101744,4,GET / (accueil),500,Internal Server Error,Visiteurs 1-3,text,false,,445,173,8,8,http://127.0.0.1:8101/,4,0,1
+1796562101811,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-8,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,5,0,1
+1796562101844,4,GET /breads/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,4,0,1
+1796562101904,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,194,8,8,http://127.0.0.1:8101/breads/anadama-bread/,5,0,1
+1796562102014,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-2,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,4,0,1
+1796562102040,5,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,188,8,8,http://127.0.0.1:8101/locations/hofn/,5,0,0
+1796562102148,5,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-6,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,5,0,1
+1796562102183,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bagel/,4,0,1
+1796562102263,8,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/appam/,8,0,1
+1796562102419,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-8,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,4,0,1
+1796562102657,5,GET / (accueil),500,Internal Server Error,Visiteurs 1-6,text,false,,445,173,8,8,http://127.0.0.1:8101/,5,0,1
+1796562102678,4,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562102801,4,GET /blog/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562102822,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-3,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,5,0,1
+1796562102904,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/anpan/,5,0,2
+1796562102958,5,GET / (accueil),500,Internal Server Error,Visiteurs 1-7,text,false,,445,173,8,8,http://127.0.0.1:8101/,5,0,2
+1796562103051,5,GET /locations/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,5,0,1
+1796562103247,3,GET /search/?q=,500,Internal Server Error,Visiteurs 1-8,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,3,0,0
+1796562103359,6,GET /breads/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,6,0,1
+1796562103557,5,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/selfoss/,5,0,1
+1796562103562,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,192,8,8,http://127.0.0.1:8101/breads/black-bread/,4,0,0
+1796562103590,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-1,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,4,0,0
+1796562103606,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-3,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,4,0,1
+1796562103656,6,GET /blog/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,6,0,1
+1796562103943,4,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-7,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,4,0,1
+1796562104207,4,GET /blog/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562104272,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,194,8,8,http://127.0.0.1:8101/breads/anadama-bread/,4,0,0
+1796562104352,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-5,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,5,0,1
+1796562104357,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-2,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,4,0,1
+1796562104388,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-1,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,4,0,1
+1796562104502,5,GET / (accueil),500,Internal Server Error,Visiteurs 1-3,text,false,,445,173,8,8,http://127.0.0.1:8101/,5,0,1
+1796562104543,4,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,187,8,8,http://127.0.0.1:8101/locations/vik/,4,0,1
+1796562104750,5,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,194,8,8,http://127.0.0.1:8101/blog/joy-baking-soda/,5,0,1
+1796562104818,6,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,187,8,8,http://127.0.0.1:8101/locations/vik/,6,0,1
+1796562104939,4,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,0
+1796562105133,6,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bazin/,6,0,1
+1796562105217,4,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-2,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,4,0,1
+1796562105278,4,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,187,8,8,http://127.0.0.1:8101/locations/vik/,4,0,1
+1796562105325,7,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-7,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,7,0,2
+1796562105386,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,194,8,8,http://127.0.0.1:8101/breads/anadama-bread/,4,0,0
+1796562105398,3,GET /locations/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,3,0,0
+1796562105646,5,GET /locations/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,5,0,1
+1796562105654,4,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-5,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,4,0,1
+1796562105929,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-6,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,4,0,0
+1796562106002,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/bhakri/,4,0,1
+1796562106201,5,GET /locations/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,5,0,1
+1796562106221,4,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,188,8,8,http://127.0.0.1:8101/locations/hofn/,4,0,0
+1796562106316,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-3,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,5,0,1
+1796562106380,5,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562106556,5,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562106592,3,GET /search/?q=,500,Internal Server Error,Visiteurs 1-1,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,3,0,0
+1796562106590,15,GET /blog/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,15,0,0
+1796562106685,4,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-6,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,4,0,0
+1796562106886,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-2,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,4,0,0
+1796562106918,4,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-4,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,4,0,1
+1796562106943,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-7,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,4,0,1
+1796562107121,5,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,188,8,8,http://127.0.0.1:8101/locations/hofn/,5,0,1
+1796562107258,5,GET /blog/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562107432,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bazin/,5,0,1
+1796562107471,6,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,6,0,1
+1796562107481,5,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562107554,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/appam/,4,0,0
+1796562107581,4,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-1,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,4,0,1
+1796562107732,4,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,196,8,8,http://127.0.0.1:8101/blog/desserts-benefits/,4,0,0
+1796562107794,6,GET /blog/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,6,0,1
+1796562107879,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-3,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,4,0,0
+1796562108098,4,GET /blog/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562108234,4,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,187,8,8,http://127.0.0.1:8101/locations/vik/,4,0,1
+1796562108291,5,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562108354,4,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/selfoss/,4,0,1
+1796562108413,5,GET /blog/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562108455,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bammy/,4,0,1
+1796562108572,5,GET /blog/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562108758,5,GET /blog/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562108875,6,GET /locations/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,6,0,1
+1796562108956,4,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/selfoss/,4,0,1
+1796562109087,6,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,187,8,8,http://127.0.0.1:8101/locations/vik/,6,0,1
+1796562109150,7,GET /breads/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,7,0,2
+1796562109214,9,GET /blog/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,9,0,2
+1796562109274,7,GET /breads/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,7,0,1
+1796562109288,4,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,194,8,8,http://127.0.0.1:8101/blog/joy-baking-soda/,4,0,1
+1796562109528,6,GET /breads/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,6,0,1
+1796562109618,5,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,191,8,8,http://127.0.0.1:8101/blog/sliced-bread/,4,0,1
+1796562109679,5,GET /locations/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,5,0,1
+1796562109786,8,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-2,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,8,0,1
+1796562109820,7,GET /search/?q=,500,Internal Server Error,Visiteurs 1-4,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,7,0,2
+1796562109857,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,194,8,8,http://127.0.0.1:8101/breads/anadama-bread/,4,0,1
+1796562110042,4,GET /locations/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,4,0,1
+1796562110159,5,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562110306,5,GET /locations/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,5,0,1
+1796562110375,8,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,193,8,8,http://127.0.0.1:8101/locations/reykjavik/,8,0,2
+1796562110543,6,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,192,8,8,http://127.0.0.1:8101/breads/black-bread/,6,0,1
+1796562110566,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-1,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,4,0,0
+1796562110668,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/bhakri/,5,0,1
+1796562110691,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-6,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,4,0,0
+1796562110706,3,GET /search/?q=,500,Internal Server Error,Visiteurs 1-4,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,3,0,0
+1796562110871,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-5,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,5,0,1
+1796562110977,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bammy/,5,0,1
+1796562111017,5,GET /breads/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,5,0,1
+1796562111159,5,GET /locations/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,5,0,1
+1796562111368,7,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,191,8,8,http://127.0.0.1:8101/blog/sliced-bread/,7,0,1
+1796562111496,5,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,191,8,8,http://127.0.0.1:8101/blog/sliced-bread/,5,0,0
+1796562111545,4,GET /blog/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,0
+1796562111611,4,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-3,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,4,0,0
+1796562111624,4,GET /blog/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,0
+1796562111678,9,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,9,0,2
+1796562111972,5,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,195,8,8,http://127.0.0.1:8101/blog/icelandic-baking/,4,0,1
+1796562111993,7,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-1,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,6,0,1
+1796562112104,4,GET /blog/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,0
+1796562112113,3,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-6,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,3,0,0
+1796562112215,4,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-5,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,4,0,1
+1796562112227,5,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-4,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,5,0,1
+1796562112406,6,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/bhakri/,6,0,1
+1796562112572,4,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-8,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,4,0,0
+1796562112595,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/appam/,4,0,0
+1796562112635,4,GET /locations/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,4,0,1
+1796562112801,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-4,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,4,0,1
+1796562112842,5,GET / (accueil),500,Internal Server Error,Visiteurs 1-5,text,false,,445,173,8,8,http://127.0.0.1:8101/,5,0,1
+1796562112882,4,GET /locations/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,4,0,1
+1796562113047,5,GET /locations/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,5,0,1
+1796562113114,4,GET / (accueil),500,Internal Server Error,Visiteurs 1-3,text,false,,445,173,8,8,http://127.0.0.1:8101/,4,0,0
+1796562113531,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/arepa/,5,0,0
+1796562113556,3,GET /blog/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,3,0,0
+1796562113623,4,GET /blog/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562113627,3,GET /blog/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,3,0,1
+1796562113652,5,GET /breads/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,5,0,1
+1796562113707,4,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,0
+1796562113739,6,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,0
+1796562113950,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-2,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,4,0,0
+1796562114240,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bagel/,5,0,1
+1796562114256,6,GET / (accueil),500,Internal Server Error,Visiteurs 1-4,text,false,,445,173,8,8,http://127.0.0.1:8101/,6,0,1
+1796562114258,5,GET /blog/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,0
+1796562114336,4,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,193,8,8,http://127.0.0.1:8101/blog/bread-circuses/,4,0,0
+1796562114398,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/appam/,3,0,0
+1796562114490,5,GET /locations/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,5,0,1
+1796562114724,5,GET /breads/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,5,0,1
+1796562114757,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/arepa/,5,0,1
+1796562114822,7,GET /blog/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,7,0,0
+1796562114845,6,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-1,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,6,0,1
+1796562114927,5,GET /blog/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562114973,7,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,196,8,8,http://127.0.0.1:8101/blog/desserts-benefits/,7,0,1
+1796562115171,6,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-4,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,6,0,1
+1796562115178,4,GET /blog/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562115262,5,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562115520,5,GET / (accueil),500,Internal Server Error,Visiteurs 1-3,text,false,,445,173,8,8,http://127.0.0.1:8101/,4,0,0
+1796562115534,4,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-1,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,4,0,1
+1796562115772,3,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-2,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,3,0,0
+1796562115797,7,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/arepa/,7,0,1
+1796562115842,6,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,6,0,1
+1796562115858,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bagel/,4,0,1
+1796562115944,7,GET / (accueil),500,Internal Server Error,Visiteurs 1-7,text,false,,445,173,8,8,http://127.0.0.1:8101/,7,0,1
+1796562116102,4,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,187,8,8,http://127.0.0.1:8101/locations/hof/,4,0,1
+1796562116100,7,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/akranes/,7,0,1
+1796562116316,4,GET /breads/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,4,0,1
+1796562116551,10,GET /breads/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,10,0,2
+1796562116575,5,GET /blog/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,0
+1796562116599,4,GET /breads/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,4,0,1
+1796562116705,5,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562116767,7,GET /blog/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,7,0,0
+1796562116768,7,GET /locations/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,7,0,0
+1796562116861,8,GET /locations/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,8,0,1
+1796562117024,6,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,195,8,8,http://127.0.0.1:8101/blog/icelandic-baking/,6,0,1
+1796562117300,8,GET /breads/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,8,0,1
+1796562117301,10,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-6,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,10,0,1
+1796562117519,7,GET / (accueil),500,Internal Server Error,Visiteurs 1-4,text,false,,445,173,8,8,http://127.0.0.1:8101/,6,0,2
+1796562117536,4,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-7,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,4,0,0
+1796562117592,9,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/bolani/,9,0,2
+1796562117618,6,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-2,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,6,0,1
+1796562117760,6,GET /blog/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,6,0,1
+1796562117995,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-3,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,4,0,1
+1796562118091,8,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,187,8,8,http://127.0.0.1:8101/locations/vik/,8,0,1
+1796562118120,6,GET / (accueil),500,Internal Server Error,Visiteurs 1-8,text,false,,445,173,8,8,http://127.0.0.1:8101/,6,0,1
+1796562118299,4,GET /breads/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,4,0,1
+1796562118424,4,GET /breads/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,4,0,1
+1796562118446,5,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,195,8,8,http://127.0.0.1:8101/blog/icelandic-baking/,4,0,1
+1796562118508,7,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,196,8,8,http://127.0.0.1:8101/blog/desserts-benefits/,7,0,1
+1796562118593,4,GET / (accueil),500,Internal Server Error,Visiteurs 1-5,text,false,,445,173,8,8,http://127.0.0.1:8101/,4,0,0
+1796562118835,4,GET / (accueil),500,Internal Server Error,Visiteurs 1-6,text,false,,445,173,8,8,http://127.0.0.1:8101/,4,0,0
+1796562118874,4,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/akranes/,4,0,0
+1796562119028,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/bolani/,4,0,1
+1796562119230,4,GET / (accueil),500,Internal Server Error,Visiteurs 1-4,text,false,,445,173,8,8,http://127.0.0.1:8101/,4,0,1
+1796562119260,4,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-1,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,4,0,0
+1796562119351,6,GET /blog/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,6,0,1
+1796562119370,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-5,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,4,0,1
+1796562119505,8,GET / (accueil),500,Internal Server Error,Visiteurs 1-6,text,false,,445,173,8,8,http://127.0.0.1:8101/,8,0,1
+1796562119509,6,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-2,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,6,0,0
+1796562119694,5,GET / (accueil),500,Internal Server Error,Visiteurs 1-8,text,false,,445,173,8,8,http://127.0.0.1:8101/,4,0,0
+1796562119788,6,GET /blog/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,6,0,1
+1796562119863,6,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-7,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,6,0,1
+1796562119910,5,GET /breads/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,5,0,1
+1796562120020,6,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/bhakri/,6,0,1
+1796562120162,6,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-5,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,6,0,1
+1796562120190,5,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,188,8,8,http://127.0.0.1:8101/locations/hofn/,5,0,1
+1796562120327,7,GET /blog/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,7,0,1
+1796562120430,3,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,193,8,8,http://127.0.0.1:8101/blog/bread-circuses/,3,0,0
+1796562120436,3,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-3,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,3,0,0
+1796562120600,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bazin/,4,0,1
+1796562120755,4,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562120791,4,GET /breads/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,4,0,0
+1796562120807,3,GET /locations/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,3,0,0
+1796562120879,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-6,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,4,0,1
+1796562121055,4,GET /blog/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,3,0,0
+1796562121130,5,GET /blog/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562121136,3,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,187,8,8,http://127.0.0.1:8101/locations/vik/,3,0,0
+1796562121466,4,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,196,8,8,http://127.0.0.1:8101/blog/desserts-benefits/,4,0,0
+1796562121485,7,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-4,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,7,0,1
+1796562121536,5,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,191,8,8,http://127.0.0.1:8101/blog/sliced-bread/,5,0,1
+1796562121713,4,GET /locations/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,4,0,1
+1796562121722,4,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-8,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,4,0,1
+1796562121779,4,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-1,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,3,0,0
+1796562121845,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,192,8,8,http://127.0.0.1:8101/breads/black-bread/,4,0,0
+1796562121989,5,GET /breads/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,5,0,1
+1796562122094,6,GET /breads/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,6,0,1
+1796562122219,4,GET / (accueil),500,Internal Server Error,Visiteurs 1-4,text,false,,445,173,8,8,http://127.0.0.1:8101/,4,0,0
+1796562122230,4,GET /blog/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,0
+1796562122364,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/bhakri/,4,0,0
+1796562122485,6,GET /blog/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562122589,5,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/akranes/,5,0,0
+1796562122611,4,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,195,8,8,http://127.0.0.1:8101/blog/icelandic-baking/,4,0,0
+1796562122680,6,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,191,8,8,http://127.0.0.1:8101/blog/sliced-bread/,6,0,1
+1796562122781,4,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/akranes/,4,0,1
+1796562122788,6,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bazin/,6,0,1
+1796562122865,5,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/selfoss/,4,0,1
+1796562123165,8,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-1,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,8,0,1
+1796562123195,6,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-5,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,6,0,0
+1796562123350,5,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,194,8,8,http://127.0.0.1:8101/blog/joy-baking-soda/,5,0,0
+1796562123354,7,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/bhakri/,7,0,1
+1796562123424,6,GET /locations/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,6,0,1
+1796562123450,6,GET /blog/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,6,0,1
+1796562123563,7,GET /blog/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,7,0,1
+1796562123790,5,GET /locations/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,4,0,0
+1796562123999,4,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562124141,4,GET /blog/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,0
+1796562124148,3,GET / (accueil),500,Internal Server Error,Visiteurs 1-3,text,false,,445,173,8,8,http://127.0.0.1:8101/,3,0,0
+1796562124163,3,GET /locations/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,3,0,0
+1796562124283,5,GET /locations/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,5,0,1
+1796562124336,5,GET /blog/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562124341,4,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/akranes/,4,0,1
+1796562124492,4,GET /breads/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,4,0,0
+1796562124699,5,GET /locations/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,5,0,1
+1796562124723,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/appam/,4,0,1
+1796562124954,5,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-5,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,5,0,1
+1796562125107,7,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/appam/,7,0,0
+1796562125109,7,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-6,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,7,0,0
+1796562125136,9,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,187,8,8,http://127.0.0.1:8101/locations/vik/,9,0,1
+1796562125258,4,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,195,8,8,http://127.0.0.1:8101/blog/icelandic-baking/,3,0,0
+1796562125312,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/arepa/,4,0,1
+1796562125530,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-5,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,4,0,0
+1796562125566,6,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-1,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,6,0,1
+1796562125582,5,GET /locations/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,5,0,0
+1796562125846,5,GET / (accueil),500,Internal Server Error,Visiteurs 1-3,text,false,,445,173,8,8,http://127.0.0.1:8101/,5,0,0
+1796562125863,4,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-4,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,4,0,1
+1796562126032,6,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/appam/,6,0,1
+1796562126169,4,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-8,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,4,0,1
+1796562126191,6,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/appam/,6,0,1
+1796562126287,6,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,189,8,8,http://127.0.0.1:8101/breads/baguette/,6,0,1
+1796562126367,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bazin/,5,0,1
+1796562126521,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-1,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,4,0,1
+1796562126534,3,GET / (accueil),500,Internal Server Error,Visiteurs 1-5,text,false,,445,173,8,8,http://127.0.0.1:8101/,3,0,0
+1796562126659,8,GET /blog/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,8,0,1
+1796562126703,7,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,194,8,8,http://127.0.0.1:8101/breads/anadama-bread/,7,0,1
+1796562126883,7,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,192,8,8,http://127.0.0.1:8101/breads/black-bread/,7,0,1
+1796562126986,7,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/arepa/,7,0,1
+1796562126994,3,GET /search/?q=,500,Internal Server Error,Visiteurs 1-8,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,3,0,1
+1796562127073,5,GET /blog/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562127196,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/arepa/,4,0,1
+1796562127307,4,GET /blog/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562127366,4,GET /locations/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,4,0,1
+1796562127499,4,GET /blog/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,0
+1796562127590,4,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,195,8,8,http://127.0.0.1:8101/blog/icelandic-baking/,4,0,0
+1796562127657,6,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/anpan/,6,0,1
+1796562127757,6,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-1,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,6,0,1
+1796562127759,6,GET / (accueil),500,Internal Server Error,Visiteurs 1-2,text,false,,445,173,8,8,http://127.0.0.1:8101/,6,0,0
+1796562127799,5,GET /breads/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,5,0,1
+1796562127983,7,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bammy/,7,0,2
+1796562128001,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-6,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,5,0,1
+1796562128086,6,GET / (accueil),500,Internal Server Error,Visiteurs 1-8,text,false,,445,173,8,8,http://127.0.0.1:8101/,6,0,1
+1796562128282,4,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562128350,6,GET /breads/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,5,0,1
+1796562128505,4,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-1,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,4,0,1
+1796562128530,6,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-6,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,6,0,1
+1796562128601,6,GET /breads/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,6,0,1
+1796562128609,4,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/selfoss/,4,0,1
+1796562128735,6,GET /search/?q=,500,Internal Server Error,Visiteurs 1-5,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,6,0,1
+1796562128758,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bazin/,4,0,1
+1796562128989,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/bolani/,5,0,1
+1796562129023,3,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-1,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,3,0,0
+1796562129080,4,GET /locations/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,4,0,1
+1796562129130,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-6,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,5,0,1
+1796562129140,4,GET /blog/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,0
+1796562129343,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-8,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,5,0,1
+1796562129610,5,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-5,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,5,0,1
+1796562129655,9,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bagel/,9,0,1
+1796562129675,4,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-7,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,4,0,1
+1796562129711,4,GET /breads/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,4,0,0
+1796562129815,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-1,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,4,0,0
+1796562129948,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-6,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,4,0,1
+1796562129974,6,GET /search/?q=,500,Internal Server Error,Visiteurs 1-3,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,6,0,1
+1796562130242,7,GET / (accueil),500,Internal Server Error,Visiteurs 1-7,text,false,,445,173,8,8,http://127.0.0.1:8101/,7,0,2
+1796562130268,7,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,196,8,8,http://127.0.0.1:8101/blog/desserts-benefits/,7,0,1
+1796562130310,7,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,7,0,2
+1796562130381,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,189,8,8,http://127.0.0.1:8101/breads/baguette/,4,0,1
+1796562130388,3,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-2,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,3,0,1
+1796562130442,6,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-5,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,6,0,1
+1796562130588,6,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,193,8,8,http://127.0.0.1:8101/locations/reykjavik/,5,0,1
+1796562130637,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-3,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,5,0,1
+1796562130847,7,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,7,0,1
+1796562130859,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-8,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,4,0,0
+1796562130999,11,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,194,8,8,http://127.0.0.1:8101/breads/anadama-bread/,11,0,2
+1796562131040,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bammy/,5,0,1
+1796562131154,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-1,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,4,0,1
+1796562131162,5,GET /blog/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562131173,6,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/akranes/,6,0,1
+1796562131191,5,GET /locations/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,5,0,1
+1796562131475,10,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,194,8,8,http://127.0.0.1:8101/breads/anadama-bread/,10,0,3
+1796562131546,6,GET /search/?q=,500,Internal Server Error,Visiteurs 1-8,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,6,0,2
+1796562131559,4,GET / (accueil),500,Internal Server Error,Visiteurs 1-7,text,false,,445,173,8,8,http://127.0.0.1:8101/,4,0,1
+1796562131681,8,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/bolani/,8,0,2
+1796562131863,7,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,194,8,8,http://127.0.0.1:8101/breads/anadama-bread/,7,0,1
+1796562131916,8,GET /search/?q=,500,Internal Server Error,Visiteurs 1-5,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,8,0,1
+1796562131920,5,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/selfoss/,5,0,1
+1796562131975,7,GET /breads/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,7,0,1
+1796562132064,10,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,10,0,1
+1796562132203,6,GET /blog/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,6,0,1
+1796562132449,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-8,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,4,0,0
+1796562132599,5,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,188,8,8,http://127.0.0.1:8101/locations/hofn/,5,0,1
+1796562132621,8,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-2,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,8,0,0
+1796562132627,4,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,188,8,8,http://127.0.0.1:8101/locations/hofn/,4,0,0
+1796562132697,6,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,191,8,8,http://127.0.0.1:8101/blog/sliced-bread/,5,0,1
+1796562132696,8,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,193,8,8,http://127.0.0.1:8101/blog/bread-circuses/,8,0,1
+1796562132847,5,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,195,8,8,http://127.0.0.1:8101/blog/icelandic-baking/,5,0,1
+1796562133140,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,189,8,8,http://127.0.0.1:8101/breads/baguette/,4,0,0
+1796562133200,8,GET /search/?q=,500,Internal Server Error,Visiteurs 1-7,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,8,0,1
+1796562133226,4,GET /breads/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,4,0,1
+1796562133236,3,GET /breads/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,3,0,0
+1796562133319,7,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-8,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,6,0,1
+1796562133353,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-2,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,5,0,2
+1796562133399,5,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-4,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,5,0,0
+1796562133518,6,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bagel/,6,0,1
+1796562134023,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-5,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,5,0,0
+1796562134022,7,GET / (accueil),500,Internal Server Error,Visiteurs 1-1,text,false,,445,173,8,8,http://127.0.0.1:8101/,7,0,1
+1796562134051,3,GET /search/?q=,500,Internal Server Error,Visiteurs 1-3,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,3,0,0
+1796562134146,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-7,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,4,0,1
+1796562134304,7,GET / (accueil),500,Internal Server Error,Visiteurs 1-8,text,false,,445,173,8,8,http://127.0.0.1:8101/,6,0,1
+1796562134304,8,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,194,8,8,http://127.0.0.1:8101/breads/anadama-bread/,8,0,1
+1796562134324,4,GET / (accueil),500,Internal Server Error,Visiteurs 1-2,text,false,,445,173,8,8,http://127.0.0.1:8101/,4,0,0
+1796562134396,6,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/anpan/,6,0,1
+1796562134543,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-5,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,4,0,1
+1796562134671,6,GET /search/?q=,500,Internal Server Error,Visiteurs 1-1,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,6,0,1
+1796562134678,4,GET / (accueil),500,Internal Server Error,Visiteurs 1-3,text,false,,445,173,8,8,http://127.0.0.1:8101/,4,0,1
+1796562134970,6,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,189,8,8,http://127.0.0.1:8101/breads/baguette/,6,0,2
+1796562135128,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/appam/,4,0,0
+1796562135176,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/anpan/,4,0,0
+1796562135242,6,GET /search/?q=,500,Internal Server Error,Visiteurs 1-5,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,6,0,1
+1796562135285,7,GET /search/?q=,500,Internal Server Error,Visiteurs 1-8,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,7,0,1
+1796562135301,5,GET /breads/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,5,0,0
+1796562135405,5,GET /breads/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,5,0,2
+1796562135672,7,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/anpan/,7,0,2
+1796562135779,3,GET /search/?q=,500,Internal Server Error,Visiteurs 1-5,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,3,0,0
+1796562135812,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,194,8,8,http://127.0.0.1:8101/breads/anadama-bread/,4,0,1
+1796562135941,4,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,191,8,8,http://127.0.0.1:8101/blog/sliced-bread/,4,0,0
+1796562135967,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-4,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,4,0,0
+1796562136066,6,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,189,8,8,http://127.0.0.1:8101/breads/baguette/,6,0,1
+1796562136098,4,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,194,8,8,http://127.0.0.1:8101/blog/joy-baking-soda/,4,0,0
+1796562136239,5,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,187,8,8,http://127.0.0.1:8101/locations/hof/,5,0,1
+1796562136379,6,GET /breads/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,6,0,1
+1796562136392,7,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/bhakri/,6,0,1
+1796562136477,8,GET /breads/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,8,0,2
+1796562136791,9,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,194,8,8,http://127.0.0.1:8101/breads/anadama-bread/,9,0,1
+1796562136915,6,GET /locations/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,6,0,1
+1796562136939,5,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-1,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,5,0,1
+1796562136960,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/anpan/,4,0,1
+1796562136977,4,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,187,8,8,http://127.0.0.1:8101/locations/vik/,4,0,1
+1796562137028,6,GET / (accueil),500,Internal Server Error,Visiteurs 1-8,text,false,,445,173,8,8,http://127.0.0.1:8101/,6,0,1
+1796562137095,8,GET /search/?q=,500,Internal Server Error,Visiteurs 1-3,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,8,0,2
+1796562137282,9,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-5,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,9,0,1
+1796562137301,7,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-7,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,7,0,1
+1796562137563,10,GET / (accueil),500,Internal Server Error,Visiteurs 1-8,text,false,,445,173,8,8,http://127.0.0.1:8101/,10,0,2
+1796562137591,7,GET /search/?q=,500,Internal Server Error,Visiteurs 1-4,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,7,0,1
+1796562137627,7,GET /blog/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,7,0,1
+1796562137636,4,GET / (accueil),500,Internal Server Error,Visiteurs 1-2,text,false,,445,173,8,8,http://127.0.0.1:8101/,4,0,1
+1796562137649,3,GET /breads/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,3,0,0
+1796562137882,8,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,194,8,8,http://127.0.0.1:8101/blog/joy-baking-soda/,8,0,2
+1796562138063,7,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,7,0,1
+1796562138132,6,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-7,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,6,0,1
+1796562138239,6,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-3,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,6,0,1
+1796562138354,5,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-4,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,5,0,1
+1796562138371,5,GET /breads/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,5,0,1
+1796562138495,7,GET /search/?q=,500,Internal Server Error,Visiteurs 1-1,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,7,0,1
+1796562138554,4,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-2,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,3,0,0
+1796562138637,5,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/akranes/,5,0,1
+1796562138854,6,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bazin/,6,0,1
+1796562138916,6,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,6,0,1
+1796562138938,4,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-3,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,3,0,0
+1796562138945,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-7,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,3,0,0
+1796562138999,5,GET /blog/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562139188,4,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-5,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,4,0,0
+1796562139199,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/anpan/,4,0,0
+1796562139271,9,GET /breads/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,9,0,1
+1796562139557,11,GET /locations/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,11,0,2
+1796562139564,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-3,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,5,0,1
+1796562139695,8,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,8,0,2
+1796562139703,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,189,8,8,http://127.0.0.1:8101/breads/baguette/,4,0,1
+1796562139717,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/anpan/,4,0,1
+1796562139781,7,GET /search/?q=,500,Internal Server Error,Visiteurs 1-6,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,7,0,2
+1796562139815,8,GET /locations/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,8,0,2
+1796562140183,9,GET /breads/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,9,0,2
+1796562140233,6,GET /search/?q=,500,Internal Server Error,Visiteurs 1-1,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,6,0,1
+1796562140283,8,GET /search/?q=,500,Internal Server Error,Visiteurs 1-2,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,8,0,1
+1796562140292,4,GET /breads/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,4,0,0
+1796562140348,9,GET /breads/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,8,0,2
+1796562140385,7,GET /search/?q=,500,Internal Server Error,Visiteurs 1-6,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,7,0,1
+1796562140604,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-4,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,4,0,1
+1796562140623,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/arepa/,4,0,1
+1796562140803,10,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-1,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,10,0,1
+1796562140816,6,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-3,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,5,0,1
+1796562140868,9,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,192,8,8,http://127.0.0.1:8101/breads/black-bread/,9,0,1
+1796562141107,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-6,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,4,0,1
+1796562141202,7,GET /blog/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,6,0,1
+1796562141229,6,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/arepa/,6,0,1
+1796562141231,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/bhakri/,5,0,0
+1796562141383,6,GET /locations/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,6,0,1
+1796562141474,9,GET /locations/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,9,0,2
+1796562141670,8,GET /blog/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,8,0,1
+1796562141784,11,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,191,8,8,http://127.0.0.1:8101/blog/sliced-bread/,11,0,1
+1796562141799,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-6,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,5,0,1
+1796562142052,9,GET /search/?q=,500,Internal Server Error,Visiteurs 1-8,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,9,0,2
+1796562142141,7,GET /locations/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,7,0,1
+1796562142178,8,GET / (accueil),500,Internal Server Error,Visiteurs 1-7,text,false,,445,173,8,8,http://127.0.0.1:8101/,8,0,2
+1796562142189,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bammy/,5,0,1
+1796562142278,6,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/selfoss/,6,0,1
+1796562142327,8,GET / (accueil),500,Internal Server Error,Visiteurs 1-1,text,false,,445,173,8,8,http://127.0.0.1:8101/,8,0,2
+1796562142354,7,GET /search/?q=,500,Internal Server Error,Visiteurs 1-5,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,7,0,1
+1796562142517,6,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-6,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,6,0,1
+1796562142789,4,GET / (accueil),500,Internal Server Error,Visiteurs 1-7,text,false,,445,173,8,8,http://127.0.0.1:8101/,4,0,0
+1796562142940,5,GET /search/?q=,500,Internal Server Error,Visiteurs 1-1,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,5,0,1
+1796562142991,8,GET /search/?q=,500,Internal Server Error,Visiteurs 1-2,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,8,0,3
+1796562143040,9,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/arepa/,9,0,2
+1796562143118,6,GET /search/?q=,500,Internal Server Error,Visiteurs 1-4,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,6,0,1
+1796562143135,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-3,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,4,0,0
+1796562143212,6,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-5,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,6,0,2
+1796562143235,5,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,195,8,8,http://127.0.0.1:8101/blog/icelandic-baking/,5,0,1
+1796562143422,6,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-7,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,6,0,2
+1796562143556,8,GET /breads/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,8,0,1
+1796562143675,9,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/appam/,9,0,1
+1796562143789,9,GET / (accueil),500,Internal Server Error,Visiteurs 1-1,text,false,,445,173,8,8,http://127.0.0.1:8101/,9,0,2
+1796562143797,4,GET /blog/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562143821,4,GET / (accueil),500,Internal Server Error,Visiteurs 1-3,text,false,,445,173,8,8,http://127.0.0.1:8101/,4,0,1
+1796562143915,10,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,10,0,2
+1796562143992,7,GET /breads/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=1,6,0,1
+1796562144079,10,GET / (accueil),500,Internal Server Error,Visiteurs 1-4,text,false,,445,173,8,8,http://127.0.0.1:8101/,10,0,2
+1796562144337,8,GET /search/?q=,500,Internal Server Error,Visiteurs 1-6,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,8,0,2
+1796562144391,10,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/selfoss/,10,0,1
+1796562144527,8,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-3,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,7,0,2
+1796562144560,8,GET /search/?q=,500,Internal Server Error,Visiteurs 1-5,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,8,0,1
+1796562144588,7,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-7,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,7,0,1
+1796562144628,5,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,194,8,8,http://127.0.0.1:8101/blog/joy-baking-soda/,5,0,1
+1796562144745,9,GET /search/?q=,500,Internal Server Error,Visiteurs 1-1,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,9,0,2
+1796562144831,6,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,195,8,8,http://127.0.0.1:8101/blog/icelandic-baking/,5,0,1
+1796562144983,4,GET /blog/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562145082,4,GET /locations/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,4,0,1
+1796562145293,8,GET /breads/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,8,0,1
+1796562145306,6,GET /blog/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,6,0,1
+1796562145338,9,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-4,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,9,0,2
+1796562145447,11,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/akranes/,11,0,2
+1796562145452,7,GET /search/?q=,500,Internal Server Error,Visiteurs 1-7,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,7,0,0
+1796562145601,7,GET /blog/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,7,0,2
+1796562145689,11,GET /blog/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,10,0,1
+1796562145998,9,GET / (accueil),500,Internal Server Error,Visiteurs 1-7,text,false,,445,173,8,8,http://127.0.0.1:8101/,9,0,2
+1796562146006,4,GET /locations/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,4,0,0
+1796562146171,4,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-5,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,4,0,1
+1796562146229,4,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,0
+1796562146265,4,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-8,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,4,0,1
+1796562146416,6,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,187,8,8,http://127.0.0.1:8101/locations/vik/,6,0,2
+1796562146542,8,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,191,8,8,http://127.0.0.1:8101/locations/selfoss/,8,0,2
+1796562146607,10,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,192,8,8,http://127.0.0.1:8101/breads/black-bread/,10,0,2
+1796562146616,5,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,188,8,8,http://127.0.0.1:8101/locations/hofn/,5,0,0
+1796562146793,11,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,193,8,8,http://127.0.0.1:8101/locations/reykjavik/,10,0,2
+1796562146795,9,GET /locations/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,183,8,8,http://127.0.0.1:8101/locations/,9,0,1
+1796562147007,5,GET /blog/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,5,0,1
+1796562147127,7,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,7,0,1
+1796562147146,4,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-5,text,false,,445,187,8,8,http://127.0.0.1:8101/locations/hof/,4,0,0
+1796562147316,7,GET /blog/{article}/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,195,8,8,http://127.0.0.1:8101/blog/icelandic-baking/,7,0,1
+1796562147321,3,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-1,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,3,0,0
+1796562147564,8,GET /search/?q=,500,Internal Server Error,Visiteurs 1-2,text,false,,445,189,8,8,http://127.0.0.1:8101/search/?q=baking,8,0,2
+1796562147708,9,GET /search/?q=,500,Internal Server Error,Visiteurs 1-8,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=bread,9,0,1
+1796562147736,10,GET /search/?q=,500,Internal Server Error,Visiteurs 1-4,text,false,,445,190,8,8,http://127.0.0.1:8101/search/?q=iceland,10,0,2
+1796562147803,10,GET /breads/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/?page=2,10,0,2
+1796562147817,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/arepa/,5,0,1
+1796562147841,4,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-5,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,4,0,0
+1796562147911,9,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-6,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,9,0,2
+1796562148309,4,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,187,8,8,http://127.0.0.1:8101/breads/bolani/,4,0,0
+1796562148430,6,GET /blog/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,6,0,1
+1796562148473,8,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bagel/,8,0,2
+1796562148488,4,GET /blog/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562148623,5,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/bammy/,5,0,1
+1796562148707,10,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-5,text,false,,459,187,8,8,http://127.0.0.1:8101/api/v2/images/,9,0,2
+1796562148707,11,GET /search/?q=,500,Internal Server Error,Visiteurs 1-4,text,false,,445,188,8,8,http://127.0.0.1:8101/search/?q=yeast,11,0,2
+1796562148732,7,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-3,text,false,,445,186,8,8,http://127.0.0.1:8101/breads/arepa/,7,0,2
+1796562149068,9,GET /api/v2/pages/ (blog),500,Internal Server Error,Visiteurs 1-2,text,false,,459,214,8,8,http://127.0.0.1:8101/api/v2/pages/?type=blog.BlogPage&fields=*,9,0,2
+1796562149237,4,GET /blog/,500,Internal Server Error,Visiteurs 1-8,text,false,,445,178,8,8,http://127.0.0.1:8101/blog/,4,0,1
+1796562149249,4,GET /locations/,500,Internal Server Error,Visiteurs 1-1,text,false,,445,183,7,7,http://127.0.0.1:8101/locations/,4,0,0
+1796562149316,4,GET /blog/,500,Internal Server Error,Visiteurs 1-6,text,false,,445,178,7,7,http://127.0.0.1:8101/blog/,4,0,1
+1796562149388,4,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-3,text,false,,459,187,6,6,http://127.0.0.1:8101/api/v2/images/,3,0,0
+1796562149424,5,GET /api/v2/images/,500,Internal Server Error,Visiteurs 1-4,text,false,,459,187,5,5,http://127.0.0.1:8101/api/v2/images/,5,0,1
+1796562149456,8,GET /breads/{pain}/,500,Internal Server Error,Visiteurs 1-7,text,false,,445,186,5,5,http://127.0.0.1:8101/breads/bammy/,8,0,1
+1796562149466,4,GET /search/?q=,500,Internal Server Error,Visiteurs 1-5,text,false,,445,188,4,4,http://127.0.0.1:8101/search/?q=yeast,4,0,0
+1796562149914,8,GET /locations/{boulangerie}/,500,Internal Server Error,Visiteurs 1-2,text,false,,445,191,3,3,http://127.0.0.1:8101/locations/akranes/,8,0,1
+1796562149961,8,GET / (accueil),500,Internal Server Error,Visiteurs 1-1,text,false,,445,173,2,2,http://127.0.0.1:8101/,8,0,1
+1796562150024,6,GET /blog/,500,Internal Server Error,Visiteurs 1-4,text,false,,445,178,1,1,http://127.0.0.1:8101/blog/,6,0,1

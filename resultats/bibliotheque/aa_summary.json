@@ -1,7 +1,7 @@
 {
   "meta": {
-    "fichier_v1": "C:\\Users\\damma\\Desktop\\perf-ia\\resultats\\bibliotheque_v7\\v1.jtl",
-    "fichier_v2": "C:\\Users\\damma\\Desktop\\perf-ia\\resultats\\bibliotheque_v7\\v1_bis.jtl",
+    "fichier_v1": "C:\\Users\\damma\\Desktop\\perf-ia\\resultats\\bibliotheque\\v1.jtl",
+    "fichier_v2": "C:\\Users\\damma\\Desktop\\perf-ia\\resultats\\bibliotheque\\v1_bis.jtl",
     "chauffe_ignoree_s": 5.0,
     "unite": "millisecondes ; variations en % de v1 vers v2"
   },

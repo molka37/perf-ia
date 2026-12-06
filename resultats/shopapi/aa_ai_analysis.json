@@ -1,54 +1,60 @@
 {
   "verdict": "OK",
-  "resume": "Aucun endpoint ne montre de régression de latence ou d'erreurs statistiquement significative. Le point d'étranglement identifié est le checkout, qui consomme une part disproportionnée du temps total.",
+  "resume": "Aucune régression statistiquement significative n'a été détectée entre v1 et v2. Les variations observées restent dans les marges de bruit ou ne sont pas soutenues par des tests significatifs. Le test peut être considéré comme concluant.",
   "regressions": [],
   "goulots": [
     {
       "endpoint": "POST /checkout",
-      "description": "Consomme 33.3% du temps total (part_temps_pct) et a un p95 de 27 ms, nettement supérieur aux autres endpoints (p95 ≤ 9 ms).",
+      "description": "Consomme plus de 30 % du temps total de réponse (part_temps_pct = 30.4 % en v1, 33.3 % en v2) et reste l'opération la plus lourde du scénario.",
       "metrique": "part_temps_pct",
       "valeur": 33.3
+    },
+    {
+      "endpoint": "GET /products",
+      "description": "Représente 18.2 % du temps total en v1 (15.5 % en v2), deuxième plus gros contributeur.",
+      "metrique": "part_temps_pct",
+      "valeur": 15.5
     }
   ],
   "variations_ecartees": [
     {
       "endpoint": "GET /categories",
-      "raison": "Variation du p50 de +20 % mais p-value Mann‑Whitney = 0.368 > alpha_corrige, donc bruit."
+      "raison": "p50 +20 % mais Mann‑Whitney p‑value = 0.368 (non significatif) → bruit."
     },
     {
       "endpoint": "GET /orders/{user_id}",
-      "raison": "Variation du p99 de -1 % non significative (p-value 0.56)."
+      "raison": "p99 -1 % sans signification statistique (p = 0.56) → bruit."
     },
     {
       "endpoint": "GET /products",
-      "raison": "Baisse du p95 de -12,5 % mais p-value 0.677, donc pas de régression."
+      "raison": "p95 -12,5 % et p99 -10 % mais p‑value = 0.677 (non significatif) → bruit."
     },
     {
       "endpoint": "GET /products/{id}",
-      "raison": "Légère baisse du p99 de -7,1 % non significative (p-value 0.407)."
+      "raison": "p99 -7,1 % non significatif (p = 0.407) → bruit."
     },
     {
       "endpoint": "GET /search",
-      "raison": "Baisse du p95 de -12,5 % mais p-value 0.91, donc bruit."
+      "raison": "p95 -12,5 % et p99 -12 % sans signification (p = 0.91) → bruit."
     },
     {
       "endpoint": "GET /users/{id}",
-      "raison": "Aucune variation notable."
+      "raison": "Aucune variation notable, toutes les p‑values > 0, donc stable."
     },
     {
       "endpoint": "POST /checkout",
-      "raison": "Légère hausse du p99 (+5,6 %) non significative (p-value Mann‑Whitney 0.793) et test de queue non significatif."
+      "raison": "p99 +5,6 % mais Mann‑Whitney p‑value = 0.793 (non significatif) → bruit."
     }
   ],
   "recommandations": [
-    "Surveiller le temps de réponse du endpoint POST /checkout et envisager optimisation (caching, requêtes DB).",
-    "Réaliser un nouveau test de charge pour confirmer l'absence de régression globale."
+    "Réaliser un nouveau run de test dans un environnement contrôlé pour confirmer l'absence de régression.",
+    "Surveiller particulièrement le endpoint POST /checkout en production, car il représente le plus gros pourcentage du temps de réponse.",
+    "Analyser les logs serveur pour détecter d'éventuels goulots internes liés aux opérations de checkout."
   ],
   "_meta": {
     "modele": "openai/gpt-oss-120b",
     "fournisseur": "openai",
     "tentatives": 1,
-    "version_prompts": "v7",
     "ajouts_garde_fou": []
   }
 }

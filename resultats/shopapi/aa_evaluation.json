@@ -25,16 +25,19 @@
       "POST /checkout"
     ],
     "ia": [
-      "POST /checkout"
+      "POST /checkout",
+      "GET /products"
     ],
     "vrais_positifs": [
       "post /checkout"
     ],
-    "faux_positifs": [],
+    "faux_positifs": [
+      "get /products"
+    ],
     "faux_negatifs": [],
-    "precision": 1.0,
+    "precision": 0.5,
     "rappel": 1.0,
-    "f1": 1.0
+    "f1": 0.667
   },
   "chiffres_json": {
     "details": [
@@ -45,22 +48,30 @@
         "valeur_ia": 33.3,
         "valeur_reelle": 33.3,
         "correct": true
+      },
+      {
+        "endpoint": "GET /products",
+        "metrique": "part_temps_pct",
+        "champ": "goulot.valeur",
+        "valeur_ia": 15.5,
+        "valeur_reelle": 15.5,
+        "correct": true
       }
     ],
     "taux_corrects": 1.0
   },
   "causes_a_valider": [],
   "rapport_markdown": {
-    "nombres_verifies": 19,
+    "nombres_verifies": 13,
     "nombres_introuvables": [],
     "nombres_calcules_exacts": [],
     "seuils_cites": [],
     "taux_hallucination": 0.0
   },
   "cout": {
-    "duree_s": 5.4,
-    "tokens_entree": 5841,
-    "tokens_sortie": 1547,
+    "duree_s": 5.41,
+    "tokens_entree": 5950,
+    "tokens_sortie": 1837,
     "modele": "openai/gpt-oss-120b",
     "tentatives_analyste": 1
   }

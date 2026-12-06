@@ -50,7 +50,6 @@ projets-test/
 │   ├── preparer_bakerydemo.py  clone le projet, tag perf-v1, ajoute 4 commits « nouvelle version » (perf-v2)
 │   ├── bakerydemo.jmx    plan JMeter (10 types de requêtes, 30 pages réelles, pages HTML + API REST)
 │   └── perf-ia.json, contexte.md, ground_truth.json (régressions K1 à K4)
-└── petclinic/          Spring PetClinic REST (Java, projet GitHub externe) : plan JMeter + configuration
 ```
 
 | Régression ShopAPI (v2) | Cause | Signature |
@@ -148,14 +147,23 @@ Les deux versions ne tournent jamais en même temps ; Git extrait les commits da
 
 ## 5. Tester un autre projet (par exemple téléchargé depuis GitHub)
 
-1. **Télécharger** le projet : `git clone https://github.com/spring-petclinic/spring-petclinic-rest C:\projets\petclinic`
+**Depuis l'interface** (le plus simple) : `streamlit run outil/demo/app.py`, page « 2. Applications testées »,
+onglet **➕ Ajouter une application**. On y dépose le plan JMeter (`.jmx`), on indique la commande de démarrage
+(avec `{port}`), la durée et le nombre d'utilisateurs ; l'outil vérifie le plan (il doit lire
+`${__P(host,...)}` et `${__P(port,...)}`), puis crée `projets-test/<nom>/` et son `perf-ia.json`. À la page
+« 3. Mesurer avec JMeter », on indique ensuite où se trouve le code : un dépôt Git cloné (deux commits à
+comparer) ou deux dossiers.
+
+**À la main** (même résultat) :
+
+1. **Télécharger** le projet : `git clone <url> C:\projets\monapp`
 2. **Écrire son plan de test JMeter** (`.jmx`), par exemple dans l'interface graphique de JMeter, en
    paramétrant l'hôte, le port, les utilisateurs et la durée par `${__P(host)}`, `${__P(port)}`,
    `${__P(users)}`, `${__P(ramp)}`, `${__P(duration)}` (voir `projets-test/*/*.jmx`).
-3. **Écrire `perf-ia.json`** (commande de démarrage, URL de vérification…), voir `projets-test/petclinic/`.
+3. **Écrire `perf-ia.json`** (commande de démarrage, URL de vérification…), voir `projets-test/shopapi/`.
 4. **Lancer** :
    ```bash
-   python outil/perf_ia.py commits --project C:\projets\petclinic --base HEAD~1 --config projets-test\petclinic\perf-ia.json --out resultats\petclinic
+   python outil/perf_ia.py commits --project C:\projets\monapp --base HEAD~1 --config projets-test\monapp\perf-ia.json --out resultats\monapp
    ```
 
 Format de `perf-ia.json` :
@@ -212,7 +220,6 @@ programmes ouverts) rend les petites régressions plus difficiles à voir.
 |---|---|---|
 | `.github/workflows/perf-commits.yml` | **chaque push / pull request** modifiant `projets-test/shopapi/v1` | **nouveau commit contre version précédente** |
 | `.github/workflows/performance.yml` | manuel (onglet Actions) | évaluation : dossiers `v1/` contre `v2/` (ShopAPI ou Bibliothèque), avec A/A |
-| `projets-test/petclinic/ci-github-exemple.yml` | modèle à copier dans un autre projet | nouveau commit contre version précédente |
 
 Les pipelines installent Java et JMeter, lancent la comparaison, publient le rapport de l'IA dans le
 résumé du job, gardent les résultats (dont les rapports HTML JMeter) en artefact, et **échouent en cas

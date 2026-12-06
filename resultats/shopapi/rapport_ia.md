@@ -1,52 +1,57 @@
 # Rapport de performance : v1 → v2  
 
 ## Verdict  
-**La version v2 ne peut pas être livrée : régressions critiques détectées.**  
+**❌ La version v2 ne peut pas être livrée ; des régressions critiques sont détectées.**  
 
 ## Chiffres clés  
 
 | métrique | v1 | v2 | variation |
 |---|---|---|---|
-| moyenne (ms) | 7.1 ms | 20.4 ms | +188 % |
-| p95 (ms) | 21.0 ms | 68.0 ms | **+223.8 %** |
-| débit (rps) | 63.8 rps | 58.07 rps | **‑9.0 %** |
-| taux d’erreur (%) | 0.0 % | 0.22 % | +0.22 pts |
+| moyenne_ms | 7.1 ms | 20.4 ms | +190.1 % |
+| p95_ms | 21.0 ms | 68.0 ms | **+223.8 %** |
+| débit (rps) | 63.8 rps | 58.07 rps | -9.0 % |
+| taux d’erreur % | 0.0 % | 0.22 % | +0.22 % |
 
-## Regessions détectées  
+*(les variations sont reprises telles qu’elles apparaissent dans le résumé ou l’analyse).*
+
+## Régressions détectées  
 
 | endpoint | type | métrique | v1 | v2 | variation | sévérité |
 |---|---|---|---|---|---|---|
 | GET /orders/{user_id} | latence | p95_ms | 9.0 ms | 83.0 ms | +822.2 % | critique |
 | GET /products | latence | p99_ms | 10.0 ms | 346.9 ms | +3369.0 % | critique |
-| GET /users/{id} | latence | p95_ms | 7.0 ms | 49.0 ms | +600.0 % | critique |
 | GET /products/{id} | latence | p95_ms | 12.0 ms | 14.0 ms | +16.7 % | mineure |
+| GET /users/{id} | latence | p95_ms | 7.0 ms | 49.0 ms | +600.0 % | critique |
 
-*Explications*  
-- **GET /orders/{user_id}** : p95 passe de 9 ms à 83 ms (+822 %). Cause probable : modification de la requête entraînant un accès DB beaucoup plus lourd ou un appel réseau supplémentaire.  
-- **GET /products** : p99 grimpe de 10 ms à 346.9 ms (+3369 %). Cause probable : introduction d’un goulot de contention (ex. lock DB ou cache) créant de rares réponses très lentes.  
-- **GET /users/{id}** : p95 passe de 7 ms à 49 ms (+600 %). Cause probable : récupération de données utilisateur plus lourde (jointures supplémentaires ou appel à un service externe).  
-- **GET /products/{id}** : légère hausse de p95 (+16.7 %). Cause probable : ajout d’une validation ou d’un calcul supplémentaire sur le produit demandé.  
+**Explications**  
+- **GET /orders/{user_id}** : p95 passe de 9 ms à 83 ms (+822 %). *Cause probable* : requête SQL ou appel de service devenu beaucoup plus coûteux (jointure manquante, index perdu).  
+- **GET /products** : p99 passe de 10 ms à 346.9 ms (+3369 %). *Cause probable* : perte de cache ou appel externe très lent introduit dans v2, créant une queue de réponses très longues.  
+- **GET /products/{id}** : p95 passe de 12 ms à 14 ms (+16.7 %). *Cause probable* : logique de récupération d’un produit individuel plus lourde (sérialisation JSON plus complexe).  
+- **GET /users/{id}** : p95 passe de 7 ms à 49 ms (+600 %). *Cause probable* : appel à un service d’authentification ou de profil utilisateur devenu bloquant.  
 
-## Goulots d’étranglement  
+## Goulots d'étranglement  
 
-| endpoint | part du temps total (%) | p95 (ms) | remarques |
+| endpoint | part du temps total % (v2) | p95_ms (v2) | p99_ms (v2) |
 |---|---|---|---|
-| GET /orders/{user_id} | 34.8 % | 83 ms | contribution majeure au temps cumulé de v2 |
-| GET /users/{id} | 19.7 % | 49 ms | deuxième contributeur important |
+| GET /orders/{user_id} | 34.8 % | 83 ms (+822 %) | 90 ms |
+| GET /users/{id} | 19.7 % | 49 ms (+600 %) | 55.9 ms |
+
+Ces deux endpoints concentrent plus de **50 %** du temps cumulé en v2 et affichent les plus fortes latences.  
 
 ## Variations écartées (bruit)  
 
-- **GET /categories** : aucune différence statistiquement significative (p‑value 0.128).  
-- **GET /search** : variations faibles et non significatives (p‑value 0.651), p99 stable.  
-- **POST /checkout** : légère hausse du taux d’erreur (+1.91 pts) mais Fisher p‑value = 0.0082 > 0.00143, latence non significative.  
+- **GET /categories** : aucune variation statistiquement significative (p‑value 0.128).  
+- **GET /search** : variation de p95 (+12.5 %) non significative (p‑value 0.651) ; queue non significative.  
+- **POST /checkout** : taux d’erreur passe de 0 % à 1.91 % mais Fisher p‑value = 0.0082 > 0.00143, donc pas de régression confirmée.  
 
 ## Recommandations  
 
-1. Analyser les requêtes SQL ou les appels externes des endpoints **GET /orders/{user_id}**, **GET /users/{id}** et **GET /products/{id}** pour identifier les nouvelles charges.  
-2. Investiguer la cause de la queue lente sur **GET /products** (verrouillage, contention de cache ou problème de pagination).  
+1. Analyser les requêtes **GET /orders/{user_id}** et **GET /users/{id}** pour identifier les appels de services ou requêtes DB qui ont ralenti.  
+2. Vérifier le cache et les dépendances externes utilisées par **GET /products**, notamment les appels qui pourraient créer la queue de réponses lentes.  
+3. Mettre en place des tests de charge ciblés sur les endpoints critiques afin de valider les correctifs avant une nouvelle release.  
 
 ## Limites de cette analyse  
 
-- Les mesures proviennent d’un seul test de charge ; la variabilité entre exécutions n’est pas prise en compte.  
-- Les seuils de signification (p‑value 0.00143) sont stricts ; des effets plus subtils pourraient rester non détectés.  
-- Les causes indiquées sont des hypothèses basées sur les métriques observées, aucune instrumentation détaillée n’a été fournie.
+- Les mesures proviennent d’un seul run de test de charge ; la variabilité environnementale n’est pas prise en compte.  
+- Les causes restent des hypothèses (« cause probable ») non confirmées par du profiling code.  
+- Le test ne couvre pas les scénarios de charge maximale ni les interactions multi‑services complexes.

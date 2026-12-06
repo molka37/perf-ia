@@ -1,0 +1,14 @@
+{
+  "verdict": "OK",
+  "resume": "Toutes les métriques de latence sont en amélioration ou stables entre v1 et v2, et aucun endpoint ne montre de régression d'erreurs. Aucun goulot d'étranglement n'est identifié.",
+  "regressions": [],
+  "goulots": [],
+  "variations_ecartees": [],
+  "recommandations": [],
+  "_meta": {
+    "modele": "openai/gpt-oss-120b",
+    "fournisseur": "openai",
+    "tentatives": 1,
+    "ajouts_garde_fou": []
+  }
+}

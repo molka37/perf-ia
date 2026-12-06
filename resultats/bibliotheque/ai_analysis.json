@@ -1,30 +1,66 @@
 {
   "verdict": "REGRESSION",
-  "resume": "Le test montre des régressions majeures de latence sur les endpoints de recherche et de statistiques, ainsi qu'une forte hausse du taux d'erreur sur l'emprunt. Les augmentations sont statistiquement significatives (p‑value < 0,00167) et dépassent les seuils de sévérité critique. Il faut investiguer les changements du module de recherche, le cache des statistiques et le verrouillage des emprunts.",
+  "resume": "Plusieurs endpoints montrent des dégradations de latence statistiquement significatives et une forte hausse du taux d'erreur sur POST /api/emprunts. Les endpoints GET /api/recherche et GET /api/statistiques sont les plus critiques, avec des augmentations de p95 supérieures à 100 % et des files d'attente très allongées.",
   "regressions": [
+    {
+      "endpoint": "GET /api/livres",
+      "type": "latence",
+      "metrique": "p90_ms",
+      "valeur_v1": 8.0,
+      "valeur_v2": 9.0,
+      "variation_pct": 12.5,
+      "severite": "mineure",
+      "preuve": "Mann‑Whitney p‑value 0.000461 < 0.00167, variation p90 +12.5 % (significative)",
+      "cause_probable": "augmentation du temps de traitement moyen, possiblement due à un changement de logique de pagination ou de sérialisation",
+      "confiance": 0.9
+    },
+    {
+      "endpoint": "GET /api/livres/{livre_id}",
+      "type": "latence",
+      "metrique": "p95_ms",
+      "valeur_v1": 7.0,
+      "valeur_v2": 8.0,
+      "variation_pct": 14.3,
+      "severite": "mineure",
+      "preuve": "Mann‑Whitney p‑value 0.000311 < 0.00167, variation p95 +14.3 % (significative)",
+      "cause_probable": "ajout d'un appel supplémentaire à la base de données pour récupérer des métadonnées du livre",
+      "confiance": 0.9
+    },
+    {
+      "endpoint": "GET /api/membres/{membre_id}",
+      "type": "latence",
+      "metrique": "p95_ms",
+      "valeur_v1": 7.0,
+      "valeur_v2": 8.0,
+      "variation_pct": 14.3,
+      "severite": "mineure",
+      "preuve": "Mann‑Whitney p‑value 1.1e-05 < 0.00167, variation p95 +14.3 % (significative)",
+      "cause_probable": "nouvelle jointure avec une table de rôles qui alourdit la requête",
+      "confiance": 0.9
+    },
     {
       "endpoint": "GET /api/recherche",
       "type": "latence",
       "metrique": "p95_ms",
-      "valeur_v1": 9,
-      "valeur_v2": 42,
+      "valeur_v1": 9.0,
+      "valeur_v2": 42.0,
       "variation_pct": 366.7,
       "severite": "critique",
-      "preuve": "p95 passe de 9 ms à 42 ms (+366 %), Mann‑Whitney p‑value 5.73e-186 < 0.00167, queue_fisher_p_value 0.0, p99 +309 %",
-      "cause_probable": "refonte du module de recherche probablement mal optimisée ou perte de cache",
+      "preuve": "Mann‑Whitney p‑value 5.73e-186 < 0.00167, variation p95 +366.7 % (>100 %); queue_fisher_p_value 0.0 < 0.00167, p99 passe de 11 ms à 45 ms (+309 %, +34 ms)",
+      "cause_probable": "refonte du moteur de recherche avec un algorithme plus lourd ou perte d'index, entraînant des scans complets",
       "confiance": 0.95
     },
     {
       "endpoint": "GET /api/statistiques",
       "type": "latence",
       "metrique": "p95_ms",
-      "valeur_v1": 4,
-      "valeur_v2": 58,
-      "variation_pct": 1350,
+      "valeur_v1": 4.0,
+      "valeur_v2": 58.0,
+      "variation_pct": 1350.0,
       "severite": "critique",
-      "preuve": "p95 passe de 4 ms à 58 ms (+1350 %), Mann‑Whitney p‑value 2.86e-189 < 0.00167, queue_fisher_p_value 0.0, p99 +1230 %",
-      "cause_probable": "nettoyage du code des statistiques ayant supprimé le cache ou introduit un goulot de base de données",
-      "confiance": 0.94
+      "preuve": "Mann‑Whitney p‑value 2.86e-189 < 0.00167, variation p95 +1350 % (>100 %); queue_fisher_p_value 0.0 < 0.00167, p99 passe de 5 ms à 66.5 ms (+1230 %, +61.5 ms)",
+      "cause_probable": "calculs statistiques désormais exécutés en temps réel au lieu d’être pré‑agrégés, surchargeant le serveur",
+      "confiance": 0.95
     },
     {
       "endpoint": "POST /api/emprunts",
@@ -34,55 +70,35 @@
       "valeur_v2": 8.9,
       "variation_pct": 8.9,
       "severite": "critique",
-      "preuve": "taux d’erreur passe de 0 % à 8.9 % ( +8.9 points), Fisher p‑value 1.07e-16 < 0.00167, queue_fisher_p_value 0.00543",
-      "cause_probable": "nouvelle gestion des emprunts concurrents provoquant des blocages et des réponses 503",
-      "confiance": 0.93
+      "preuve": "fisher_erreurs_p_value 1.07e-16 < 0.00167, hausse du taux d’erreur de +8.9 points (>5 points)",
+      "cause_probable": "nouvelle logique de validation qui renvoie systématiquement 503 en cas de surcharge du service d’inventaire",
+      "confiance": 0.95
     }
   ],
   "goulots": [
     {
-      "endpoint": "GET /api/statistiques",
-      "description": "part_temps_pct 43.2 % en v2, p95 58 ms (+1350 %), p99 66.5 ms (+1230 %)",
-      "metrique": "part_temps_pct",
-      "valeur": 43.2
-    },
-    {
       "endpoint": "GET /api/recherche",
-      "description": "part_temps_pct 32.2 % en v2, p95 42 ms (+366 %), p99 45 ms (+309 %)",
+      "description": "part_temps_pct 32.2 % en v2, p95 42 ms (vs 9 ms en v1) – consomme une part disproportionnée du temps total",
       "metrique": "part_temps_pct",
       "valeur": 32.2
     },
     {
-      "endpoint": "POST /api/emprunts",
-      "description": "taux d’erreur 8.9 % en v2, p95 12 ms (+9 %) mais erreurs fréquentes",
-      "metrique": "taux_erreur_pct",
-      "valeur": 8.9
+      "endpoint": "GET /api/statistiques",
+      "description": "part_temps_pct 43.2 % en v2, p95 58 ms (vs 4 ms en v1) – très lent et très fréquent",
+      "metrique": "part_temps_pct",
+      "valeur": 43.2
     }
   ],
-  "variations_ecartees": [
-    {
-      "endpoint": "GET /api/livres",
-      "raison": "variation minime (p90 +12 %) mais Mann‑Whitney p‑value très significatif (0.000461) ; toutefois aucune hausse >10 % sur p95/p99, donc pas de régression de latence"
-    },
-    {
-      "endpoint": "GET /api/livres/{livre_id}",
-      "raison": "hausse modeste du p90 (+16.7 %) mais p95/p99 restent <10 % et p‑value significatif uniquement sur la queue, pas de dépassement du seuil de queue"
-    },
-    {
-      "endpoint": "GET /api/membres/{membre_id}",
-      "raison": "similaire à /livres/{livre_id} : variations limitées, pas de dépassement des seuils de sévérité"
-    }
-  ],
+  "variations_ecartees": [],
   "recommandations": [
-    "Analyser la nouvelle implémentation du module de recherche (profilage, vérification du cache).",
-    "Revoir le code de génération des statistiques pour s’assurer que le cache est bien utilisé ou optimiser les requêtes DB.",
-    "Inspecter la logique de verrouillage/concurrence dans POST /api/emprunts, vérifier les time‑outs et la gestion des erreurs 503."
+    "Analyser les requêtes SQL générées par GET /api/recherche et GET /api/statistiques pour identifier les scans ou les jointures coûteuses.",
+    "Vérifier la nouvelle logique de validation du POST /api/emprunts qui génère les 503 et corriger le traitement d’erreur.",
+    "Re‑exécuter le test de charge sur un environnement dédié afin d’écarter tout facteur externe de dégradation."
   ],
   "_meta": {
     "modele": "openai/gpt-oss-120b",
     "fournisseur": "openai",
     "tentatives": 1,
-    "version_prompts": "v7",
     "ajouts_garde_fou": []
   }
 }

@@ -1,0 +1,111 @@
+{
+  "detecteur": "règle statistique (sans IA)",
+  "seuils": {
+    "alpha": 0.01,
+    "latence_p95_pct": 10.0,
+    "latence_p99_pct": 25.0,
+    "latence_min_ms": 5.0,
+    "erreurs_min_points": 0.5,
+    "goulot_part_facteur": 1.5,
+    "goulot_p95_facteur": 2.0,
+    "goulot_erreurs_pct": 1.0
+  },
+  "alpha_corrige": 0.001,
+  "regressions": [],
+  "verdict": "OK",
+  "goulots": [
+    {
+      "endpoint": "GET /search/?q=",
+      "raisons": [
+        "consomme 15.9 % du temps total (seuil 15.0 %)",
+        "100.0 % d'erreurs"
+      ],
+      "part_temps_pct": 15.9,
+      "p95_ms": 9.0,
+      "taux_erreur_pct": 100.0
+    },
+    {
+      "endpoint": "GET /blog/",
+      "raisons": [
+        "consomme 15.5 % du temps total (seuil 15.0 %)",
+        "100.0 % d'erreurs"
+      ],
+      "part_temps_pct": 15.5,
+      "p95_ms": 9.0,
+      "taux_erreur_pct": 100.0
+    },
+    {
+      "endpoint": "GET /breads/{pain}/",
+      "raisons": [
+        "consomme 15.0 % du temps total (seuil 15.0 %)",
+        "100.0 % d'erreurs"
+      ],
+      "part_temps_pct": 15.0,
+      "p95_ms": 9.0,
+      "taux_erreur_pct": 100.0
+    },
+    {
+      "endpoint": "GET /breads/",
+      "raisons": [
+        "100.0 % d'erreurs"
+      ],
+      "part_temps_pct": 8.6,
+      "p95_ms": 9.0,
+      "taux_erreur_pct": 100.0
+    },
+    {
+      "endpoint": "GET / (accueil)",
+      "raisons": [
+        "100.0 % d'erreurs"
+      ],
+      "part_temps_pct": 8.1,
+      "p95_ms": 9.0,
+      "taux_erreur_pct": 100.0
+    },
+    {
+      "endpoint": "GET /locations/",
+      "raisons": [
+        "100.0 % d'erreurs"
+      ],
+      "part_temps_pct": 8.0,
+      "p95_ms": 9.2,
+      "taux_erreur_pct": 100.0
+    },
+    {
+      "endpoint": "GET /blog/{article}/",
+      "raisons": [
+        "100.0 % d'erreurs"
+      ],
+      "part_temps_pct": 7.9,
+      "p95_ms": 9.0,
+      "taux_erreur_pct": 100.0
+    },
+    {
+      "endpoint": "GET /locations/{boulangerie}/",
+      "raisons": [
+        "100.0 % d'erreurs"
+      ],
+      "part_temps_pct": 7.4,
+      "p95_ms": 9.0,
+      "taux_erreur_pct": 100.0
+    },
+    {
+      "endpoint": "GET /api/v2/pages/ (blog)",
+      "raisons": [
+        "100.0 % d'erreurs"
+      ],
+      "part_temps_pct": 7.3,
+      "p95_ms": 9.0,
+      "taux_erreur_pct": 100.0
+    },
+    {
+      "endpoint": "GET /api/v2/images/",
+      "raisons": [
+        "100.0 % d'erreurs"
+      ],
+      "part_temps_pct": 6.4,
+      "p95_ms": 8.8,
+      "taux_erreur_pct": 100.0
+    }
+  ]
+}

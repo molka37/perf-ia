@@ -19,7 +19,7 @@ st.markdown(
 lignes = [ligne_bilan(d) for d in experiences()]
 reelles = [l for l in lignes if l["Rappel IA (%)"] is not None and not l["_mock"]]
 c = st.columns(5)
-_apps = [a for a in applications() if a["nom"] != "petclinic"]
+_apps = applications()
 kpi(c[0], "Applications testées", len(_apps),
     "dont une vraie application GitHub (Bakery Demo)" if any(a["nom"] == "bakerydemo" for a in _apps) else "")
 kpi(c[1], "Expériences analysées", len(lignes), "dossiers de resultats/")
