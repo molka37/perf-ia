@@ -1,0 +1,136 @@
+# CI DE PERFORMANCE SUR UNE VRAIE APPLICATION : Wagtail Bakery Demo (github.com/wagtail/bakerydemo)
+# Lancement à la main (onglet Actions > ce pipeline > Run workflow). Sur une machine GitHub vide :
+#   0. installation de Python, Java, JMeter ;
+#   1. préparation : clone de bakerydemo, commit de référence (tag perf-v1), 4 commits de
+#      « nouvelle version » avec régressions connues (tag perf-v2) ;
+#   2. PHASE 1 : JMeter mesure perf-v1, puis perf-v2 (et perf-v1 une 2e fois pour le test A/A) ;
+#   3. PHASE 2 : analyse des .jtl (statistiques + règle sans IA + IA + évaluation avec la vérité terrain).
+# Le job est ROUGE si une régression est détectée (option --gate) : c'est attendu ici, perf-v2 en contient.
+name: "Performance : Bakery Demo (vraie application Wagtail)"
+
+on:
+  workflow_dispatch:
+    inputs:
+      duree:
+        description: "Durée du test JMeter par version (secondes)"
+        default: "90"
+      utilisateurs:
+        description: "Utilisateurs virtuels"
+        default: "8"
+      aa:
+        description: "Test A/A (perf-v1 mesuré une 2e fois)"
+        type: boolean
+        default: true
+
+jobs:
+  bakerydemo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OUT: resultats/bakerydemo-ci
+      CFG: projets-test/bakerydemo/perf-ia.json
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"            # 3.12 : dernière version de Bakery Demo (Wagtail 8, Django 6)
+          cache: pip
+
+      - uses: actions/setup-java@v4         # JMeter a besoin de Java
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Installer Apache JMeter 5.6.3
+        uses: actions/cache@v4
+        id: cache-jmeter
+        with:
+          path: ~/apache-jmeter-5.6.3
+          key: jmeter-5.6.3
+
+      - name: Télécharger JMeter (si absent du cache)
+        if: steps.cache-jmeter.outputs.cache-hit != 'true'
+        run: curl -sSL https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.3.tgz | tar xz -C "$HOME"
+
+      - name: Indiquer JMeter à perf-ia
+        run: |
+          echo "JMETER=$HOME/apache-jmeter-5.6.3/bin/jmeter" >> "$GITHUB_ENV"
+          echo "APP=$RUNNER_TEMP/bakerydemo" >> "$GITHUB_ENV"     # clone de Bakery Demo
+
+      - name: Installer les dépendances de perf-ia
+        run: pip install -r outil/requirements.txt
+
+      - name: "Préparer Bakery Demo : clone, perf-v1, 4 commits perf-v2, dépendances"
+        run: |
+          git config --global user.name "perf-ia CI"
+          git config --global user.email "perf-ia-ci@example.com"
+          python projets-test/bakerydemo/preparer_bakerydemo.py "$APP"
+
+      - name: "Phase 1 : mesurer perf-v1 avec JMeter"
+        run: >-
+          python outil/mesurer.py --config "$CFG" --projet "$APP" --commit perf-v1 --jtl "$OUT/v1.jtl"
+          --duree "${{ inputs.duree }}" --utilisateurs "${{ inputs.utilisateurs }}"
+
+      - name: "Phase 1 : mesurer perf-v2 avec JMeter"
+        run: >-
+          python outil/mesurer.py --config "$CFG" --projet "$APP" --commit perf-v2 --jtl "$OUT/v2.jtl"
+          --duree "${{ inputs.duree }}" --utilisateurs "${{ inputs.utilisateurs }}"
+
+      - name: "Phase 1 : mesurer perf-v1 une 2e fois (test A/A)"
+        if: inputs.aa
+        run: >-
+          python outil/mesurer.py --config "$CFG" --projet "$APP" --commit perf-v1 --jtl "$OUT/v1_bis.jtl"
+          --duree "${{ inputs.duree }}" --utilisateurs "${{ inputs.utilisateurs }}"
+
+      - name: "Phase 2 : analyser les .jtl (statistiques + IA + évaluation)"
+        env:
+          LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'openai' }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://api.groq.com/openai/v1' }}
+          LLM_MODEL: ${{ vars.LLM_MODEL || 'openai/gpt-oss-120b' }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_REASONING_EFFORT: ${{ vars.LLM_REASONING_EFFORT || 'low' }}
+        run: |
+          OPTS=""
+          if [ -z "$LLM_API_KEY" ]; then
+            echo "::warning::Pas de secret LLM_API_KEY : analyse sans IA uniquement"; OPTS="--no-ai"
+          fi
+          if [ -f "$OUT/v1_bis.jtl" ]; then OPTS="$OPTS --aa $OUT/v1_bis.jtl"; fi
+          python outil/perf_ia.py compare --baseline "$OUT/v1.jtl" --candidate "$OUT/v2.jtl" \
+                 --ground-truth projets-test/bakerydemo/ground_truth.json \
+                 --context projets-test/bakerydemo/contexte.md --out "$OUT" --gate $OPTS
+
+      - name: Publier le résultat dans le résumé du job
+        if: always()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, os, pathlib
+          d = pathlib.Path(os.environ["OUT"])
+          def j(n):
+              f = d / n
+              return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+          v, ev, aa = j("versions.json"), j("evaluation.json"), j("aa_ai_analysis.json")
+          print("## Bakery Demo (Wagtail) : perf-v1 contre perf-v2\n")
+          for k, t in (("v1", "Référence"), ("v2", "Nouvelle version")):
+              if k in v:
+                  print(f"**{t}** : `{v[k].get('sha')}` {v[k].get('message')}  ")
+          if ev:
+              print("\n| | Rappel | Précision |\n|---|---|---|")
+              for k, t in (("ia", "IA"), ("sans_ia", "Règle sans IA")):
+                  if k in ev:
+                      print(f"| {t} | {ev[k]['rappel']:.0%} | {ev[k]['precision']:.0%} |")
+              if "goulots" in ev:
+                  g = ev["goulots"]
+                  print(f"| Goulots (IA) | {g['rappel']:.0%} | {g['precision']:.0%} |")
+          if aa:
+              print(f"\n**Test A/A** (même version deux fois) : verdict de l'IA = `{aa.get('verdict')}`\n")
+          rep = d / "rapport_ia.md"
+          print("\n---\n" + (rep.read_text(encoding="utf-8") if rep.exists() else "_Pas de rapport IA._"))
+          PY
+
+      - name: Sauvegarder les résultats (.jtl, rapports JMeter, analyse)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultats-bakerydemo
+          path: ${{ env.OUT }}/
