@@ -1,0 +1,71 @@
+{
+  "verdict": "OK",
+  "resume": "Aucune régression de latence ni d'erreurs n'est statistiquement significative entre v1 et v2. Toutes les variations observées restent dans les marges de bruit ou ne remplissent pas les critères de taille d'effet. Les principaux goulots restent les pages très sollicitées comme l'accueil et le blog.",
+  "regressions": [],
+  "goulots": [
+    {
+      "endpoint": "GET / (accueil)",
+      "description": "part_temps_pct = 12.0% (plus élevée) et temps moyen > 500 ms",
+      "metrique": "part_temps_pct",
+      "valeur": 12.0
+    },
+    {
+      "endpoint": "GET /blog/",
+      "description": "part_temps_pct = 19.1% (la plus forte) et temps moyen > 400 ms",
+      "metrique": "part_temps_pct",
+      "valeur": 19.1
+    }
+  ],
+  "variations_ecartees": [
+    {
+      "endpoint": "GET / (accueil)",
+      "raison": "p-value Mann‑Whitney > 0.001, cliffs_delta < 0.33, variation < ecart_min_latence_ms"
+    },
+    {
+      "endpoint": "GET /api/v2/images/",
+      "raison": "p-value Mann‑Whitney > 0.001, cliffs_delta < 0.33"
+    },
+    {
+      "endpoint": "GET /api/v2/pages/ (blog)",
+      "raison": "p-value Mann‑Whitney > 0.001 malgré hausse, cliffs_delta < 0.33"
+    },
+    {
+      "endpoint": "GET /blog/",
+      "raison": "p-value Mann‑Whitney > 0.001, cliffs_delta < 0.33"
+    },
+    {
+      "endpoint": "GET /blog/{article}/",
+      "raison": "p-value Mann‑Whitney > 0.001, cliffs_delta < 0.33"
+    },
+    {
+      "endpoint": "GET /breads/",
+      "raison": "p-value Mann‑Whitney > 0.001, cliffs_delta < 0.33"
+    },
+    {
+      "endpoint": "GET /breads/{pain}/",
+      "raison": "p-value Mann‑Whitney > 0.001, cliffs_delta < 0.33"
+    },
+    {
+      "endpoint": "GET /locations/",
+      "raison": "p-value Mann‑Whitney > 0.001, cliffs_delta < 0.33"
+    },
+    {
+      "endpoint": "GET /locations/{boulangerie}/",
+      "raison": "p-value Mann‑Whitney > 0.001, cliffs_delta < 0.33"
+    },
+    {
+      "endpoint": "GET /search/?q=",
+      "raison": "p-value Mann‑Whitney > 0.001, cliffs_delta < 0.33"
+    }
+  ],
+  "recommandations": [
+    "Rerun le test de charge dans un environnement isolé pour éliminer toute influence externe.",
+    "Surveiller les endpoints à forte part de temps (accueil, blog) et envisager optimisation du rendu ou du cache."
+  ],
+  "_meta": {
+    "modele": "openai/gpt-oss-120b",
+    "fournisseur": "openai",
+    "tentatives": 1,
+    "ajouts_garde_fou": []
+  }
+}

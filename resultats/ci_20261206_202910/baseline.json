@@ -1,0 +1,45 @@
+{
+  "detecteur": "règle statistique (sans IA)",
+  "seuils": {
+    "alpha": 0.01,
+    "latence_p95_pct": 10.0,
+    "latence_p99_pct": 25.0,
+    "latence_min_ms": 5.0,
+    "effet_min_cliff": 0.33,
+    "min_requetes": 30,
+    "erreurs_min_points": 0.5,
+    "goulot_part_facteur": 1.5,
+    "goulot_p95_facteur": 2.0,
+    "goulot_erreurs_pct": 1.0
+  },
+  "alpha_corrige": 0.0014285714285714286,
+  "regressions": [
+    {
+      "endpoint": "GET /users/{id}",
+      "type": "latence",
+      "severite": "critique"
+    }
+  ],
+  "verdict": "REGRESSION",
+  "goulots": [
+    {
+      "endpoint": "GET /users/{id}",
+      "raisons": [
+        "consomme 47.8 % du temps total (seuil 21.4 %)",
+        "p95 45.0 ms, >= 2 x le p95 médian (7 ms)"
+      ],
+      "part_temps_pct": 47.8,
+      "p95_ms": 45.0,
+      "taux_erreur_pct": 0.0
+    },
+    {
+      "endpoint": "POST /checkout",
+      "raisons": [
+        "p95 24.0 ms, >= 2 x le p95 médian (7 ms)"
+      ],
+      "part_temps_pct": 20.1,
+      "p95_ms": 24.0,
+      "taux_erreur_pct": 0.0
+    }
+  ]
+}

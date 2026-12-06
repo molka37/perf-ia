@@ -1,0 +1,62 @@
+{
+  "verdict": "REGRESSION",
+  "resume": "Le endpoint GET /users/{id} montre une forte dégradation de latence (p95 +800 %, p99 +557 %) avec des tests statistiques très significatifs. Aucun autre endpoint ne présente de régression de latence ou d'erreurs au‑delà du bruit. Le endpoint GET /users/{id} devient également le principal goulot de l'application.",
+  "regressions": [
+    {
+      "endpoint": "GET /users/{id}",
+      "type": "latence",
+      "metrique": "p95_ms",
+      "valeur_v1": 5,
+      "valeur_v2": 45,
+      "variation_pct": 800.0,
+      "severite": "critique",
+      "preuve": "p95 passe de 5 ms à 45 ms (+40 ms > ecart_min_latence_ms), Mann‑Whitney p‑value = 8.13e-132 (< alpha_corrige_bonferroni) et cliffs_delta = 1.0 (>= effet_min_cliff). Le p99 augmente de 7 ms à 46 ms (+39 ms) et le queue test est très significatif (queue_fisher_p_value = 6.31e-226, p99 +557 %).",
+      "cause_probable": "Hypothèse : modification du code v2 entraînant une requête SQL non indexée ou un appel externe plus lent pour la récupération d'un utilisateur.",
+      "confiance": 0.99
+    }
+  ],
+  "goulots": [
+    {
+      "endpoint": "GET /users/{id}",
+      "description": "part_temps_pct passe de 6.6 % à 47.8 % et p95 est 45 ms (800 % vs moyenne des autres endpoints <10 %). Ce endpoint consomme la majorité du temps de réponse.",
+      "metrique": "part_temps_pct",
+      "valeur": 47.8
+    }
+  ],
+  "variations_ecartees": [
+    {
+      "endpoint": "GET /categories",
+      "raison": "Aucune hausse de latence supérieure à 5 ms ; p-values très faibles mais cliffs_delta (0.206) < effet_min_cliff, donc bruit."
+    },
+    {
+      "endpoint": "GET /orders/{user_id}",
+      "raison": "Hausse de p95 de +1 ms (< ecart_min_latence_ms) malgré p‑value très faible, cliffs_delta (0.236) < 0.33."
+    },
+    {
+      "endpoint": "GET /products",
+      "raison": "Pas de variation de latence notable ; p‑value très faible mais cliffs_delta (0.256) < 0.33."
+    },
+    {
+      "endpoint": "GET /products/{id}",
+      "raison": "Variation de p99 -8.3 % (baisse) ; aucune régression."
+    },
+    {
+      "endpoint": "GET /search",
+      "raison": "Hausse du p99 de +1.4 ms (< ecart_min_latence_ms) et queue_fisher_p_value = 0.0599 > alpha_corrige, donc bruit."
+    },
+    {
+      "endpoint": "POST /checkout",
+      "raison": "Mann‑Whitney p‑value = 0.0721 > alpha_corrige_bonferroni et cliffs_delta = 0.059 < 0.33 ; aucune régression."
+    }
+  ],
+  "recommandations": [
+    "Re‑exécuter le test de charge en isolant l’environnement pour confirmer que la dégradation du endpoint GET /users/{id} n’est pas due à une surcharge du serveur.",
+    "Analyser les requêtes SQL ou les appels externes effectués par GET /users/{id} dans la version v2, vérifier les index et les temps de réponse des services dépendants."
+  ],
+  "_meta": {
+    "modele": "openai/gpt-oss-120b",
+    "fournisseur": "openai",
+    "tentatives": 1,
+    "ajouts_garde_fou": []
+  }
+}

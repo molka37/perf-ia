@@ -13,44 +13,66 @@
     "goulot_erreurs_pct": 1.0
   },
   "alpha_corrige": 0.001,
-  "regressions": [],
-  "verdict": "OK",
-  "goulots": [
+  "regressions": [
     {
-      "endpoint": "GET /blog/",
-      "raisons": [
-        "consomme 18.2 % du temps total (seuil 15.0 %)"
-      ],
-      "part_temps_pct": 18.2,
-      "p95_ms": 150.8,
-      "taux_erreur_pct": 0.0
+      "endpoint": "GET /api/v2/pages/ (blog)",
+      "type": "latence",
+      "severite": "majeure"
     },
     {
-      "endpoint": "GET /search/?q=",
-      "raisons": [
-        "consomme 18.0 % du temps total (seuil 15.0 %)"
-      ],
-      "part_temps_pct": 18.0,
-      "p95_ms": 168.2,
-      "taux_erreur_pct": 0.0
+      "endpoint": "GET /blog/",
+      "type": "latence",
+      "severite": "majeure"
     },
     {
       "endpoint": "GET /breads/{pain}/",
+      "type": "latence",
+      "severite": "critique"
+    },
+    {
+      "endpoint": "GET /locations/",
+      "type": "latence",
+      "severite": "majeure"
+    },
+    {
+      "endpoint": "GET /locations/{boulangerie}/",
+      "type": "erreurs",
+      "severite": "critique"
+    },
+    {
+      "endpoint": "GET /search/?q=",
+      "type": "latence",
+      "severite": "majeure"
+    }
+  ],
+  "verdict": "REGRESSION",
+  "goulots": [
+    {
+      "endpoint": "GET /breads/{pain}/",
       "raisons": [
-        "consomme 17.0 % du temps total (seuil 15.0 %)"
+        "consomme 20.4 % du temps total (seuil 15.0 %)"
       ],
-      "part_temps_pct": 17.0,
-      "p95_ms": 206.6,
+      "part_temps_pct": 20.4,
+      "p95_ms": 923.3,
+      "taux_erreur_pct": 0.0
+    },
+    {
+      "endpoint": "GET /blog/",
+      "raisons": [
+        "consomme 18.7 % du temps total (seuil 15.0 %)"
+      ],
+      "part_temps_pct": 18.7,
+      "p95_ms": 1063.0,
       "taux_erreur_pct": 0.0
     },
     {
       "endpoint": "GET /locations/{boulangerie}/",
       "raisons": [
-        "27.27 % d'erreurs"
+        "24.39 % d'erreurs"
       ],
-      "part_temps_pct": 3.3,
-      "p95_ms": 69.2,
-      "taux_erreur_pct": 27.27
+      "part_temps_pct": 3.1,
+      "p95_ms": 587.5,
+      "taux_erreur_pct": 24.39
     }
   ]
 }

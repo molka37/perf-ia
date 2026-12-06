@@ -1,51 +1,50 @@
 # Rapport de performance : v1 → v2  
 
 ## Verdict  
-**INCONCLUSIF** – les mesures ne sont pas fiables et le test doit être relancé avant toute décision de livraison.  
+**La version v2 ne peut pas être livrée ; des régressions majeures sont constatées.**  
 
 ## Chiffres clés  
 
-| métrique          | v1      | v2      | variation |
-|-------------------|---------|---------|-----------|
-| moyenne (ms)      | 9.1 ms  | 62.1 ms | +581 % |
-| p95 (ms)          | 13.0 ms | 136.5 ms| **+950 %** |
-| débit (rps)       | 10.47 rps| 9.92 rps| -5.3 % |
-| taux d’erreur (%) | 100.0 % | 1.86 %  | -98.14 pts |
+| métrique | v1 | v2 | variation |
+|----------|----|----|-----------|
+| p95 (ms) | 698.5 ms | 949.8 ms | +36.0 % |
+| débit (rps) | 7.44 rps | 6.27 rps | -15.7 % |
+| taux d’erreur (%) | 0.0 % | 1.4 % | +1.4 pts |
 
-## Regressions détectées  
+## Régressions détectées  
 
-Aucune régression significative isolée n’a été identifiée.  
+| endpoint | type | métrique | v1 | v2 | variation | sévérité |
+|----------|------|----------|----|----|-----------|----------|
+| GET /api/v2/pages/ (blog) | latence | p95 ms | 653.1 ms | 923.5 ms | +41.4 % | majeure |
+| GET /blog/ | latence | p95 ms | 768.8 ms | 1063.0 ms | +38.3 % | majeure |
+| GET /breads/{pain}/ | latence | p95 ms | 477.6 ms | 923.3 ms | +93.3 % | majeure |
+| GET /locations/{boulangerie}/ | erreurs | taux_erreur % | 0.0 % | 24.39 % | +24.39 % | critique |
+| GET /locations/ | latence | p95 ms | 514.9 ms | 692.2 ms | +34.4 % | majeure |
+
+*Explications*  
+- **GET /api/v2/pages/ (blog)** : cause probable – complexité accrue du rendu du blog suite à la simplification du gabarit.  
+- **GET /blog/** : cause probable – ajout du calcul des suggestions de recherche et du nouveau template de liste du blog.  
+- **GET /breads/{pain}/** : cause probable – affichage des pains similaires entraînant des requêtes supplémentaires.  
+- **GET /locations/{boulangerie}/** : cause probable – nouvelle logique d’affichage du numéro de rue provoquant des exceptions serveur (500).  
+- **GET /locations/** : cause probable – enrichissement de la page de localisation avec le numéro de rue.  
 
 ## Goulots d'étranglement  
 
-| endpoint            | part du temps total (%) | p95 (ms) | variation vs v1 | sévérité |
-|---------------------|--------------------------|----------|------------------|----------|
-| GET /blog/          | 18.2 % | 150.8 ms | ↑1060 % | élevée |
-| GET /breads/{pain}/ | 17.0 % | 206.6 ms | ↑1277 % | élevée |
-| GET /search/?q=    | 18.0 % | 168.2 ms | ↑1301 % | élevée |
-
-*Ces endpoints concentrent la majeure partie du temps de traitement de la v2 et affichent des p95 très supérieurs à la v1, ce qui indique un goulot d’étranglement probable.*  
+- **GET /blog/** : part du temps total **19.1 %**, p95 = 1063 ms (+38 %).  
+- **GET /breads/{pain}/** : part du temps total **20.4 %**, p95 = 923 ms (+93 %).  
+- **GET /api/v2/pages/ (blog)** : part du temps total **11.7 %**, p95 = 923 ms.  
 
 ## Variations écartées (bruit)  
 
-- GET / (accueil) – dégradation générale, environnement suspect  
-- GET /api/v2/images/ – dégradation générale, environnement suspect  
-- GET /api/v2/pages/ (blog) – dégradation générale, environnement suspect  
-- GET /blog/ – dégradation générale, environnement suspect  
-- GET /blog/{article}/ – dégradation générale, environnement suspect  
-- GET /breads/ – dégradation générale, environnement suspect  
-- GET /breads/{pain}/ – dégradation générale, environnement suspect  
-- GET /locations/ – dégradation générale, environnement suspect  
-- GET /locations/{boulangerie}/ – dégradation générale, environnement suspect  
-- GET /search/?q= – dégradation générale, environnement suspect  
+- GET /, GET /api/v2/images/, GET /blog/{article}/, GET /breads/, GET /search/?q= (non significatives ou déjà répertoriées).  
 
 ## Recommandations  
 
-1. Relancer le test de charge dans un environnement contrôlé pour éliminer les effets de charge externe.  
-2. Vérifier la configuration du serveur (waitress) et la disponibilité des ressources système pendant le test.  
+1. Analyser les templates modifiés (blog list, pain detail, localisation) pour identifier boucles ou requêtes supplémentaires.  
+2. Vérifier les logs serveur pour les 500 errors sur **/locations/{boulangerie}/** afin de corriger les exceptions liées au numéro de rue.  
 
 ## Limites de cette analyse  
 
-- Les mesures montrent une **dégradation générale** probablement due à l’environnement de test, ce qui rend difficile l’isolation de régressions réelles.  
-- Aucun test statistique de signification n’a pu être appliqué ; les variations sont donc à interpréter avec prudence.  
-- Les données proviennent d’un seul run de charge ; la reproductibilité n’est pas assurée.
+- Les mesures proviennent d’un seul run de test de charge ; aucune réplication n’a été effectuée.  
+- Les variations d’erreur sont basées sur un petit nombre d’échecs (10 / 713 requêtes).  
+- Les causes restent des hypothèses (« cause probable ») et nécessitent une investigation approfondie.

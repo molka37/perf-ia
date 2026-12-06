@@ -1,0 +1,14 @@
+{
+  "v1": {
+    "type": "commit",
+    "ref": "a473857a18d9373ecd954110d45e604523d67fea",
+    "sha": "a473857",
+    "message": "Docs : validation de l'analyse par des lancements réels"
+  },
+  "v2": {
+    "type": "commit",
+    "ref": "HEAD",
+    "sha": "0e5ed90",
+    "message": "Ajout d'un controle sur la consultation des utilisateurs"
+  }
+}

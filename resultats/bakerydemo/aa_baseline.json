@@ -1,0 +1,38 @@
+{
+  "detecteur": "règle statistique (sans IA)",
+  "seuils": {
+    "alpha": 0.01,
+    "latence_p95_pct": 10.0,
+    "latence_p99_pct": 25.0,
+    "latence_min_ms": 5.0,
+    "effet_min_cliff": 0.33,
+    "min_requetes": 30,
+    "erreurs_min_points": 0.5,
+    "goulot_part_facteur": 1.5,
+    "goulot_p95_facteur": 2.0,
+    "goulot_erreurs_pct": 1.0
+  },
+  "alpha_corrige": 0.001,
+  "regressions": [],
+  "verdict": "OK",
+  "goulots": [
+    {
+      "endpoint": "GET /blog/",
+      "raisons": [
+        "consomme 20.4 % du temps total (seuil 15.0 %)"
+      ],
+      "part_temps_pct": 20.4,
+      "p95_ms": 870.0,
+      "taux_erreur_pct": 0.0
+    },
+    {
+      "endpoint": "GET /search/?q=",
+      "raisons": [
+        "consomme 15.7 % du temps total (seuil 15.0 %)"
+      ],
+      "part_temps_pct": 15.7,
+      "p95_ms": 708.3,
+      "taux_erreur_pct": 0.0
+    }
+  ]
+}

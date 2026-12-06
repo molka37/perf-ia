@@ -1,5 +1,5 @@
 $ "C:\Users\damma\Desktop\perf-ia\.venv\Scripts\python.exe" manage.py migrate --noinput -v 0
-C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\manage.py:8: UserWarning: Not reading C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\.env - it doesn't exist.
+C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\manage.py:8: UserWarning: Not reading C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\.env - it doesn't exist.
   dotenv.read_dotenv()
 WARNING: DJANGO_SECRET_KEY not found in os.environ. Generating ephemeral SECRET_KEY.
 System check identified some issues:
@@ -8,7 +8,7 @@ WARNINGS:
 ?: (wagtailadmin.W003) The WAGTAILADMIN_BASE_URL setting is not defined
 	HINT: This should be the base URL used to access the Wagtail admin site. Without this, admin URLs outside of the admin (e.g. notification emails and the user bar) will not display correctly.
 $ "C:\Users\damma\Desktop\perf-ia\.venv\Scripts\python.exe" manage.py load_initial_data
-C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\manage.py:8: UserWarning: Not reading C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\.env - it doesn't exist.
+C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\manage.py:8: UserWarning: Not reading C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\.env - it doesn't exist.
   dotenv.read_dotenv()
 WARNING: DJANGO_SECRET_KEY not found in os.environ. Generating ephemeral SECRET_KEY.
 System check identified some issues:
@@ -19,10 +19,10 @@ WARNINGS:
 Copying media files to configured storage...
 Awesome. Your data is loaded! The bakery's doors are almost ready to open...
 $ "C:\Users\damma\Desktop\perf-ia\.venv\Scripts\python.exe" manage.py collectstatic --noinput -v 0
-C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\manage.py:8: UserWarning: Not reading C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\.env - it doesn't exist.
+C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\manage.py:8: UserWarning: Not reading C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\.env - it doesn't exist.
   dotenv.read_dotenv()
 WARNING: DJANGO_SECRET_KEY not found in os.environ. Generating ephemeral SECRET_KEY.
-C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\wsgi.py:15: UserWarning: Not reading C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\.env - it doesn't exist.
+C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\bakerydemo\wsgi.py:15: UserWarning: Not reading C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\.env - it doesn't exist.
   dotenv.read_dotenv(os.path.join(os.path.dirname(os.path.dirname(__file__)), ".env"))
 WARNING: DJANGO_SECRET_KEY not found in os.environ. Generating ephemeral SECRET_KEY.
 INFO:waitress:Serving on http://127.0.0.1:8101
@@ -46,7 +46,7 @@ Traceback (most recent call last):
   File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
     self.get_context(request, *args, **kwargs),
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
+  File "C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\bakerydemo\locations\models.py", line 210, in get_context
     context["numero_rue"] = int(premiere_ligne.split()[-1])
                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ValueError: invalid literal for int() with base 10: 'Eyravegur'
@@ -70,7 +70,7 @@ Traceback (most recent call last):
   File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
     self.get_context(request, *args, **kwargs),
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
+  File "C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\bakerydemo\locations\models.py", line 210, in get_context
     context["numero_rue"] = int(premiere_ligne.split()[-1])
                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ValueError: invalid literal for int() with base 10: 'Eyravegur'
@@ -94,7 +94,7 @@ Traceback (most recent call last):
   File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
     self.get_context(request, *args, **kwargs),
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
+  File "C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\bakerydemo\locations\models.py", line 210, in get_context
     context["numero_rue"] = int(premiere_ligne.split()[-1])
                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ValueError: invalid literal for int() with base 10: 'Hafnarbraut'
@@ -118,7 +118,7 @@ Traceback (most recent call last):
   File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
     self.get_context(request, *args, **kwargs),
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
+  File "C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\bakerydemo\locations\models.py", line 210, in get_context
     context["numero_rue"] = int(premiere_ligne.split()[-1])
                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ValueError: invalid literal for int() with base 10: 'Hafnarbraut'
@@ -142,7 +142,7 @@ Traceback (most recent call last):
   File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
     self.get_context(request, *args, **kwargs),
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
+  File "C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\bakerydemo\locations\models.py", line 210, in get_context
     context["numero_rue"] = int(premiere_ligne.split()[-1])
                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ValueError: invalid literal for int() with base 10: 'Eyravegur'
@@ -166,7 +166,7 @@ Traceback (most recent call last):
   File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
     self.get_context(request, *args, **kwargs),
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
+  File "C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\bakerydemo\locations\models.py", line 210, in get_context
     context["numero_rue"] = int(premiere_ligne.split()[-1])
                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ValueError: invalid literal for int() with base 10: 'Eyravegur'
@@ -190,7 +190,7 @@ Traceback (most recent call last):
   File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
     self.get_context(request, *args, **kwargs),
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
+  File "C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\bakerydemo\locations\models.py", line 210, in get_context
     context["numero_rue"] = int(premiere_ligne.split()[-1])
                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ValueError: invalid literal for int() with base 10: 'Eyravegur'
@@ -214,7 +214,55 @@ Traceback (most recent call last):
   File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
     self.get_context(request, *args, **kwargs),
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
+  File "C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\bakerydemo\locations\models.py", line 210, in get_context
+    context["numero_rue"] = int(premiere_ligne.split()[-1])
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Eyravegur'
+Internal Server Error: /locations/selfoss/
+Traceback (most recent call last):
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
+    return on_serve_chain(page, request, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
+    response = callback(page, request, serve_args, serve_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
+    return page.serve(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
+    self.get_context(request, *args, **kwargs),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\bakerydemo\locations\models.py", line 210, in get_context
+    context["numero_rue"] = int(premiere_ligne.split()[-1])
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Eyravegur'
+ERROR:django.request:Internal Server Error: /locations/selfoss/
+Traceback (most recent call last):
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
+    return on_serve_chain(page, request, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
+    response = callback(page, request, serve_args, serve_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
+    return page.serve(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
+    self.get_context(request, *args, **kwargs),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\bakerydemo\locations\models.py", line 210, in get_context
     context["numero_rue"] = int(premiere_ligne.split()[-1])
                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ValueError: invalid literal for int() with base 10: 'Eyravegur'
@@ -238,7 +286,7 @@ Traceback (most recent call last):
   File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
     self.get_context(request, *args, **kwargs),
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
+  File "C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\bakerydemo\locations\models.py", line 210, in get_context
     context["numero_rue"] = int(premiere_ligne.split()[-1])
                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ValueError: invalid literal for int() with base 10: 'Hafnarbraut'
@@ -262,679 +310,7 @@ Traceback (most recent call last):
   File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
     self.get_context(request, *args, **kwargs),
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
-    context["numero_rue"] = int(premiere_ligne.split()[-1])
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: invalid literal for int() with base 10: 'Hafnarbraut'
-Internal Server Error: /locations/selfoss/
-Traceback (most recent call last):
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
-    return on_serve_chain(page, request, args, kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
-    response = callback(page, request, serve_args, serve_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
-    return page.serve(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
-    self.get_context(request, *args, **kwargs),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
-    context["numero_rue"] = int(premiere_ligne.split()[-1])
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: invalid literal for int() with base 10: 'Eyravegur'
-ERROR:django.request:Internal Server Error: /locations/selfoss/
-Traceback (most recent call last):
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
-    return on_serve_chain(page, request, args, kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
-    response = callback(page, request, serve_args, serve_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
-    return page.serve(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
-    self.get_context(request, *args, **kwargs),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
-    context["numero_rue"] = int(premiere_ligne.split()[-1])
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: invalid literal for int() with base 10: 'Eyravegur'
-Internal Server Error: /locations/selfoss/
-Traceback (most recent call last):
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
-    return on_serve_chain(page, request, args, kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
-    response = callback(page, request, serve_args, serve_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
-    return page.serve(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
-    self.get_context(request, *args, **kwargs),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
-    context["numero_rue"] = int(premiere_ligne.split()[-1])
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: invalid literal for int() with base 10: 'Eyravegur'
-ERROR:django.request:Internal Server Error: /locations/selfoss/
-Traceback (most recent call last):
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
-    return on_serve_chain(page, request, args, kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
-    response = callback(page, request, serve_args, serve_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
-    return page.serve(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
-    self.get_context(request, *args, **kwargs),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
-    context["numero_rue"] = int(premiere_ligne.split()[-1])
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: invalid literal for int() with base 10: 'Eyravegur'
-Internal Server Error: /locations/selfoss/
-Traceback (most recent call last):
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
-    return on_serve_chain(page, request, args, kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
-    response = callback(page, request, serve_args, serve_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
-    return page.serve(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
-    self.get_context(request, *args, **kwargs),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
-    context["numero_rue"] = int(premiere_ligne.split()[-1])
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: invalid literal for int() with base 10: 'Eyravegur'
-ERROR:django.request:Internal Server Error: /locations/selfoss/
-Traceback (most recent call last):
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
-    return on_serve_chain(page, request, args, kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
-    response = callback(page, request, serve_args, serve_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
-    return page.serve(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
-    self.get_context(request, *args, **kwargs),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
-    context["numero_rue"] = int(premiere_ligne.split()[-1])
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: invalid literal for int() with base 10: 'Eyravegur'
-Internal Server Error: /locations/selfoss/
-Traceback (most recent call last):
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
-    return on_serve_chain(page, request, args, kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
-    response = callback(page, request, serve_args, serve_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
-    return page.serve(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
-    self.get_context(request, *args, **kwargs),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
-    context["numero_rue"] = int(premiere_ligne.split()[-1])
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: invalid literal for int() with base 10: 'Eyravegur'
-ERROR:django.request:Internal Server Error: /locations/selfoss/
-Traceback (most recent call last):
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
-    return on_serve_chain(page, request, args, kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
-    response = callback(page, request, serve_args, serve_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
-    return page.serve(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
-    self.get_context(request, *args, **kwargs),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
-    context["numero_rue"] = int(premiere_ligne.split()[-1])
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: invalid literal for int() with base 10: 'Eyravegur'
-Internal Server Error: /locations/hofn/
-Traceback (most recent call last):
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
-    return on_serve_chain(page, request, args, kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
-    response = callback(page, request, serve_args, serve_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
-    return page.serve(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
-    self.get_context(request, *args, **kwargs),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
-    context["numero_rue"] = int(premiere_ligne.split()[-1])
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: invalid literal for int() with base 10: 'Hafnarbraut'
-ERROR:django.request:Internal Server Error: /locations/hofn/
-Traceback (most recent call last):
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
-    return on_serve_chain(page, request, args, kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
-    response = callback(page, request, serve_args, serve_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
-    return page.serve(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
-    self.get_context(request, *args, **kwargs),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
-    context["numero_rue"] = int(premiere_ligne.split()[-1])
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: invalid literal for int() with base 10: 'Hafnarbraut'
-Internal Server Error: /locations/selfoss/
-Traceback (most recent call last):
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
-    return on_serve_chain(page, request, args, kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
-    response = callback(page, request, serve_args, serve_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
-    return page.serve(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
-    self.get_context(request, *args, **kwargs),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
-    context["numero_rue"] = int(premiere_ligne.split()[-1])
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: invalid literal for int() with base 10: 'Eyravegur'
-ERROR:django.request:Internal Server Error: /locations/selfoss/
-Traceback (most recent call last):
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
-    return on_serve_chain(page, request, args, kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
-    response = callback(page, request, serve_args, serve_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
-    return page.serve(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
-    self.get_context(request, *args, **kwargs),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
-    context["numero_rue"] = int(premiere_ligne.split()[-1])
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: invalid literal for int() with base 10: 'Eyravegur'
-Internal Server Error: /locations/selfoss/
-Traceback (most recent call last):
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
-    return on_serve_chain(page, request, args, kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
-    response = callback(page, request, serve_args, serve_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
-    return page.serve(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
-    self.get_context(request, *args, **kwargs),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
-    context["numero_rue"] = int(premiere_ligne.split()[-1])
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: invalid literal for int() with base 10: 'Eyravegur'
-ERROR:django.request:Internal Server Error: /locations/selfoss/
-Traceback (most recent call last):
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
-    return on_serve_chain(page, request, args, kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
-    response = callback(page, request, serve_args, serve_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
-    return page.serve(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
-    self.get_context(request, *args, **kwargs),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
-    context["numero_rue"] = int(premiere_ligne.split()[-1])
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: invalid literal for int() with base 10: 'Eyravegur'
-Internal Server Error: /locations/selfoss/
-Traceback (most recent call last):
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
-    return on_serve_chain(page, request, args, kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
-    response = callback(page, request, serve_args, serve_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
-    return page.serve(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
-    self.get_context(request, *args, **kwargs),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
-    context["numero_rue"] = int(premiere_ligne.split()[-1])
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: invalid literal for int() with base 10: 'Eyravegur'
-ERROR:django.request:Internal Server Error: /locations/selfoss/
-Traceback (most recent call last):
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
-    return on_serve_chain(page, request, args, kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
-    response = callback(page, request, serve_args, serve_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
-    return page.serve(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
-    self.get_context(request, *args, **kwargs),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
-    context["numero_rue"] = int(premiere_ligne.split()[-1])
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: invalid literal for int() with base 10: 'Eyravegur'
-Internal Server Error: /locations/selfoss/
-Traceback (most recent call last):
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
-    return on_serve_chain(page, request, args, kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
-    response = callback(page, request, serve_args, serve_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
-    return page.serve(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
-    self.get_context(request, *args, **kwargs),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
-    context["numero_rue"] = int(premiere_ligne.split()[-1])
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: invalid literal for int() with base 10: 'Eyravegur'
-ERROR:django.request:Internal Server Error: /locations/selfoss/
-Traceback (most recent call last):
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
-    return on_serve_chain(page, request, args, kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
-    response = callback(page, request, serve_args, serve_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
-    return page.serve(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
-    self.get_context(request, *args, **kwargs),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
-    context["numero_rue"] = int(premiere_ligne.split()[-1])
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: invalid literal for int() with base 10: 'Eyravegur'
-Internal Server Error: /locations/hofn/
-Traceback (most recent call last):
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
-    return on_serve_chain(page, request, args, kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
-    response = callback(page, request, serve_args, serve_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
-    return page.serve(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
-    self.get_context(request, *args, **kwargs),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
-    context["numero_rue"] = int(premiere_ligne.split()[-1])
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: invalid literal for int() with base 10: 'Hafnarbraut'
-ERROR:django.request:Internal Server Error: /locations/hofn/
-Traceback (most recent call last):
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
-    return on_serve_chain(page, request, args, kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
-    response = callback(page, request, serve_args, serve_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
-    return page.serve(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
-    self.get_context(request, *args, **kwargs),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
-    context["numero_rue"] = int(premiere_ligne.split()[-1])
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: invalid literal for int() with base 10: 'Hafnarbraut'
-Internal Server Error: /locations/selfoss/
-Traceback (most recent call last):
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
-    return on_serve_chain(page, request, args, kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
-    response = callback(page, request, serve_args, serve_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
-    return page.serve(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
-    self.get_context(request, *args, **kwargs),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
-    context["numero_rue"] = int(premiere_ligne.split()[-1])
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: invalid literal for int() with base 10: 'Eyravegur'
-ERROR:django.request:Internal Server Error: /locations/selfoss/
-Traceback (most recent call last):
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
-    return on_serve_chain(page, request, args, kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
-    response = callback(page, request, serve_args, serve_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
-    return page.serve(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
-    self.get_context(request, *args, **kwargs),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
-    context["numero_rue"] = int(premiere_ligne.split()[-1])
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: invalid literal for int() with base 10: 'Eyravegur'
-Internal Server Error: /locations/selfoss/
-Traceback (most recent call last):
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
-    return on_serve_chain(page, request, args, kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
-    response = callback(page, request, serve_args, serve_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
-    return page.serve(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
-    self.get_context(request, *args, **kwargs),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
-    context["numero_rue"] = int(premiere_ligne.split()[-1])
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: invalid literal for int() with base 10: 'Eyravegur'
-ERROR:django.request:Internal Server Error: /locations/selfoss/
-Traceback (most recent call last):
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
-    return on_serve_chain(page, request, args, kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
-    response = callback(page, request, serve_args, serve_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
-    return page.serve(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
-    self.get_context(request, *args, **kwargs),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
-    context["numero_rue"] = int(premiere_ligne.split()[-1])
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: invalid literal for int() with base 10: 'Eyravegur'
-Internal Server Error: /locations/selfoss/
-Traceback (most recent call last):
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
-    return on_serve_chain(page, request, args, kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
-    response = callback(page, request, serve_args, serve_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
-    return page.serve(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
-    self.get_context(request, *args, **kwargs),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
-    context["numero_rue"] = int(premiere_ligne.split()[-1])
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: invalid literal for int() with base 10: 'Eyravegur'
-ERROR:django.request:Internal Server Error: /locations/selfoss/
-Traceback (most recent call last):
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
-    return on_serve_chain(page, request, args, kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
-    response = callback(page, request, serve_args, serve_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
-    return page.serve(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
-    self.get_context(request, *args, **kwargs),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
-    context["numero_rue"] = int(premiere_ligne.split()[-1])
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: invalid literal for int() with base 10: 'Eyravegur'
-Internal Server Error: /locations/hofn/
-Traceback (most recent call last):
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
-    return on_serve_chain(page, request, args, kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
-    response = callback(page, request, serve_args, serve_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
-    return page.serve(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
-    self.get_context(request, *args, **kwargs),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
-    context["numero_rue"] = int(premiere_ligne.split()[-1])
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: invalid literal for int() with base 10: 'Hafnarbraut'
-ERROR:django.request:Internal Server Error: /locations/hofn/
-Traceback (most recent call last):
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
-    return on_serve_chain(page, request, args, kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
-    response = callback(page, request, serve_args, serve_kwargs)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
-    return page.serve(request, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
-    self.get_context(request, *args, **kwargs),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
+  File "C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\bakerydemo\locations\models.py", line 210, in get_context
     context["numero_rue"] = int(premiere_ligne.split()[-1])
                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ValueError: invalid literal for int() with base 10: 'Hafnarbraut'
@@ -958,7 +334,7 @@ Traceback (most recent call last):
   File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
     self.get_context(request, *args, **kwargs),
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
+  File "C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\bakerydemo\locations\models.py", line 210, in get_context
     context["numero_rue"] = int(premiere_ligne.split()[-1])
                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ValueError: invalid literal for int() with base 10: 'Hafnarbraut'
@@ -982,7 +358,103 @@ Traceback (most recent call last):
   File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
     self.get_context(request, *args, **kwargs),
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
+  File "C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\bakerydemo\locations\models.py", line 210, in get_context
+    context["numero_rue"] = int(premiere_ligne.split()[-1])
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Hafnarbraut'
+Internal Server Error: /locations/selfoss/
+Traceback (most recent call last):
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
+    return on_serve_chain(page, request, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
+    response = callback(page, request, serve_args, serve_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
+    return page.serve(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
+    self.get_context(request, *args, **kwargs),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\bakerydemo\locations\models.py", line 210, in get_context
+    context["numero_rue"] = int(premiere_ligne.split()[-1])
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Eyravegur'
+ERROR:django.request:Internal Server Error: /locations/selfoss/
+Traceback (most recent call last):
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
+    return on_serve_chain(page, request, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
+    response = callback(page, request, serve_args, serve_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
+    return page.serve(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
+    self.get_context(request, *args, **kwargs),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\bakerydemo\locations\models.py", line 210, in get_context
+    context["numero_rue"] = int(premiere_ligne.split()[-1])
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Eyravegur'
+Internal Server Error: /locations/hofn/
+Traceback (most recent call last):
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
+    return on_serve_chain(page, request, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
+    response = callback(page, request, serve_args, serve_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
+    return page.serve(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
+    self.get_context(request, *args, **kwargs),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\bakerydemo\locations\models.py", line 210, in get_context
+    context["numero_rue"] = int(premiere_ligne.split()[-1])
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'Hafnarbraut'
+ERROR:django.request:Internal Server Error: /locations/hofn/
+Traceback (most recent call last):
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 32, in serve
+    return on_serve_chain(page, request, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\wagtail_hooks.py", line 71, in inner
+    response = callback(page, request, serve_args, serve_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\views.py", line 13, in serve_chain
+    return page.serve(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
+    self.get_context(request, *args, **kwargs),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\bakerydemo\locations\models.py", line 210, in get_context
     context["numero_rue"] = int(premiere_ligne.split()[-1])
                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ValueError: invalid literal for int() with base 10: 'Hafnarbraut'
@@ -1006,7 +478,7 @@ Traceback (most recent call last):
   File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
     self.get_context(request, *args, **kwargs),
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
+  File "C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\bakerydemo\locations\models.py", line 210, in get_context
     context["numero_rue"] = int(premiere_ligne.split()[-1])
                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ValueError: invalid literal for int() with base 10: 'Hafnarbraut'
@@ -1030,7 +502,7 @@ Traceback (most recent call last):
   File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
     self.get_context(request, *args, **kwargs),
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
+  File "C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\bakerydemo\locations\models.py", line 210, in get_context
     context["numero_rue"] = int(premiere_ligne.split()[-1])
                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ValueError: invalid literal for int() with base 10: 'Hafnarbraut'
@@ -1054,7 +526,7 @@ Traceback (most recent call last):
   File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
     self.get_context(request, *args, **kwargs),
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
+  File "C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\bakerydemo\locations\models.py", line 210, in get_context
     context["numero_rue"] = int(premiere_ligne.split()[-1])
                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ValueError: invalid literal for int() with base 10: 'Hafnarbraut'
@@ -1078,7 +550,7 @@ Traceback (most recent call last):
   File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
     self.get_context(request, *args, **kwargs),
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
+  File "C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\bakerydemo\locations\models.py", line 210, in get_context
     context["numero_rue"] = int(premiere_ligne.split()[-1])
                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ValueError: invalid literal for int() with base 10: 'Hafnarbraut'
@@ -1102,7 +574,7 @@ Traceback (most recent call last):
   File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
     self.get_context(request, *args, **kwargs),
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
+  File "C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\bakerydemo\locations\models.py", line 210, in get_context
     context["numero_rue"] = int(premiere_ligne.split()[-1])
                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ValueError: invalid literal for int() with base 10: 'Hafnarbraut'
@@ -1126,7 +598,7 @@ Traceback (most recent call last):
   File "C:\Users\damma\Desktop\perf-ia\.venv\Lib\site-packages\wagtail\models\pages.py", line 1220, in serve
     self.get_context(request, *args, **kwargs),
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\damma\AppData\Local\Temp\perf-ia-zp7bogbt\v\bakerydemo\locations\models.py", line 210, in get_context
+  File "C:\Users\damma\AppData\Local\Temp\perf-ia-5dlsyzog\v\bakerydemo\locations\models.py", line 210, in get_context
     context["numero_rue"] = int(premiere_ligne.split()[-1])
                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ValueError: invalid literal for int() with base 10: 'Hafnarbraut'
