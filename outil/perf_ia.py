@@ -1,22 +1,20 @@
 """
 perf_ia : analyse de performance et détection de régressions par IA (sujet 11).
-L'outil ne contient aucune application : on lui donne le CHEMIN des versions à comparer.
-Les mesures sont produites par APACHE JMETER (plan .jmx de chaque application -> fichiers .jtl).
 
-  1) Comparer deux DOSSIERS (ex. v1/ et v2/ d'une application) :
-     python outil/perf_ia.py dossiers --base projets-test/shopapi/v1 --head projets-test/shopapi/v2 \
-            --config projets-test/shopapi/perf-ia.json --aa
+Deux phases :
+  PHASE 1, mesurer chaque version avec JMeter (un fichier .jtl par version) :
+     python outil/mesurer.py --config projets-test/shopapi/perf-ia.json --dossier projets-test/shopapi/v1 --jtl resultats/shopapi/v1.jtl
+     python outil/mesurer.py --config projets-test/shopapi/perf-ia.json --dossier projets-test/shopapi/v2 --jtl resultats/shopapi/v2.jtl
 
-  2) Comparer deux COMMITS d'un dépôt Git (ce que fait la CI à chaque push) :
-     python outil/perf_ia.py commits --project C:/projets/mon-api --base HEAD~1 --config mon-api.json
+  PHASE 2, analyser les deux .jtl (statistiques + IA + évaluation) :
+     python outil/perf_ia.py compare --baseline resultats/shopapi/v1.jtl --candidate resultats/shopapi/v2.jtl \
+            --ground-truth projets-test/shopapi/ground_truth.json --out resultats/shopapi
 
-  3) Analyser deux fichiers JTL déjà produits par JMeter :
-     python outil/perf_ia.py compare --baseline v1.jtl --candidate v2.jtl
+  Les deux phases enchaînées en une commande (utilisé par la CI) :
+     python outil/perf_ia.py commits --project . --base HEAD~1 --config projets-test/shopapi/perf-ia.json --gate
+     python outil/perf_ia.py dossiers --base projets-test/shopapi/v1 --head projets-test/shopapi/v2 --config ...
 
-  Voir les résultats :
-     streamlit run outil/dashboard/app.py -- --results resultats/dernier
-
-Aide détaillée : python outil/perf_ia.py dossiers --help
+  Voir les résultats :  streamlit run outil/demo/app.py
 """
 import argparse
 import json
@@ -28,7 +26,7 @@ from pathlib import Path
 PY = sys.executable
 ROOT = Path(__file__).resolve().parent          # dossier outil/
 sys.path.insert(0, str(ROOT))
-from env_local import charger_env  # noqa: E402
+from env_local import charger_env  # noqa: E402  (fichier .env : clé de l'IA, JMeter)
 charger_env()
 REPO = ROOT.parent                              # racine du dépôt
 DEFAULT_OUT = REPO / "resultats" / "dernier"
@@ -48,7 +46,7 @@ def analyse(base_jtl, cand_jtl, out: Path, a, prefix=""):
         f(name).unlink(missing_ok=True)
     if not a.no_ai:
         cmd = ["ai/agent.py", "--summary", f("summary.json"), "--out", f("ai_analysis.json"),
-               "--report", f("rapport_ia.md"), "--trace", f("ai_trace.json"), "--prompts", a.prompts]
+               "--report", f("rapport_ia.md"), "--trace", f("ai_trace.json")]
         if a.context:
             cmd += ["--context", a.context]
         sh(*cmd)
@@ -98,7 +96,6 @@ def main():
         sp.add_argument("--context", help="fichier texte décrivant l'application (pour l'IA)")
         sp.add_argument("--ground-truth", help="régressions connues (JSON) pour évaluer l'IA")
         sp.add_argument("--no-ai", action="store_true")
-        sp.add_argument("--prompts", default="v7")
         sp.add_argument("--warmup", type=float, default=5)
         sp.add_argument("--gate", action="store_true")
 

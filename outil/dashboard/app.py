@@ -24,9 +24,9 @@ REPO = ROOT.parent
 _p = argparse.ArgumentParser(add_help=False)
 _p.add_argument("--results", default=str(REPO / "resultats" / "dernier"))
 _args, _ = _p.parse_known_args(sys.argv[1:])
-RES = Path(_args.results)
-if not RES.is_absolute():
-    RES = RES.resolve() if RES.resolve().exists() else REPO / RES
+RES_ARG = Path(_args.results)
+if not RES_ARG.is_absolute():
+    RES_ARG = RES_ARG.resolve() if RES_ARG.resolve().exists() else REPO / RES_ARG
 
 # Palette (couleurs de série validées daltonisme ; statuts toujours accompagnés d'icône + texte)
 C_V1, C_V2 = "#2a78d6", "#eb6834"
@@ -35,6 +35,30 @@ STATUS = {"ok": ("#0ca30c", "✅"), "critique": ("#d03b3b", "⛔"),
 TEXT2, GRID = "#52514e", "#e8e7e3"
 
 st.set_page_config(page_title="Analyse de performance v1 → v2", page_icon="📈", layout="wide")
+
+
+def dossiers_resultats():
+    """Dossiers d'expériences (contenant summary.json), du plus récent au plus ancien."""
+    base = REPO / "resultats"
+    ds = [d for d in base.iterdir() if d.is_dir() and (d / "summary.json").exists()] if base.exists() else []
+    ds = sorted(ds, key=lambda d: (d / "summary.json").stat().st_mtime, reverse=True)
+    if RES_ARG.resolve() not in [d.resolve() for d in ds] and (RES_ARG / "summary.json").exists():
+        ds.insert(0, RES_ARG)
+    return ds
+
+
+# Choix de l'expérience affichée (le lanceur de l'interface de démo peut en imposer une)
+_ds = dossiers_resultats()
+_noms = [d.name for d in _ds]
+_voulu = Path(st.session_state.get("results_dir", RES_ARG)).name
+if _noms:
+    RES = _ds[_noms.index(_voulu)] if _voulu in _noms else _ds[0]
+    _choix = st.sidebar.selectbox("Expérience affichée", _noms, index=_noms.index(RES.name),
+                                  help="Dossiers de resultats/ qui contiennent une analyse")
+    RES = _ds[_noms.index(_choix)]
+    st.session_state["results_dir"] = str(RES)
+else:
+    RES = RES_ARG
 st.markdown("""
 <style>
   .block-container {padding-top: 2rem; max-width: 1300px;}
@@ -102,7 +126,6 @@ def fmt_var(v, unit="%"):
 # --------------------------------------------------------------------------- #
 # Barre latérale
 # --------------------------------------------------------------------------- #
-st.sidebar.title("📈 Perf + IA")
 choices = ["v1 → v2 (référence → nouvelle version)"]
 if (RES / "aa_summary.json").exists():
     choices.append("Test A/A (v1 → v1)")
@@ -326,7 +349,7 @@ with tabs[3]:
                 "`python outil/ai/agent.py`.")
     else:
         m = ai["_meta"]
-        st.caption(f"Modèle : **{m['modele']}** ({m['fournisseur']}) · prompts {m['version_prompts']} · "
+        st.caption(f"Modèle : **{m['modele']}** ({m['fournisseur']}) · "
                    f"{m['tentatives']} tentative(s) pour obtenir un JSON valide")
         st.markdown(f"> {ai.get('resume', '')}")
         if ai["regressions"]:

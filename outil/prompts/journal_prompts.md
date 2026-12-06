@@ -1,5 +1,11 @@
 # Journal de prompts : sujet 11
 
+> **Fichiers actuels** : `analyste.md` et `redacteur.md` contiennent la **version finale** du prompt
+> (la dernière étape de ce journal). Les versions intermédiaires (v1 à v6) ont été retirées du projet
+> pour le garder simple ; ce journal décrit chacune d'elles, et elles restent consultables dans
+> l'historique Git.
+
+
 Analyse des résultats de performance et détection de régressions par IA.
 
 ## Conditions communes à toutes les expériences
@@ -309,7 +315,7 @@ commits : documentation → OK, commit lent → REGRESSION sur `/users/{id}` uni
   JTL), mais les mesures finales (v6 sur ShopAPI + A/A, Bibliothèque, commits) sont refaites avec JMeter.
 - **Prompts** : inchangés (v6 par défaut).
 
-## Entrée 10 : prompts v7, goulots d'étranglement évalués et validation par les étudiants
+## Entrée 10 : version finale du prompt, goulots d'étranglement évalués et validation par les étudiants
 
 - **Constat** : le sujet demande d'« identifier les goulots d'étranglement », mais jusqu'à la v6 le
   prompt les demandait en une ligne (« endpoints les plus lents ou qui limitent le débit »), sans
@@ -321,14 +327,14 @@ commits : documentation → OK, commit lent → REGRESSION sur `/users/{id}` uni
   le rappel des goulots cités par l'IA. Le tableau de bord ajoute un onglet **Validation par les
   étudiants** : chaque conclusion (verdict, régression, cause, goulot) est acceptée ou rejetée ;
   le taux de conclusions acceptées est enregistré dans `validation_humaine.json`.
-- **Prompt v7** (= v6 + mission 4 réécrite) : un goulot est un endpoint qui consomme une part
+- **Version finale du prompt** (= v6 + mission 4 réécrite) : un goulot est un endpoint qui consomme une part
   disproportionnée du temps total, OU nettement plus lent que les autres, OU qui échoue souvent ;
   un endpoint rapide et peu utilisé n'est pas un goulot même s'il a régressé ; chiffres exigés.
   Choix : décrire le critère en mots, sans recopier les seuils exacts de la règle, pour mesurer
   si l'IA sait l'appliquer plutôt que de lui donner la réponse.
 - **Résultats (JMeter 5.6.3, 60 s, 10 utilisateurs, une exécution par configuration)** :
 
-| Test | Règle sans IA | IA v7 | Goulots IA (P / R) | Validation étudiants |
+| Test | Règle sans IA | IA (version finale) | Goulots IA (P / R) | Validation étudiants |
 |---|---|---|---|---|
 | ShopAPI v1 → v2 | 3/5 (R2, R3 ratées) | **4/5**, 0 fausse alerte (R3 ratée) | 100 % / 67 % (oubli `/checkout`) | 9/11 acceptées |
 | ShopAPI A/A | OK | OK, 0 fausse alerte | 100 % / 100 % | – |
@@ -357,8 +363,8 @@ commits : documentation → OK, commit lent → REGRESSION sur `/users/{id}` uni
 | v4 | prompt spécifique à ShopAPI | bruit du p99 pris pour une régression |
 | v5 | bruit du p99 | oublis aléatoires sur les mesures JMeter |
 | garde-fou | oublis silencieux (contrôle dans le code) | aucun constaté |
-| v6 | fausses alertes du p99 sur tests courts (test de queue, Bonferroni) | non mesuré seul (remplacé par v7) |
-| v7 | goulots d'étranglement non définis ni évalués | cite des goulots même sans endpoint qui se détache ; `INCONCLUSIF` sur un léger ralentissement uniforme |
+| v6 | fausses alertes du p99 sur tests courts (test de queue, Bonferroni) | non mesuré seul (remplacé par la version finale) |
+| finale | goulots d'étranglement non définis ni évalués | cite des goulots même sans endpoint qui se détache ; `INCONCLUSIF` sur un léger ralentissement uniforme |
 
 **Enseignements**
 1. Une seule consigne mal formulée suffit à faire chuter le rappel (100 % → 50 %).

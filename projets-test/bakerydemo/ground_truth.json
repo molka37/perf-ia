@@ -1,0 +1,41 @@
+{
+  "description": "Vérité terrain : régressions introduites VOLONTAIREMENT par preparer_bakerydemo.py dans les 4 commits entre perf-v1 et perf-v2 (jamais montrée à l'IA).",
+  "regressions": [
+    {
+      "id": "K1",
+      "endpoint": "GET /blog/",
+      "type": "latence",
+      "severite_attendue": "majeure",
+      "cause": "Cache de fragment ({% wagtailcache %}) supprimé du gabarit de la liste : les cartes des articles sont recalculées à chaque visite"
+    },
+    {
+      "id": "K2",
+      "endpoint": "GET /breads/{pain}/",
+      "type": "latence",
+      "severite_attendue": "majeure",
+      "cause": "« Pains similaires » : pour chaque autre pain, une requête pour ses ingrédients, une pour son origine, une pour son type (N+1, ~30 requêtes SQL)"
+    },
+    {
+      "id": "K3",
+      "endpoint": "GET /locations/{boulangerie}/",
+      "type": "erreurs",
+      "severite_attendue": "critique",
+      "cause": "Numéro de rue lu avec int() sur la 1re ligne de l'adresse : erreur 500 pour les adresses sans numéro (2 boulangeries sur 6)"
+    },
+    {
+      "id": "K4",
+      "endpoint": "GET /search/?q=",
+      "type": "latence",
+      "severite_attendue": "majeure",
+      "cause": "Suggestions recalculées de façon synchrone toutes les 10 recherches (rendu de toutes les pages) : quelques recherches très lentes (queue, p99)"
+    }
+  ],
+  "endpoints_temoins": [
+    "GET / (accueil)",
+    "GET /blog/{article}/",
+    "GET /breads/",
+    "GET /locations/",
+    "GET /api/v2/pages/ (blog)",
+    "GET /api/v2/images/"
+  ]
+}

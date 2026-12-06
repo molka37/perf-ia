@@ -46,6 +46,10 @@ projets-test/
 │   ├── perf-ia.json      comment démarrer une version, durée, nombre d'utilisateurs
 │   └── ground_truth.json régressions injectées (pour évaluer l'IA)
 ├── bibliotheque/       API de bibliothèque : mêmes fichiers + contexte.md (3 régressions B1 à B3)
+├── bakerydemo/         VRAIE application GitHub : Wagtail Bakery Demo (Django), voir section 5.1
+│   ├── preparer_bakerydemo.py  clone le projet, tag perf-v1, ajoute 4 commits « nouvelle version » (perf-v2)
+│   ├── bakerydemo.jmx    plan JMeter (10 types de requêtes, 30 pages réelles, pages HTML + API REST)
+│   └── perf-ia.json, contexte.md, ground_truth.json (régressions K1 à K4)
 └── petclinic/          Spring PetClinic REST (Java, projet GitHub externe) : plan JMeter + configuration
 ```
 
@@ -91,45 +95,56 @@ Remarques : vérifier que le nom du modèle est toujours valide chez le fourniss
 requête trop grosse (413), l'agent attend ou réduit la réponse demandée ; derrière un antivirus qui
 inspecte le HTTPS, l'agent utilise les certificats du système (`truststore`).
 
-## 4. Les commandes
+## 4. Les commandes : deux phases
 
-### 4.1 Comparer deux dossiers (évaluation de l'IA)
+Le travail se fait en **deux phases bien séparées** (aussi dans l'interface : pages 3 et 4).
 
-```bash
-python outil/perf_ia.py dossiers --base projets-test/shopapi/v1 --head projets-test/shopapi/v2 \
-       --config projets-test/shopapi/perf-ia.json --aa --out resultats/dernier
-# raccourci : python outil/run_pipeline.py      (ou --app bibliotheque)
-```
-
-Pour chaque version : démarrage, test de charge **JMeter** (`.jtl` + rapport HTML dans
-`rapport_jmeter_v1/`), arrêt ; les deux versions ne tournent jamais en même temps. `--aa` ajoute un
-2e passage de la v1 (test A/A). Si la configuration cite une `verite_terrain`, l'IA est évaluée.
-
-### 4.2 Comparer deux commits d'un dépôt Git (ce que fait la CI)
+### Phase 1 : mesurer chaque version avec JMeter → un fichier `.jtl` par version
 
 ```bash
-python outil/perf_ia.py commits --project . --base HEAD~1 --config projets-test/shopapi/perf-ia.json
+python outil/mesurer.py --config projets-test/shopapi/perf-ia.json --dossier projets-test/shopapi/v1 --jtl resultats/shopapi/v1.jtl
+python outil/mesurer.py --config projets-test/shopapi/perf-ia.json --dossier projets-test/shopapi/v2 --jtl resultats/shopapi/v2.jtl
+# facultatif, test A/A : la v1 une 2e fois
+python outil/mesurer.py --config projets-test/shopapi/perf-ia.json --dossier projets-test/shopapi/v1 --jtl resultats/shopapi/v1_bis.jtl
 ```
 
-Git extrait la version de référence dans un dossier temporaire (votre dossier n'est pas modifié) ;
-`--head` désigne la nouvelle version (par défaut : le dossier de travail) ; `dossier_app` (config)
-indique le sous-dossier de l'application. Testé : commit de documentation → **OK** ; commit ajoutant
-un contrôle lent sur `/users/{id}` → **REGRESSION sur `/users/{id}` uniquement**.
+Une version peut aussi être un **commit** : `--projet C:\projets\bakerydemo --commit perf-v1` au lieu de
+`--dossier`. Pour chaque version, le script affiche chaque étape : (extraction du commit), préparation,
+démarrage de l'application, préchauffage, **la commande JMeter exacte**, arrêt. Il écrit le `.jtl` et
+le rapport HTML de JMeter (`rapport_jmeter_v1/index.html`).
 
-### 4.3 Analyser des fichiers JTL déjà produits par JMeter
+On peut aussi tout faire **à la main** (deux terminaux) : démarrer l'application, puis
+```bash
+jmeter -n -t projets-test/shopapi/shopapi.jmx -l resultats/shopapi/v1.jtl -Jhost=127.0.0.1 -Jport=8101 -Jusers=10 -Jramp=5 -Jduration=60 -Jjmeter.save.saveservice.output_format=csv -e -o resultats/shopapi/rapport_jmeter_v1
+```
+
+### Phase 2 : analyser les deux `.jtl` (statistiques + IA + évaluation)
 
 ```bash
-python outil/perf_ia.py compare --baseline v1.jtl --candidate v2.jtl --out resultats/mon_analyse
+python outil/perf_ia.py compare --baseline resultats/shopapi/v1.jtl --candidate resultats/shopapi/v2.jtl \
+       --aa resultats/shopapi/v1_bis.jtl --ground-truth projets-test/shopapi/ground_truth.json --out resultats/shopapi
 ```
 
-### 4.4 Voir les résultats
+Options : `--context` (description de l'application, pour l'IA), `--ground-truth` (régressions connues,
+pour noter l'IA), `--no-ai` (règle statistique seule), `--gate` (code de sortie 1 si `REGRESSION` ou
+`INCONCLUSIF`).
+
+### Voir les résultats
 
 ```bash
-streamlit run outil/dashboard/app.py -- --results resultats/dernier
+streamlit run outil/demo/app.py                                     # interface complète
+streamlit run outil/dashboard/app.py -- --results resultats/shopapi  # tableau de bord seul
 ```
 
-Options utiles : `--no-ai` (règle statistique seule), `--gate` (code de sortie 1 si `REGRESSION` ou
-`INCONCLUSIF`), `--prompts v6`, `--users`, `--duration`, `--no-html` (sans rapport HTML JMeter).
+### Les deux phases enchaînées (ce que fait la CI)
+
+Pour la CI, une seule commande enchaîne les deux phases :
+```bash
+python outil/perf_ia.py commits --project . --base HEAD~1 --config projets-test/shopapi/perf-ia.json --gate
+python outil/perf_ia.py dossiers --base projets-test/shopapi/v1 --head projets-test/shopapi/v2 --config projets-test/shopapi/perf-ia.json --aa
+```
+Les deux versions ne tournent jamais en même temps ; Git extrait les commits dans un dossier temporaire
+(votre dossier n'est pas modifié).
 
 ## 5. Tester un autre projet (par exemple téléchargé depuis GitHub)
 
@@ -164,6 +179,33 @@ JMeter fonctionne avec toute application accessible par le réseau (API REST, si
 bases de données…), quel que soit son langage. Limites : pas de mesure du rendu dans le navigateur ;
 pas d'évaluation de l'IA sans vérité terrain (seul le test A/A reste mesurable).
 
+### 5.1 Démonstration sur une vraie application : Wagtail Bakery Demo
+
+[wagtail/bakerydemo](https://github.com/wagtail/bakerydemo) est le site de démonstration officiel du
+CMS Wagtail (Python, Django, SQLite) : blog, fiches de pains, boulangeries, recettes, recherche, API REST.
+Les régressions ne sont plus écrites dans un dossier `v2/` : ce sont **4 vrais commits** sur le vrai
+projet (gabarit du blog sans cache, « pains similaires » en N+1, numéro de rue qui plante sur certaines
+adresses, suggestions de recherche recalculées toutes les 10 recherches), et perf-ia compare **deux
+commits Git**.
+
+```bash
+# 1. une seule fois : clone, commit de référence (tag perf-v1), 4 commits (tag perf-v2), dépendances
+python projets-test/bakerydemo/preparer_bakerydemo.py C:\projets\bakerydemo
+# 2. phase 1 : mesurer chaque commit avec JMeter (environ 3 min par version)
+python outil/mesurer.py --config projets-test/bakerydemo/perf-ia.json --projet C:\projets\bakerydemo --commit perf-v1 --jtl resultats/bakerydemo/v1.jtl
+python outil/mesurer.py --config projets-test/bakerydemo/perf-ia.json --projet C:\projets\bakerydemo --commit perf-v2 --jtl resultats/bakerydemo/v2.jtl
+python outil/mesurer.py --config projets-test/bakerydemo/perf-ia.json --projet C:\projets\bakerydemo --commit perf-v1 --jtl resultats/bakerydemo/v1_bis.jtl
+# 3. phase 2 : analyser les .jtl (statistiques + IA + évaluation)
+python outil/perf_ia.py compare --baseline resultats/bakerydemo/v1.jtl --candidate resultats/bakerydemo/v2.jtl --aa resultats/bakerydemo/v1_bis.jtl --ground-truth projets-test/bakerydemo/ground_truth.json --context projets-test/bakerydemo/contexte.md --out resultats/bakerydemo
+```
+
+Pour chaque version, l'outil crée la base SQLite et charge les données (`preparation`), démarre le site
+avec **waitress** (serveur web de production) en réglages de production, appelle une fois chaque page
+(`prechauffage` : les images sont générées avant la mesure), puis lance JMeter. Python 3.12 ou plus :
+dernière version du projet (Wagtail 8.1, Django 6) ; Python 3.10/3.11 : commit plus ancien (Wagtail 7.2,
+Django 5.2), choisi automatiquement. Les mesures dépendent de la machine : un PC chargé (autres
+programmes ouverts) rend les petites régressions plus difficiles à voir.
+
 ## 6. Intégration continue (GitHub Actions)
 
 | Fichier | Déclenchement | Ce qu'il compare |
@@ -177,20 +219,28 @@ résumé du job, gardent les résultats (dont les rapports HTML JMeter) en artef
 de régression** (option `--gate` : code de sortie 1 si le verdict est `REGRESSION` ou `INCONCLUSIF`). Clé de l'IA : *Settings → Secrets and variables → Actions → `LLM_API_KEY`*.
 Pipelines écrits en YAML (« Pipeline as Code ») : versionnés et relus comme le reste du projet.
 
-## 7. Les prompts
+## 7. Le prompt de l'IA
 
-| Version | Changement | Raison |
-|---|---|---|
-| `v1` | version initiale | – |
-| `v2` | explication du test de Mann-Whitney ; p99 ≥ +100 % = régression ; examen endpoint par endpoint | la v1 écartait les régressions de queue (R4) à cause de la p-value |
-| `v3` | contrôle de l'environnement : dégradation générale → `INCONCLUSIF` | la v2 donnait 7 fausses alertes sur un test A/A perturbé |
-| `v4` | version générique + contexte facultatif | utilisation sur n'importe quelle application |
-| `v5` | seuil de bruit du p99 ; « mineure » seulement si significatif | 2 fausses alertes (p99 +12 % et +21 %) sur un test A/A |
-| `v6` | test de queue (proportion de requêtes lentes) au lieu d'un p99 isolé ; seuil de Bonferroni | tests courts : un p99 à +1 700 % causé par 1 ou 2 requêtes déclenchait de fausses alertes |
-| `v7` (par défaut) | définition précise d'un goulot d'étranglement (part du temps total, p95, erreurs), chiffres exigés | les goulots n'étaient pas définis ni évalués |
+Deux fichiers, un par rôle de l'IA :
 
-Toute nouvelle version doit être revalidée sur toutes les données. Détail : `prompts/journal_prompts.md`.
-Verdicts : `OK`, `REGRESSION`, `INCONCLUSIF` (mesures non fiables, relancer le test).
+| Fichier | Rôle |
+|---|---|
+| `outil/prompts/analyste.md` | lit le résumé statistique et répond en JSON : verdict, régressions, goulots, causes probables |
+| `outil/prompts/redacteur.md` | transforme ce JSON en rapport synthétique |
+
+Le prompt a été amélioré pas à pas, chaque fois à partir d'une erreur **mesurée** de l'IA :
+
+1. expliquer les tests statistiques et examiner les endpoints un par un (régressions de queue oubliées) ;
+2. dégradation de tous les endpoints en même temps → verdict `INCONCLUSIF` (fausses alertes quand la
+   machine était lente) ;
+3. prompt générique, valable pour n'importe quelle application, avec une description facultative ;
+4. ignorer le bruit du p99 (fausses alertes sur un test A/A) ;
+5. test de queue et seuil de Bonferroni (fausses alertes sur des tests courts) ;
+6. définition précise d'un goulot d'étranglement, avec les chiffres qui le prouvent.
+
+Le détail (avant, problème mesuré, changement, résultat) est dans le **journal de prompts**,
+`outil/prompts/journal_prompts.md`. Verdicts : `OK`, `REGRESSION`, `INCONCLUSIF` (mesures non
+fiables, relancer le test).
 
 ## 8. Comment l'IA est évaluée
 
@@ -223,7 +273,26 @@ d'autres ; la validation par les étudiants la complète.
 - **Garde-fou de complétude** : chaque écart jugé important par la règle statistique doit être listé ou justifié par l'IA ; sinon il est ajouté et marqué « ajouté par le garde-fou ». L'IA et la règle se surveillent mutuellement.
 - **Vérité terrain par injection de défauts**, **test A/A**, **détecteur sans IA** comme référence.
 
-## 10. Le tableau de bord
+## 10. L'interface de démonstration et le tableau de bord
+
+```bash
+streamlit run outil/demo/app.py
+```
+
+Une seule application Streamlit pour présenter tout le travail :
+
+| Page | Contenu |
+|---|---|
+| Le projet | le sujet, le pipeline, les chiffres clés calculés à partir de `resultats/` |
+| Applications testées | plans JMeter (part du trafic de chaque requête), configuration, vérité terrain, différences de code v1/v2, commits de Bakery Demo (et leur code) ; préparation de Bakery Demo en un clic |
+| Mesurer avec JMeter | phase 1 : un bouton par version (v1, v2, v1 bis pour le test A/A), le journal de JMeter en direct, et les commandes équivalentes pour le terminal |
+| Analyser les .jtl (IA) | phase 2 : choisir les deux `.jtl` (ou les déposer), la vérité terrain éventuelle, puis analyser |
+| Résultats et validation | le tableau de bord ci-dessous, avec le choix de l'expérience |
+| Bilan de l'IA | toutes les expériences : IA contre règle sans IA, goulots, hallucinations, A/A, validation, coût |
+| Le prompt de l'IA | les deux prompts (analyste, rédacteur) et le journal de prompts |
+| Intégration continue | les pipelines, le lien vers GitHub Actions, l'import d'un artefact de CI |
+
+### Le tableau de bord seul
 
 `streamlit run outil/dashboard/app.py -- --results resultats/dernier` : verdict et indicateurs ; comparaison par
 endpoint ; distribution (courbe des percentiles) ; évolution dans le temps ; rapport de l'IA ;
@@ -235,12 +304,9 @@ dans la barre latérale ; versions comparées (dossiers ou commits) affichées.
 ## 11. Résultats obtenus
 
 Modèle `openai/gpt-oss-120b` (Groq), température 0, Windows, application et outil de mesure
-sur le même PC, 10 utilisateurs virtuels. Les premières séries (prompts v1 à v5) ont été mesurées
-avec un premier générateur de charge en Python, compatible JTL, remplacé ensuite par JMeter ; la série
-« JMeter » ci-dessous et les mesures finales sont produites par JMeter.
-
-**Mesures finales : JMeter 5.6.3, prompts v7** (60 s par version, 10 utilisateurs, une exécution
-par configuration ; résultats dans `resultats/shopapi_v7/` et `resultats/bibliotheque_v7/`)
+sur le même PC. Mesures avec JMeter 5.6.3 (60 s par version, 10 utilisateurs, une exécution par
+configuration ; résultats dans `resultats/shopapi/` et `resultats/bibliotheque/`). L'historique des
+mesures pendant la mise au point du prompt est dans le journal de prompts.
 
 | | ShopAPI v1 → v2 | ShopAPI A/A | Bibliothèque v1 → v2 | Bibliothèque A/A |
 |---|---|---|---|---|
@@ -266,52 +332,33 @@ par configuration ; résultats dans `resultats/shopapi_v7/` et `resultats/biblio
 - **Sévérités ShopAPI** : l'IA applique les seuils du prompt (≥ +100 % = critique) alors que la
   sévérité attendue de R4 et R5 (« majeure ») a été fixée avant les mesures : écart de définition.
 
-**Séries précédentes (mise au point des prompts)**
+**Intégration continue** (ShopAPI, commit contre commit précédent) : un commit ajoutant 40 ms sur
+`/users/{id}` est détecté seul (+40 ms mesurés), pipeline rouge ; après le `git revert`, la règle dit
+OK mais l'IA signale `/orders` (+1 ms, bruit du serveur GitHub) : fausse alerte, d'où la validation humaine.
 
-**ShopAPI (application d'entraînement des prompts, R1 à R5)**
+**Bakery Demo** (vraie application, 4 commits) : mesures à ajouter.
 
-| | Règle sans IA | IA v1 | IA v2 | IA v3 | IA v4 | IA v5 |
-|---|---|---|---|---|---|---|
-| Régressions trouvées | 4/5 | 4/5 | 4/5 | 5/5 | 5/5 | **5/5** |
-| Ratée | R2 | R4 | R3 | – | – | – |
-| Fausses alertes v1 → v2 | 0 | 0 | 0 | 0 | 0 | **0** |
-| Test A/A (fausses alertes) | 0 | – | – | – | 2 | **0** |
-| Chiffres inventés (rapport) | – | 2 | 0 | 0 | 0 | **0** |
-| Sévérités correctes | – | 50 % | 25 % | 40 % | 40 % | **60 %** |
-
-**Bibliothèque (application de contrôle, jamais utilisée pour écrire les prompts, B1 à B3)** :
-règle 3/3 ; IA v4 et v5 : 3/3, 0 fausse alerte en A/A, sévérités 100 %.
-
-**ShopAPI mesurée avec JMeter 5.6.3**, prompt v5 : avant le garde-fou, 1/5, 4/5, 4/5 sur les mêmes
-mesures (oublis, surtout `POST /checkout`) ; après le garde-fou et l'allongement des réponses : 5/5
-à chaque lancement ; avec `LLM_REASONING_EFFORT=low` : 5/5, −44 % de tokens, plus de réponse coupée.
-Règle sans IA : 4/5.
-
-**Test A/A perturbé** (machine ralentie pendant la mesure) : règle 7 fausses alertes, IA v2 7, IA v3 0 (`INCONCLUSIF`).
-
-**Causes** (validation humaine, IA v3) : 1/5 juste, 2/5 partielles, 2/5 fausses.
-
-**Comparaison de commits** (règle, avec test de queue et Bonferroni) : commit de documentation → OK ;
-commit lent → REGRESSION sur le seul endpoint modifié.
-
-Limites : applications créées pour le projet, régressions injectées simples, une seule machine,
-peu d'exécutions par configuration ; sévérités attendues de ShopAPI fixées avant les mesures.
+Limites : ShopAPI et Bibliothèque créées pour le projet ; Bakery Demo est une vraie application mais
+ses régressions ont été écrites par nous ; une seule machine, peu d'exécutions par configuration ;
+sévérités attendues fixées avant les mesures.
 
 ## 12. Arborescence
 
 ```
 outil/
-├── perf_ia.py                 commande principale : dossiers / commits / compare
+├── mesurer.py                 phase 1 : mesurer une version avec JMeter (-> .jtl)
+├── perf_ia.py                 phase 2 : compare (analyse de deux .jtl) ; dossiers / commits (CI)
 ├── run_pipeline.py            démo : projets-test/<app> v1 contre v2 avec A/A
 ├── env_local.py               lecture du fichier .env (clé de l'IA, JMeter)
 ├── requirements.txt
 ├── jmeter/jmeter.py           lancement d'Apache JMeter (plan .jmx -> .jtl + rapport HTML)
 ├── analysis/analyze.py        statistiques + règle sans IA (régressions et goulots)
 ├── ai/agent.py                analyste + rédacteur, validation JSON, garde-fou, trace
-├── prompts/                   prompts v1 à v7 + journal de prompts
+├── prompts/                   analyste.md, redacteur.md + journal de prompts
 ├── evaluation/evaluate.py     précision, rappel, chiffres, sévérité, coût
 ├── evaluation/ground_truth_aa.json   vérité terrain du test A/A
-├── dashboard/app.py           tableau de bord Streamlit
+├── dashboard/app.py           tableau de bord Streamlit (résultats + validation)
+├── demo/                      interface de démonstration (streamlit run outil/demo/app.py)
 └── tools/compare_versions.py  démarrage des versions + JMeter + analyse (dossiers / commits)
 projets-test/                  systèmes sous test (code, plan JMeter, configuration)
 resultats/                     dernier/ (dernier lancement, non versionné) + un dossier par expérience

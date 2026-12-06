@@ -63,6 +63,7 @@ def executer(plan, host, port, out_jtl, users=10, ramp=5, duration=60, html_dir=
         cmd += ["-e", "-o", str(html_dir)]
     print(f"   JMeter : {Path(plan).name}  ->  {out_jtl.name}"
           + (f"  (+ rapport HTML : {html_dir.name})" if html_dir else ""))
+    print("   commande : jmeter " + " ".join(c for c in cmd[1:] if "saveservice" not in c))
     r = subprocess.run(cmd, shell=WINDOWS and jmeter.lower().endswith((".bat", ".cmd")))
     if r.returncode != 0 or not out_jtl.exists():
         raise SystemExit(f"JMeter a échoué (code {r.returncode}) : {' '.join(cmd)}")

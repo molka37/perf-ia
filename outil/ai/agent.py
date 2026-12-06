@@ -36,7 +36,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "analysis"))
 from analyze import rule_based_detection  # noqa: E402  (détecteur statistique, sert de garde-fou)
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from env_local import charger_env  # noqa: E402
+from env_local import charger_env  # noqa: E402  (fichier .env : clé de l'IA)
 charger_env()
 
 try:
@@ -240,14 +240,14 @@ def complete_with_guardrail(analysis: dict, summary: dict) -> list[str]:
 # --------------------------------------------------------------------------- #
 # Pipeline de l'agent
 # --------------------------------------------------------------------------- #
-def run(summary_path, out_json, out_md, trace_path, prompt_version, temperature, context=None,
+def run(summary_path, out_json, out_md, trace_path, temperature, context=None,
         max_retries=2):
     summary = json.loads(Path(summary_path).read_text(encoding="utf-8"))
     endpoints = {e["endpoint"] for e in summary["endpoints"]}
-    sys_analyste = (ROOT / f"prompts/analyste_{prompt_version}.md").read_text(encoding="utf-8")
-    sys_redacteur = (ROOT / f"prompts/redacteur_{prompt_version}.md").read_text(encoding="utf-8")
+    sys_analyste = (ROOT / "prompts" / "analyste.md").read_text(encoding="utf-8")
+    sys_redacteur = (ROOT / "prompts" / "redacteur.md").read_text(encoding="utf-8")
     trace = {"date": datetime.now().isoformat(timespec="seconds"),
-             "version_prompts": prompt_version, "temperature": temperature, "etapes": []}
+             "temperature": temperature, "etapes": []}
     # On efface les anciens résultats : en cas d'échec, l'évaluation ne doit jamais relire
     # par erreur l'analyse d'un lancement précédent.
     for old_file in (out_json, out_md, trace_path):
@@ -297,7 +297,7 @@ def run(summary_path, out_json, out_md, trace_path, prompt_version, temperature,
         raise SystemExit("Échec : le modèle n'a pas produit de JSON valide (voir ai_trace.json)")
 
     analysis["_meta"] = {"modele": res["modele"], "fournisseur": res["fournisseur"],
-                         "tentatives": attempts, "version_prompts": prompt_version,
+                         "tentatives": attempts,
                          "ajouts_garde_fou": added}
     Path(out_json).write_text(json.dumps(analysis, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -328,11 +328,10 @@ def main():
     p.add_argument("--out", default=str(Path(__file__).resolve().parent.parent.parent / "resultats" / "dernier" / "ai_analysis.json"))
     p.add_argument("--report", default=str(Path(__file__).resolve().parent.parent.parent / "resultats" / "dernier" / "rapport_ia.md"))
     p.add_argument("--trace", default=str(Path(__file__).resolve().parent.parent.parent / "resultats" / "dernier" / "ai_trace.json"))
-    p.add_argument("--prompts", default="v7", help="version des prompts (prompts/analyste_<v>.md)")
     p.add_argument("--temperature", type=float, default=0.0)
     p.add_argument("--context", help="fichier texte décrivant l'application (facultatif)")
     a = p.parse_args()
-    run(a.summary, a.out, a.report, a.trace, a.prompts, a.temperature, a.context)
+    run(a.summary, a.out, a.report, a.trace, a.temperature, a.context)
 
 
 if __name__ == "__main__":

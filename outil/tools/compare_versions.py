@@ -14,6 +14,10 @@ les fichiers qu'il cite sont cherchés à côté de lui, puis dans le projet tes
   "demarrage": "{python} -m uvicorn main:app --port {port}",  # {port} et {python} sont remplacés
   "demarrage_windows": "...",              # facultatif : commande différente sous Windows
   "installation": "pip install -r requirements.txt",   # facultatif, lancé dans chaque version
+  "preparation": ["{python} manage.py migrate", ...],  # facultatif : avant le démarrage (base de données...)
+  "preparation_si_absent": "db.sqlite3",   # facultatif : ne préparer que si ce fichier n'existe pas encore
+  "prechauffage": ["/", "/blog/"],         # facultatif : URL appelées une fois avant la mesure (caches, images)
+  "entetes": {"X-Forwarded-Proto": "https"},  # facultatif : en-têtes HTTP de la vérification et du préchauffage
   "env": {"SERVER_PORT": "{port}"},        # facultatif : variables d'environnement
   "plan_jmeter": "shopapi.jmx",            # plan de test JMeter (le même pour les 2 versions)
   "verification": "/health",               # URL qui répond quand l'application est prête
@@ -40,8 +44,9 @@ import requests
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "jmeter"))
 import jmeter  # noqa: E402  (lancement d'Apache JMeter)
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from env_local import charger_env  # noqa: E402
+from env_local import charger_env  # noqa: E402  (fichier .env : clé de l'IA, JMeter)
 charger_env()
+
 TOOL = Path(__file__).resolve().parent.parent      # dossier de l'outil perf-ia
 PY = sys.executable
 WINDOWS = os.name == "nt"
@@ -51,7 +56,8 @@ WINDOWS = os.name == "nt"
 # Git
 # --------------------------------------------------------------------------- #
 def git(repo, *args, check=True):
-    r = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True)
+    r = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True,
+                       encoding="utf-8", errors="replace")
     if check and r.returncode != 0:
         raise SystemExit(f"git {' '.join(args)} a échoué : {r.stderr.strip()}")
     return r.stdout.strip()
@@ -65,11 +71,11 @@ def describe_commit(repo, ref):
 # --------------------------------------------------------------------------- #
 # Démarrage / arrêt d'une version
 # --------------------------------------------------------------------------- #
-def start(cmd, cwd, env, port, check_path, timeout, log_path):
+def start(cmd, cwd, env, port, check_path, timeout, log_path, headers=None):
     full_env = {**os.environ, **{k: str(v).format(port=port) for k, v in env.items()}}
     kwargs = ({"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if WINDOWS
               else {"start_new_session": True})
-    log = open(log_path, "w", encoding="utf-8")
+    log = open(log_path, "a", encoding="utf-8")
     proc = subprocess.Popen(cmd.format(port=port, python=f'"{PY}"'), shell=True, cwd=cwd,
                             env=full_env, stdout=log, stderr=subprocess.STDOUT, **kwargs)
     url = f"http://127.0.0.1:{port}{check_path or '/'}"
@@ -78,7 +84,7 @@ def start(cmd, cwd, env, port, check_path, timeout, log_path):
         if proc.poll() is not None:
             break
         try:
-            requests.get(url, timeout=2)
+            requests.get(url, timeout=2, allow_redirects=False, headers=headers or {})
             print(f"   prête en {time.time() - t0:.0f} s sur le port {port}")
             return proc
         except requests.RequestException:
@@ -109,8 +115,8 @@ def stop(proc):
 def resolve_file(rel, a, required=True):
     """Fichier cité par la config : cherché à côté de la config, puis dans le projet."""
     rel_path = Path(rel)
-    if rel_path.is_absolute() and rel_path.exists():
-        return rel_path
+    if rel_path.exists():                      # chemin absolu, ou relatif au dossier courant
+        return rel_path.resolve()
     for d in a.search_dirs:
         if (d / rel).exists():
             return d / rel
@@ -119,17 +125,58 @@ def resolve_file(rel, a, required=True):
     return None
 
 
+def prepare(app_dir, cfg, log_path):
+    """Préparation d'une version avant son démarrage (ex. créer la base et charger les données)."""
+    cmds = cfg.get("preparation") or []
+    if isinstance(cmds, str):
+        cmds = [cmds]
+    marker = cfg.get("preparation_si_absent")
+    if not cmds or (marker and (Path(app_dir) / marker).exists()):
+        return
+    t0 = time.time()
+    env = {**os.environ, **{k: str(v) for k, v in cfg.get("env", {}).items() if "{port}" not in str(v)}}
+    with open(log_path, "a", encoding="utf-8") as log:
+        for c in cmds:
+            c = c.format(python=f'"{PY}"')
+            log.write(f"$ {c}\n"); log.flush()
+            r = subprocess.run(c, shell=True, cwd=app_dir, env=env, stdout=log, stderr=subprocess.STDOUT)
+            if r.returncode != 0:
+                tail = Path(log_path).read_text(encoding="utf-8", errors="replace")[-1500:]
+                raise SystemExit(f"Préparation échouée ({c}). Fin du journal :\n{tail}")
+    print(f"   préparation terminée en {time.time() - t0:.0f} s : "
+          + " ; ".join(c.format(python="python") for c in cmds))
+
+
+def warm_up(port, paths, headers=None):
+    """Appelle une fois chaque URL : les traitements « première fois » (images, caches) ne doivent
+    pas être mesurés comme des lenteurs. Les deux versions sont préchauffées de la même façon."""
+    if not paths:
+        return
+    t0, ok = time.time(), 0
+    for path in paths:
+        try:
+            ok += requests.get(f"http://127.0.0.1:{port}{path}", timeout=120, headers=headers or {},
+                               allow_redirects=False).status_code < 400
+        except requests.RequestException:
+            pass
+    print(f"   préchauffage : {ok}/{len(paths)} URL en {time.time() - t0:.0f} s")
+
+
 def run_version(name, app_dir, cfg, port, out_jtl, a, out, html_name):
     print(f"\n=== Version {name} : {app_dir} ===")
     if not Path(app_dir).is_dir():
         raise SystemExit(f"Dossier introuvable : {app_dir}")
     if cfg.get("installation") and not a.skip_install:
         print(f"   installation : {cfg['installation']}")
-        subprocess.run(cfg["installation"], shell=True, cwd=app_dir, check=True)
+        subprocess.run(cfg["installation"].format(python=f'"{PY}"'), shell=True, cwd=app_dir, check=True)
+    prepare(app_dir, cfg, out / f"journal_application_{name.split()[0]}_{port}.log")
     cmd = cfg.get("demarrage_windows", cfg["demarrage"]) if WINDOWS else cfg["demarrage"]
+    print(f"   démarrage de l'application : {cmd.format(port=port, python='python')}")
     proc = start(cmd, app_dir, cfg.get("env", {}), port, cfg.get("verification"),
-                 cfg.get("attente_demarrage_s", 90), out / f"journal_application_{name.split()[0]}_{port}.log")
+                 cfg.get("attente_demarrage_s", 90), out / f"journal_application_{name.split()[0]}_{port}.log",
+                 cfg.get("entetes"))
     try:
+        warm_up(port, cfg.get("prechauffage"), cfg.get("entetes"))
         jmeter.executer(a.plan, "127.0.0.1", port, out_jtl,
                         users=a.users or cfg.get("utilisateurs", 10),
                         ramp=cfg.get("montee_s", 5),
@@ -137,6 +184,7 @@ def run_version(name, app_dir, cfg, port, out_jtl, a, out, html_name):
                         html_dir=None if a.no_html else out / html_name)
     finally:
         stop(proc)
+        print("   application arrêtée")
 
 
 # --------------------------------------------------------------------------- #
@@ -156,7 +204,6 @@ def main():
         sp.add_argument("--no-ground-truth", action="store_true", help="ne pas évaluer l'IA")
         sp.add_argument("--skip-install", action="store_true")
         sp.add_argument("--no-ai", action="store_true")
-        sp.add_argument("--prompts", default="v7")
         sp.add_argument("--gate", action="store_true", help="code de sortie 1 si régression")
         sp.add_argument("--port", type=int, default=8101)
         sp.add_argument("--no-html", action="store_true", help="sans le rapport HTML de JMeter")
@@ -223,7 +270,7 @@ def main():
         shutil.rmtree(tmp, ignore_errors=True)
 
     cmd = [PY, str(TOOL / "perf_ia.py"), "compare", "--baseline", str(out / "v1.jtl"),
-           "--candidate", str(out / "v2.jtl"), "--out", str(out), "--prompts", a.prompts]
+           "--candidate", str(out / "v2.jtl"), "--out", str(out)]
     if a.aa:
         cmd += ["--aa", str(out / "v1_bis.jtl")]
     for flag in ("no_ai", "gate"):

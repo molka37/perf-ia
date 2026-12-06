@@ -7,3 +7,4 @@ resultats/dernier/*
 !resultats/dernier/.gitkeep
 resultats/commits/
 .perf-ia-app-*.log
+resultats/.demo.json
