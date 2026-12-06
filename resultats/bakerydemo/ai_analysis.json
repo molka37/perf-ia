@@ -1,133 +1,72 @@
 {
-  "verdict": "REGRESSION",
-  "resume": "Plusieurs endpoints critiques montrent des ralentissements significatifs et une hausse importante du taux d'erreur sur les pages de localisation. Les régressions sont confirmées par des p-values bien inférieures au seuil corrigé (0.001) et des effets de taille suffisants. Il faut investiguer les changements liés aux templates et aux nouvelles fonctionnalités de recherche.",
-  "regressions": [
-    {
-      "endpoint": "GET /api/v2/pages/ (blog)",
-      "type": "latence",
-      "metrique": "p95_ms",
-      "valeur_v1": 653.1,
-      "valeur_v2": 923.5,
-      "variation_pct": 41.4,
-      "severite": "majeure",
-      "preuve": "Mann-Whitney p=2.87e-08 < 0.001, cliffs_delta=0.554 (>0.33), queue_fisher_p_value=6.37e-05 et p99 passe de 789.4 à 963.0 (+173.6 ms, +22%)",
-      "cause_probable": "Complexité accrue du rendu du blog suite à la simplification du gabarit, augmentant le temps de génération des pages",
-      "confiance": 0.95
-    },
-    {
-      "endpoint": "GET /blog/",
-      "type": "latence",
-      "metrique": "p95_ms",
-      "valeur_v1": 768.8,
-      "valeur_v2": 1063.0,
-      "variation_pct": 38.3,
-      "severite": "majeure",
-      "preuve": "Mann-Whitney p=2.26e-15 < 0.001, cliffs_delta=0.612 (>0.33), queue_fisher_p_value=4.48e-07 et p99 passe de 887.9 à 1238.3 (+350.4 ms, +39.5%)",
-      "cause_probable": "Ajout du calcul des suggestions de recherche et du nouveau template de liste du blog, augmentant le temps de traitement de chaque requête",
-      "confiance": 0.94
-    },
-    {
-      "endpoint": "GET /breads/{pain}/",
-      "type": "latence",
-      "metrique": "p95_ms",
-      "valeur_v1": 477.6,
-      "valeur_v2": 923.3,
-      "variation_pct": 93.3,
-      "severite": "majeure",
-      "preuve": "Mann-Whitney p=1.27e-28 < 0.001, cliffs_delta=0.771 (>0.33), queue_fisher_p_value=8.58e-22 et p99 passe de 585.1 à 1016.7 (+431.6 ms, +73.8%)",
-      "cause_probable": "Affichage des pains similaires sur la fiche produit, entraînant des requêtes supplémentaires et un traitement plus lourd côté serveur",
-      "confiance": 0.96
-    },
-    {
-      "endpoint": "GET /locations/{boulangerie}/",
-      "type": "erreurs",
-      "metrique": "taux_erreur_pct",
-      "valeur_v1": 0.0,
-      "valeur_v2": 24.39,
-      "variation_pct": 24.39,
-      "severite": "critique",
-      "preuve": "Fisher p=7.47e-06 < 0.001, augmentation de 24.39 points du taux d'erreur (10 erreurs 500 sur 41 requêtes)",
-      "cause_probable": "Nouvelle logique d'affichage du numéro de rue provoquant des exceptions serveur (500) sur certaines boutiques",
-      "confiance": 0.98
-    },
-    {
-      "endpoint": "GET /locations/",
-      "type": "latence",
-      "metrique": "p95_ms",
-      "valeur_v1": 514.9,
-      "valeur_v2": 692.2,
-      "variation_pct": 34.4,
-      "severite": "majeure",
-      "preuve": "Mann-Whitney p=3.89e-06 < 0.001, cliffs_delta=0.517 (>0.33), queue_fisher_p_value=0.0243 (non significatif) mais p95 dépasse le seuil de 5 ms et la variation est >10 % avec p-value très basse",
-      "cause_probable": "Enrichissement de la page de localisation avec le numéro de rue, augmentant le temps de génération du template",
-      "confiance": 0.92
-    }
-  ],
+  "verdict": "INCONCLUSIF",
+  "resume": "Toutes les requêtes montrent une forte hausse de latence sans preuve statistique de régression, ce qui suggère une dégradation générale probablement due à l'environnement de test. Aucun endpoint ne présente de régression significative isolée. Les endpoints /blog, /breads/{pain} et /search/?q= restent les plus lourds en temps de réponse.",
+  "regressions": [],
   "goulots": [
     {
       "endpoint": "GET /blog/",
-      "description": "Part du temps total 19.1 % avec p95_ms=1063 ms (variation +38 %) et p99_ms=1238 ms, très au-dessus des autres endpoints",
+      "description": "part_temps_pct = 18.2% et p95_ms = 150.8 (↑1060% vs v1)",
       "metrique": "part_temps_pct",
-      "valeur": 19.1
+      "valeur": 18.2
     },
     {
       "endpoint": "GET /breads/{pain}/",
-      "description": "Part du temps total 20.4 % avec p95_ms=923 ms (variation +93 %) et p99_ms=1017 ms, le plus lent et le plus fréquent",
+      "description": "part_temps_pct = 17.0% et p95_ms = 206.6 (↑1277% vs v1)",
       "metrique": "part_temps_pct",
-      "valeur": 20.4
+      "valeur": 17.0
     },
     {
-      "endpoint": "GET /api/v2/pages/ (blog)",
-      "description": "Part du temps total 11.7 % avec p95_ms=923 ms, nettement plus lent que les autres appels API",
+      "endpoint": "GET /search/?q=",
+      "description": "part_temps_pct = 18.0% et p95_ms = 168.2 (↑1301% vs v1)",
       "metrique": "part_temps_pct",
-      "valeur": 11.7
+      "valeur": 18.0
     }
   ],
   "variations_ecartees": [
     {
-      "endpoint": "GET /",
-      "raison": "p-values > 0.001, cliffs_delta < 0.33, variation < seuil_min_latence"
+      "endpoint": "GET / (accueil)",
+      "raison": "dégradation générale, environnement suspect"
     },
     {
       "endpoint": "GET /api/v2/images/",
-      "raison": "p-value 0.0135 > 0.001, même si variation >10 % le test n'est pas significatif"
-    },
-    {
-      "endpoint": "GET /blog/{article}/",
-      "raison": "p-value 0.015 > 0.001, pas de taille d'effet suffisante"
-    },
-    {
-      "endpoint": "GET /breads/",
-      "raison": "p-value 0.00101 légèrement au-dessus du seuil corrigé, pas de cliff suffisant"
-    },
-    {
-      "endpoint": "GET /search/?q=",
-      "raison": "p-value 1.35e-05 > 0.001, pas de cliff >= 0.33"
-    },
-    {
-      "endpoint": "GET /locations/",
-      "raison": "déjà répertorié comme régression latence"
-    },
-    {
-      "endpoint": "GET /locations/{boulangerie}/",
-      "raison": "déjà répertorié comme régression d'erreurs"
+      "raison": "dégradation générale, environnement suspect"
     },
     {
       "endpoint": "GET /api/v2/pages/ (blog)",
-      "raison": "déjà répertorié comme régression latence"
+      "raison": "dégradation générale, environnement suspect"
     },
     {
       "endpoint": "GET /blog/",
-      "raison": "déjà répertorié comme régression latence"
+      "raison": "dégradation générale, environnement suspect"
+    },
+    {
+      "endpoint": "GET /blog/{article}/",
+      "raison": "dégradation générale, environnement suspect"
+    },
+    {
+      "endpoint": "GET /breads/",
+      "raison": "dégradation générale, environnement suspect"
     },
     {
       "endpoint": "GET /breads/{pain}/",
-      "raison": "déjà répertorié comme régression latence"
+      "raison": "dégradation générale, environnement suspect"
+    },
+    {
+      "endpoint": "GET /locations/",
+      "raison": "dégradation générale, environnement suspect"
+    },
+    {
+      "endpoint": "GET /locations/{boulangerie}/",
+      "raison": "dégradation générale, environnement suspect"
+    },
+    {
+      "endpoint": "GET /search/?q=",
+      "raison": "dégradation générale, environnement suspect"
     }
   ],
   "recommandations": [
-    "Analyser les templates modifiés (blog list, pain detail, localisation) pour identifier les boucles ou requêtes supplémentaires introduites.",
-    "Vérifier les logs serveur pour les 500 errors sur /locations/{boulangerie}/ afin de corriger les exceptions liées au numéro de rue."
+    "Relancer le test de charge dans un environnement contrôlé pour éliminer les effets de charge externe.",
+    "Vérifier la configuration du serveur (waitress) et la disponibilité des ressources système pendant le test."
   ],
   "_meta": {
     "modele": "openai/gpt-oss-120b",

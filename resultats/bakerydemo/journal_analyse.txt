@@ -1,80 +1,36 @@
 
 $ analysis/analyze.py --baseline C:\Users\damma\Desktop\perf-ia\resultats\bakerydemo\v1.jtl --candidate C:\Users\damma\Desktop\perf-ia\resultats\bakerydemo\v2.jtl --out C:\Users\damma\Desktop\perf-ia\resultats\bakerydemo\summary.json --rules-out C:\Users\damma\Desktop\perf-ia\resultats\bakerydemo\baseline.json --warmup 5
 Endpoint                   p95 v1   p95 v2   Δp95%   Δp99% err v2%      p MW  delta lentes v1/v2   p queue
-GET / (accueil)             885.2   1006.2    13.7    20.1    0.00     0.031   0.19          1/5     0.077
-GET /api/v2/images/         387.5    473.0    22.1    14.1    0.00     0.013   0.24          1/2      0.47
-GET /api/v2/pages/ (blog)    653.1    923.5    41.4    22.0    0.00   2.9e-08   0.55         1/18   6.4e-05
-GET /blog/                  768.8   1063.0    38.3    39.5    0.00   2.3e-15   0.61         2/21   4.5e-07
-GET /blog/{article}/        519.0    768.0    48.0    51.9    0.00     0.015   0.23          1/9    0.0032
-GET /breads/                742.0    883.6    19.1     6.5    0.00     0.001   0.34          1/1      0.66
-GET /breads/{pain}/         477.6    923.3    93.3    73.8    0.00   1.3e-28   0.77         2/62   8.6e-22
-GET /locations/             514.9    692.2    34.4    37.2    0.00   3.9e-06   0.52          1/7     0.024
-GET /locations/{boulangerie}/    515.1    587.5    14.1     7.2   24.39     0.019   0.25          1/2      0.18
-GET /search/?q=             572.8    965.8    68.6    79.2    0.00   1.3e-05   0.32         2/21   4.7e-06
+GET / (accueil)              15.0    137.4   816.0   759.9    0.00         1   0.00         0/94         1
+GET /api/v2/images/          14.0     89.9   542.1   698.8    0.00         1   0.00         0/83         1
+GET /api/v2/pages/ (blog)     14.0    121.5   767.9   740.0    0.00         1   0.00         0/91         1
+GET /blog/                   13.0    150.8  1060.0  1939.2    0.00         1   0.00        0/166         1
+GET /blog/{article}/         13.0     80.6   520.0  1080.7    0.00         1   0.00         0/85         1
+GET /breads/                 13.0    108.0   730.8   730.0    0.00         1   0.00         0/96         1
+GET /breads/{pain}/          15.0    206.6  1277.3  1362.6    0.00         1   0.00        0/173         1
+GET /locations/              13.0    102.3   686.9  1412.1    0.00         1   0.00         0/90         1
+GET /locations/{boulangerie}/     13.6     69.2   408.8   392.6   27.27         1   0.00         0/55         1
+GET /search/?q=              12.0    168.2  1301.7  1954.2    0.00         1   0.00        0/176         1
 
-Détecteur sans IA : REGRESSION -> GET /api/v2/pages/ (blog) (latence), GET /blog/ (latence), GET /breads/{pain}/ (latence), GET /locations/ (latence), GET /locations/{boulangerie}/ (erreurs), GET /search/?q= (latence)
-Goulots de la nouvelle version (sans IA) : GET /breads/{pain}/, GET /blog/, GET /locations/{boulangerie}/
+Détecteur sans IA : OK -> 
+Goulots de la nouvelle version (sans IA) : GET /blog/, GET /search/?q=, GET /breads/{pain}/, GET /locations/{boulangerie}/
 
 $ ai/agent.py --summary C:\Users\damma\Desktop\perf-ia\resultats\bakerydemo\summary.json --out C:\Users\damma\Desktop\perf-ia\resultats\bakerydemo\ai_analysis.json --report C:\Users\damma\Desktop\perf-ia\resultats\bakerydemo\rapport_ia.md --trace C:\Users\damma\Desktop\perf-ia\resultats\bakerydemo\ai_trace.json --context C:\Users\damma\Desktop\perf-ia\projets-test\bakerydemo\contexte.md
-[analyste] tentative 1 : 6.44 s, OK
-   limite de débit atteinte : attente de 5 s puis nouvel essai...
-   limite de débit atteinte : attente de 18 s puis nouvel essai...
-[rédacteur] 3.28 s
-Verdict IA : REGRESSION - 5 régression(s)
+[analyste] tentative 1 : 2.79 s, OK
+[rédacteur] 1.94 s
+Verdict IA : INCONCLUSIF - 0 régression(s)
 
 $ evaluation/evaluate.py --ground-truth C:\Users\damma\Desktop\perf-ia\projets-test\bakerydemo\ground_truth.json --summary C:\Users\damma\Desktop\perf-ia\resultats\bakerydemo\summary.json --ai C:\Users\damma\Desktop\perf-ia\resultats\bakerydemo\ai_analysis.json --report C:\Users\damma\Desktop\perf-ia\resultats\bakerydemo\rapport_ia.md --baseline C:\Users\damma\Desktop\perf-ia\resultats\bakerydemo\baseline.json --trace C:\Users\damma\Desktop\perf-ia\resultats\bakerydemo\ai_trace.json --out C:\Users\damma\Desktop\perf-ia\resultats\bakerydemo\evaluation.json
 === Évaluation ===
-sans_ia   précision=0.67 rappel=1.00 f1=0.80 | FP=['get /api/v2/pages/ (blog) | latence', 'get /locations/ | latence'] FN=[]
-ia        précision=0.60 rappel=0.75 f1=0.67 | FP=['get /api/v2/pages/ (blog) | latence', 'get /locations/ | latence'] FN=['get /search/?q= | latence']
-goulots  précision=0.67 rappel=0.67 f1=0.67 | référence=['GET /breads/{pain}/', 'GET /blog/', 'GET /locations/{boulangerie}/'] IA=['GET /blog/', 'GET /breads/{pain}/', 'GET /api/v2/pages/ (blog)']
+sans_ia   précision=0.00 rappel=0.00 f1=0.00 | FP=[] FN=['get /blog/ | latence', 'get /breads/{pain}/ | latence', 'get /locations/{boulangerie}/ | erreurs', 'get /search/?q= | latence']
+ia        précision=0.00 rappel=0.00 f1=0.00 | FP=[] FN=['get /blog/ | latence', 'get /breads/{pain}/ | latence', 'get /locations/{boulangerie}/ | erreurs', 'get /search/?q= | latence']
+goulots  précision=1.00 rappel=0.75 f1=0.86 | référence=['GET /blog/', 'GET /search/?q=', 'GET /breads/{pain}/', 'GET /locations/{boulangerie}/'] IA=['GET /blog/', 'GET /breads/{pain}/', 'GET /search/?q=']
 Chiffres corrects dans le JSON IA : 1.0
-Rapport : 33 nombres vérifiés
+Rapport : 18 nombres vérifiés
   introuvables (hallucinations)        : []
-  calculés par l'IA mais exacts        : ['95 ms', '95 ms', '95 ms', '95 ms']
+  calculés par l'IA mais exacts        : ['+581 %']
   seuils cités depuis le prompt        : []
 
-$ analysis/analyze.py --baseline C:\Users\damma\Desktop\perf-ia\resultats\bakerydemo\v1.jtl --candidate C:\Users\damma\Desktop\perf-ia\resultats\bakerydemo\v1_bis.jtl --out C:\Users\damma\Desktop\perf-ia\resultats\bakerydemo\aa_summary.json --rules-out C:\Users\damma\Desktop\perf-ia\resultats\bakerydemo\aa_baseline.json --warmup 5
-Endpoint                   p95 v1   p95 v2   Δp95%   Δp99% err v2%      p MW  delta lentes v1/v2   p queue
-GET / (accueil)             885.2    879.6    -0.6     2.0    0.00       0.2   0.09          1/1      0.66
-GET /api/v2/images/         387.5    346.3   -10.6   -20.1    0.00      0.58  -0.02          1/0         1
-GET /api/v2/pages/ (blog)    653.1    815.0    24.8    21.3    0.00    0.0043   0.28          1/5     0.099
-GET /blog/                  768.8    870.0    13.2     8.3    0.00     0.028   0.14          2/4      0.35
-GET /blog/{article}/        519.0    613.8    18.3    19.7    0.00      0.33   0.04          1/7     0.053
-GET /breads/                742.0    895.2    20.6     4.9    0.00      0.35   0.04          1/4      0.17
-GET /breads/{pain}/         477.6    444.6    -6.9   -16.4    0.00      0.18   0.06          2/0         1
-GET /locations/             514.9    552.0     7.2     8.5    0.00    0.0027   0.31          1/3      0.35
-GET /locations/{boulangerie}/    515.1    426.0   -17.3   -15.6    0.00      0.12   0.12          1/0         1
-GET /search/?q=             572.8    708.3    23.7    33.1    0.00     0.045   0.12         2/12    0.0075
-
-Détecteur sans IA : OK -> 
-Goulots de la nouvelle version (sans IA) : GET /blog/, GET /search/?q=
-
-$ ai/agent.py --summary C:\Users\damma\Desktop\perf-ia\resultats\bakerydemo\aa_summary.json --out C:\Users\damma\Desktop\perf-ia\resultats\bakerydemo\aa_ai_analysis.json --report C:\Users\damma\Desktop\perf-ia\resultats\bakerydemo\aa_rapport_ia.md --trace C:\Users\damma\Desktop\perf-ia\resultats\bakerydemo\aa_ai_trace.json --context C:\Users\damma\Desktop\perf-ia\projets-test\bakerydemo\contexte.md
-   limite de débit atteinte : attente de 33 s puis nouvel essai...
-   limite de débit atteinte : attente de 5 s puis nouvel essai...
-[analyste] tentative 1 : 2.94 s, OK
-   limite de débit atteinte : attente de 8 s puis nouvel essai...
-   limite de débit atteinte : attente de 4 s puis nouvel essai...
-   limite de débit atteinte : attente de 13 s puis nouvel essai...
-[rédacteur] 3.03 s
-Verdict IA : OK - 0 régression(s)
-
-$ evaluation/evaluate.py --ground-truth C:\Users\damma\Desktop\perf-ia\outil\evaluation\ground_truth_aa.json --summary C:\Users\damma\Desktop\perf-ia\resultats\bakerydemo\aa_summary.json --ai C:\Users\damma\Desktop\perf-ia\resultats\bakerydemo\aa_ai_analysis.json --report C:\Users\damma\Desktop\perf-ia\resultats\bakerydemo\aa_rapport_ia.md --baseline C:\Users\damma\Desktop\perf-ia\resultats\bakerydemo\aa_baseline.json --trace C:\Users\damma\Desktop\perf-ia\resultats\bakerydemo\aa_ai_trace.json --out C:\Users\damma\Desktop\perf-ia\resultats\bakerydemo\aa_evaluation.json
-=== Évaluation ===
-sans_ia   précision=1.00 rappel=1.00 f1=1.00 | FP=[] FN=[]
-ia        précision=1.00 rappel=1.00 f1=1.00 | FP=[] FN=[]
-goulots  précision=0.50 rappel=0.50 f1=0.50 | référence=['GET /blog/', 'GET /search/?q='] IA=['GET / (accueil)', 'GET /blog/']
-Chiffres corrects dans le JSON IA : 0.0
-Rapport : 14 nombres vérifiés
-  introuvables (hallucinations)        : ['400 ms']
-  calculés par l'IA mais exacts        : []
-  seuils cités depuis le prompt        : []
-
-=== Verdict (IA) : REGRESSION ===
-  - [majeure] GET /api/v2/pages/ (blog) (latence)
-  - [majeure] GET /blog/ (latence)
-  - [majeure] GET /breads/{pain}/ (latence)
-  - [critique] GET /locations/{boulangerie}/ (erreurs)
-  - [majeure] GET /locations/ (latence)
+=== Verdict (IA) : INCONCLUSIF ===
 
 Tableau de bord :  streamlit run outil/dashboard/app.py -- --results C:\Users\damma\Desktop\perf-ia\resultats\bakerydemo
