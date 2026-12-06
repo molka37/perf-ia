@@ -1,0 +1,16 @@
+{
+  "_description": "flaskr : application ajoutée depuis l'interface.",
+  "demarrage": "{python} -m flask --app flaskr run --port {port}",
+  "installation": "{python} -m pip install flask",
+  "preparation": [
+    "{python} -m flask --app flaskr init-db"
+  ],
+  "plan_jmeter": "flaskr.jmx",
+  "verification": "/",
+  "attente_demarrage_s": 90,
+  "utilisateurs": 10,
+  "montee_s": 5,
+  "duree_s": 60,
+  "dossier_app": "examples/tutorial",
+  "depot_url": "https://github.com/pallets/flask.git"
+}
