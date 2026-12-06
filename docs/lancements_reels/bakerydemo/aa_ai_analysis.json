@@ -1,0 +1,58 @@
+{
+  "verdict": "OK",
+  "resume": "Aucune régression de latence ni d'erreurs n'a été détectée de façon statistiquement significative entre v1 et v2. Les variations observées restent dans les marges de bruit ou ne remplissent pas les critères de sévérité. Aucun goulot d'étranglement notable n'a été identifié.",
+  "regressions": [],
+  "goulots": [],
+  "variations_ecartees": [
+    {
+      "endpoint": "GET / (accueil)",
+      "raison": "p-values > 0.001, cliffs_delta < 0.33, variations < ecart_min_latence_ms"
+    },
+    {
+      "endpoint": "GET /api/v2/images/",
+      "raison": "Mann-Whitney non significatif, queue test ne satisfait pas les critères de hausse du p99"
+    },
+    {
+      "endpoint": "GET /api/v2/pages/ (blog)",
+      "raison": "p-values > 0.001, cliffs_delta < 0.33"
+    },
+    {
+      "endpoint": "GET /blog/",
+      "raison": "p-values > 0.001, cliffs_delta < 0.33"
+    },
+    {
+      "endpoint": "GET /blog/{article}/",
+      "raison": "p-values > 0.001, cliffs_delta < 0.33"
+    },
+    {
+      "endpoint": "GET /breads/",
+      "raison": "p-values > 0.001, cliffs_delta < 0.33"
+    },
+    {
+      "endpoint": "GET /breads/{pain}/",
+      "raison": "p-values > 0.001, cliffs_delta < 0.33"
+    },
+    {
+      "endpoint": "GET /locations/",
+      "raison": "p-values > 0.001, cliffs_delta < 0.33"
+    },
+    {
+      "endpoint": "GET /locations/{boulangerie}/",
+      "raison": "p-values > 0.001, cliffs_delta < 0.33"
+    },
+    {
+      "endpoint": "GET /search/?q=",
+      "raison": "p-values > 0.001, cliffs_delta < 0.33"
+    }
+  ],
+  "recommandations": [
+    "Rerun le test de charge sur une machine dédiée pour éliminer toute influence environnementale.",
+    "Surveiller les métriques de queue sur l'endpoint /api/v2/images/ lors de futurs tests pour confirmer l'absence de régression."
+  ],
+  "_meta": {
+    "modele": "openai/gpt-oss-120b",
+    "fournisseur": "openai",
+    "tentatives": 1,
+    "ajouts_garde_fou": []
+  }
+}

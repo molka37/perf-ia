@@ -1,0 +1,242 @@
+{
+  "verite_terrain": [
+    {
+      "id": "K1",
+      "endpoint": "GET /blog/",
+      "type": "latence",
+      "severite_attendue": "majeure",
+      "cause": "Cache de fragment ({% wagtailcache %}) supprimé du gabarit de la liste : les cartes des articles sont recalculées à chaque visite"
+    },
+    {
+      "id": "K2",
+      "endpoint": "GET /breads/{pain}/",
+      "type": "latence",
+      "severite_attendue": "majeure",
+      "cause": "« Pains similaires » : pour chaque autre pain, une requête pour ses ingrédients, une pour son origine, une pour son type (N+1, ~30 requêtes SQL)"
+    },
+    {
+      "id": "K3",
+      "endpoint": "GET /locations/{boulangerie}/",
+      "type": "erreurs",
+      "severite_attendue": "critique",
+      "cause": "Numéro de rue lu avec int() sur la 1re ligne de l'adresse : erreur 500 pour les adresses sans numéro (2 boulangeries sur 6)"
+    },
+    {
+      "id": "K4",
+      "endpoint": "GET /search/?q=",
+      "type": "latence",
+      "severite_attendue": "majeure",
+      "cause": "Suggestions recalculées de façon synchrone toutes les 10 recherches (rendu de toutes les pages) : quelques recherches très lentes (queue, p99)"
+    }
+  ],
+  "sans_ia": {
+    "vrais_positifs": [
+      "get /blog/ | latence",
+      "get /breads/{pain}/ | latence",
+      "get /locations/{boulangerie}/ | erreurs"
+    ],
+    "faux_positifs": [],
+    "faux_negatifs": [
+      "get /search/?q= | latence"
+    ],
+    "precision": 1.0,
+    "rappel": 0.75,
+    "f1": 0.857
+  },
+  "ia": {
+    "vrais_positifs": [
+      "get /blog/ | latence",
+      "get /breads/{pain}/ | latence",
+      "get /locations/{boulangerie}/ | erreurs"
+    ],
+    "faux_positifs": [],
+    "faux_negatifs": [
+      "get /search/?q= | latence"
+    ],
+    "precision": 1.0,
+    "rappel": 0.75,
+    "f1": 0.857
+  },
+  "severite": {
+    "details": [
+      {
+        "endpoint": "GET /blog/",
+        "type": "latence",
+        "ia": "majeure",
+        "attendue": "majeure",
+        "correct": true
+      },
+      {
+        "endpoint": "GET /breads/{pain}/",
+        "type": "latence",
+        "ia": "majeure",
+        "attendue": "majeure",
+        "correct": true
+      },
+      {
+        "endpoint": "GET /locations/{boulangerie}/",
+        "type": "erreurs",
+        "ia": "critique",
+        "attendue": "critique",
+        "correct": true
+      }
+    ],
+    "exactitude": 1.0
+  },
+  "goulots": {
+    "reference": [
+      "GET /search/?q=",
+      "GET /blog/",
+      "GET /locations/{boulangerie}/"
+    ],
+    "ia": [
+      "GET /blog/",
+      "GET /search/?q="
+    ],
+    "vrais_positifs": [
+      "get /blog/",
+      "get /search/?q="
+    ],
+    "faux_positifs": [],
+    "faux_negatifs": [
+      "get /locations/{boulangerie}/"
+    ],
+    "precision": 1.0,
+    "rappel": 0.667,
+    "f1": 0.8
+  },
+  "chiffres_json": {
+    "details": [
+      {
+        "endpoint": "GET /blog/",
+        "metrique": "p95_ms",
+        "champ": "valeur_v1",
+        "valeur_ia": 123.5,
+        "valeur_reelle": 123.5,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /blog/",
+        "metrique": "p95_ms",
+        "champ": "valeur_v2",
+        "valeur_ia": 161.0,
+        "valeur_reelle": 161.0,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /blog/",
+        "metrique": "p95_ms",
+        "champ": "variation_pct",
+        "valeur_ia": 30.4,
+        "valeur_reelle": 30.4,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /breads/{pain}/",
+        "metrique": "p95_ms",
+        "champ": "valeur_v1",
+        "valeur_ia": 74.4,
+        "valeur_reelle": 74.4,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /breads/{pain}/",
+        "metrique": "p95_ms",
+        "champ": "valeur_v2",
+        "valeur_ia": 143.5,
+        "valeur_reelle": 143.5,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /breads/{pain}/",
+        "metrique": "p95_ms",
+        "champ": "variation_pct",
+        "valeur_ia": 92.9,
+        "valeur_reelle": 92.9,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /locations/{boulangerie}/",
+        "metrique": "taux_erreur_pct",
+        "champ": "valeur_v1",
+        "valeur_ia": 0.0,
+        "valeur_reelle": 0.0,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /locations/{boulangerie}/",
+        "metrique": "taux_erreur_pct",
+        "champ": "valeur_v2",
+        "valeur_ia": 31.13,
+        "valeur_reelle": 31.13,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /locations/{boulangerie}/",
+        "metrique": "taux_erreur_pct",
+        "champ": "variation_pct",
+        "valeur_ia": 31.13,
+        "valeur_reelle": 31.13,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /blog/",
+        "metrique": "part_temps_pct",
+        "champ": "goulot.valeur",
+        "valeur_ia": 17.2,
+        "valeur_reelle": 17.2,
+        "correct": true
+      },
+      {
+        "endpoint": "GET /search/?q=",
+        "metrique": "part_temps_pct",
+        "champ": "goulot.valeur",
+        "valeur_ia": 19.7,
+        "valeur_reelle": 19.7,
+        "correct": true
+      }
+    ],
+    "taux_corrects": 1.0
+  },
+  "causes_a_valider": [
+    {
+      "endpoint": "GET /blog/",
+      "type": "latence",
+      "cause_ia": "Modification du template du blog qui ajoute du HTML/CSS supplémentaire, augmentant le temps de rendu côté serveur",
+      "cause_reelle": "Cache de fragment ({% wagtailcache %}) supprimé du gabarit de la liste : les cartes des articles sont recalculées à chaque visite",
+      "valide_par_etudiant": null
+    },
+    {
+      "endpoint": "GET /breads/{pain}/",
+      "type": "latence",
+      "cause_ia": "Ajout de la logique d'affichage des pains similaires qui implique des requêtes supplémentaires ou des jointures plus lourdes",
+      "cause_reelle": "« Pains similaires » : pour chaque autre pain, une requête pour ses ingrédients, une pour son origine, une pour son type (N+1, ~30 requêtes SQL)",
+      "valide_par_etudiant": null
+    },
+    {
+      "endpoint": "GET /locations/{boulangerie}/",
+      "type": "erreurs",
+      "cause_ia": "Nouvelle logique d'affichage du numéro de rue qui déclenche des exceptions (ex. valeur manquante) dans le view",
+      "cause_reelle": "Numéro de rue lu avec int() sur la 1re ligne de l'adresse : erreur 500 pour les adresses sans numéro (2 boulangeries sur 6)",
+      "valide_par_etudiant": null
+    }
+  ],
+  "rapport_markdown": {
+    "nombres_verifies": 37,
+    "nombres_introuvables": [],
+    "nombres_calcules_exacts": [
+      "-2.5 %",
+      "+25.8 %",
+      "+11.5 %"
+    ],
+    "seuils_cites": [],
+    "taux_hallucination": 0.0
+  },
+  "cout": {
+    "duree_s": 8.92,
+    "tokens_entree": 8268,
+    "tokens_sortie": 3029,
+    "modele": "openai/gpt-oss-120b",
+    "tentatives_analyste": 1
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "verdict": "REGRESSION",
+  "resume": "Le test révèle trois régressions majeures : la recherche et les statistiques affichent des latences fortement accrues, et les emprunts génèrent une hausse importante du taux d'erreur. Les autres endpoints restent stables ou présentent des variations négligeables. Il faut investiguer les changements annoncés et vérifier l'environnement de test.",
+  "regressions": [
+    {
+      "endpoint": "GET /api/recherche",
+      "type": "latence",
+      "metrique": "p95_ms",
+      "valeur_v1": 14.0,
+      "valeur_v2": 45.0,
+      "variation_pct": 221.4,
+      "severite": "critique",
+      "preuve": "p95 passe de 14 ms à 45 ms (+31 ms, +221 %), Mann‑Whitney p‑value = 5.6e-170 < 0.00167, cliffs_delta = 0.993 > 0.33 ; queue_fisher_p_value = 4.51e-299 < 0.00167, p99 +183 % et +31.8 ms",
+      "cause_probable": "Refonte du module de recherche qui a introduit des requêtes plus lourdes ou perdu le cache",
+      "confiance": 0.9
+    },
+    {
+      "endpoint": "GET /api/statistiques",
+      "type": "latence",
+      "metrique": "p95_ms",
+      "valeur_v1": 8.0,
+      "valeur_v2": 60.0,
+      "variation_pct": 650.0,
+      "severite": "critique",
+      "preuve": "p95 passe de 8 ms à 60 ms (+52 ms, +650 %), Mann‑Whitney p‑value = 2.11e-175 < 0.00167, cliffs_delta = 0.996 > 0.33 ; queue_fisher_p_value = 7.92e-308 < 0.00167, p99 +559 % et +55.9 ms",
+      "cause_probable": "Nettoyage du code des statistiques ayant désactivé ou contourné le cache, augmentant le temps de calcul",
+      "confiance": 0.9
+    },
+    {
+      "endpoint": "POST /api/emprunts",
+      "type": "erreurs",
+      "metrique": "taux_erreur_pct",
+      "valeur_v1": 0.0,
+      "valeur_v2": 6.59,
+      "variation_pct": 6.59,
+      "severite": "critique",
+      "preuve": "taux d'erreur passe de 0 % à 6.59 % (+6.59 points), Fisher p‑value = 1.5e-11 < 0.00167",
+      "cause_probable": "Nouvelle gestion des emprunts concurrents introduisant un verrou en base qui provoque des 503 sous charge",
+      "confiance": 0.85
+    }
+  ],
+  "goulots": [
+    {
+      "endpoint": "GET /api/recherche",
+      "description": "part_temps_pct = 28.9 % en v2, p95 = 45 ms (critique)",
+      "metrique": "part_temps_pct",
+      "valeur": 28.9
+    },
+    {
+      "endpoint": "GET /api/statistiques",
+      "description": "part_temps_pct = 39.0 % en v2, p95 = 60 ms (critique)",
+      "metrique": "part_temps_pct",
+      "valeur": 39.0
+    },
+    {
+      "endpoint": "POST /api/emprunts",
+      "description": "part_temps_pct = 9.4 % en v2, taux d'erreur = 6.59 % (critique)",
+      "metrique": "taux_erreur_pct",
+      "valeur": 6.59
+    }
+  ],
+  "variations_ecartees": [
+    {
+      "endpoint": "GET /api/livres",
+      "raison": "Variations faibles (p95 +7.7 %) avec p‑value 0.154 > 0.00167 et cliffs_delta 0.035 < 0.33"
+    },
+    {
+      "endpoint": "GET /api/livres/{livre_id}",
+      "raison": "Augmentation de p95 de +9.1 % (1 ms < ecart_min_latence_ms) et p‑value 0.292 > 0.00167"
+    },
+    {
+      "endpoint": "GET /api/membres/{membre_id}",
+      "raison": "Pas de dégradation (p99 -16.7 %)"
+    }
+  ],
+  "recommandations": [
+    "Rerun the load test dans un environnement isolé pour exclure un impact environnemental.",
+    "Analyser la nouvelle implémentation du moteur de recherche et réactiver le cache si possible.",
+    "Vérifier le mécanisme de mise en cache de l'endpoint /api/statistiques après le nettoyage du code.",
+    "Examiner la gestion des verrous dans POST /api/emprunts pour réduire les 503 sous forte charge."
+  ],
+  "_meta": {
+    "modele": "openai/gpt-oss-120b",
+    "fournisseur": "openai",
+    "tentatives": 1,
+    "ajouts_garde_fou": []
+  }
+}

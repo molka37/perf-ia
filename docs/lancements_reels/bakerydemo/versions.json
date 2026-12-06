@@ -1,0 +1,14 @@
+{
+  "v1": {
+    "type": "commit",
+    "ref": "perf-v1",
+    "sha": "890285b",
+    "message": "Upgrade to Wagtail 8.1 final"
+  },
+  "v2": {
+    "type": "commit",
+    "ref": "perf-v2",
+    "sha": "d8eac4d",
+    "message": "Recherche : suggestions à partir des mots les plus fréquents du site"
+  }
+}

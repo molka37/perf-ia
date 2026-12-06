@@ -1,0 +1,97 @@
+{
+  "verdict": "REGRESSION",
+  "resume": "Des régressions de latence significatives sont détectées sur les pages du blog et les fiches de pains, ainsi qu'une forte régression d'erreurs sur les pages de localisation. La plupart des autres endpoints restent stables ou les variations sont non significatives.",
+  "regressions": [
+    {
+      "endpoint": "GET /blog/",
+      "type": "latence",
+      "metrique": "p95_ms",
+      "valeur_v1": 123.5,
+      "valeur_v2": 161.0,
+      "variation_pct": 30.4,
+      "severite": "majeure",
+      "preuve": "Mann-Whitney p‑value 9.65e-17 < 0.001, cliffs_delta 0.511 ≥ 0.33, hausse de p95 de +37.5 ms (>5 ms)",
+      "cause_probable": "Modification du template du blog qui ajoute du HTML/CSS supplémentaire, augmentant le temps de rendu côté serveur",
+      "confiance": 0.95
+    },
+    {
+      "endpoint": "GET /breads/{pain}/",
+      "type": "latence",
+      "metrique": "p95_ms",
+      "valeur_v1": 74.4,
+      "valeur_v2": 143.5,
+      "variation_pct": 92.9,
+      "severite": "majeure",
+      "preuve": "Mann-Whitney p‑value 5.1e-21 < 0.001, cliffs_delta 0.614 ≥ 0.33, hausse de p95 de +69.1 ms (>5 ms)",
+      "cause_probable": "Ajout de la logique d'affichage des pains similaires qui implique des requêtes supplémentaires ou des jointures plus lourdes",
+      "confiance": 0.94
+    },
+    {
+      "endpoint": "GET /locations/{boulangerie}/",
+      "type": "erreurs",
+      "metrique": "taux_erreur_pct",
+      "valeur_v1": 0.0,
+      "valeur_v2": 31.13,
+      "variation_pct": 31.13,
+      "severite": "critique",
+      "preuve": "Fisher p‑value 1.46e-10 < 0.001, augmentation du taux d’erreur de 31.13 points",
+      "cause_probable": "Nouvelle logique d'affichage du numéro de rue qui déclenche des exceptions (ex. valeur manquante) dans le view",
+      "confiance": 0.98
+    }
+  ],
+  "goulots": [
+    {
+      "endpoint": "GET /blog/",
+      "description": "part_temps_pct 17.2 % et p95_ms 161 ms (+30 % vs v1) – consomme une part importante du temps total",
+      "metrique": "part_temps_pct",
+      "valeur": 17.2
+    },
+    {
+      "endpoint": "GET /search/?q=",
+      "description": "part_temps_pct 19.7 % et p95_ms 146.2 ms (+24 % vs v1) – forte contribution au temps global",
+      "metrique": "part_temps_pct",
+      "valeur": 19.7
+    }
+  ],
+  "variations_ecartees": [
+    {
+      "endpoint": "GET / (accueil)",
+      "raison": "p‑value 0.243 > 0.001, aucune hausse significative du p95 (32.5 % mais cliffs_delta 0.061 < 0.33) – bruit"
+    },
+    {
+      "endpoint": "GET /api/v2/images/",
+      "raison": "p‑value 0.00389 > 0.001 – non significatif malgré hausse de p95 de 24.5 %"
+    },
+    {
+      "endpoint": "GET /api/v2/pages/ (blog)",
+      "raison": "p‑value 0.246 > 0.001 – variation non significative"
+    },
+    {
+      "endpoint": "GET /blog/{article}/",
+      "raison": "p‑value 0.535 > 0.001 et légère baisse de latence – pas de régression"
+    },
+    {
+      "endpoint": "GET /breads/",
+      "raison": "p‑value 0.117 > 0.001 – variation non significative"
+    },
+    {
+      "endpoint": "GET /locations/",
+      "raison": "p‑value 0.094 > 0.001 – variation non significative"
+    },
+    {
+      "endpoint": "GET /search/?q=",
+      "raison": "p‑value 0.00163 > 0.001 – variation de latence non suffisante pour être considérée comme régression"
+    }
+  ],
+  "recommandations": [
+    "Rerun the load test sur une machine dédiée pour exclure un impact environnemental.",
+    "Analyser le nouveau template du blog et la logique d'affichage des pains similaires pour identifier les goulets de performance.",
+    "Inspecter le code de la vue /locations/{boulangerie}/ pour corriger les exceptions qui génèrent les erreurs 500."
+  ],
+  "_meta": {
+    "modele": "openai/gpt-oss-120b",
+    "fournisseur": "openai",
+    "tentatives": 1,
+    "ajouts_garde_fou": []
+  }
+}

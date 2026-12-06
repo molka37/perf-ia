@@ -1,0 +1,74 @@
+{
+  "verite_terrain": [],
+  "sans_ia": {
+    "vrais_positifs": [],
+    "faux_positifs": [],
+    "faux_negatifs": [],
+    "precision": 1.0,
+    "rappel": 1.0,
+    "f1": 1.0
+  },
+  "ia": {
+    "vrais_positifs": [],
+    "faux_positifs": [],
+    "faux_negatifs": [],
+    "precision": 1.0,
+    "rappel": 1.0,
+    "f1": 1.0
+  },
+  "severite": {
+    "details": [],
+    "exactitude": null
+  },
+  "goulots": {
+    "reference": [
+      "POST /checkout"
+    ],
+    "ia": [
+      "POST /checkout"
+    ],
+    "vrais_positifs": [
+      "post /checkout"
+    ],
+    "faux_positifs": [],
+    "faux_negatifs": [],
+    "precision": 1.0,
+    "rappel": 1.0,
+    "f1": 1.0
+  },
+  "chiffres_json": {
+    "details": [
+      {
+        "endpoint": "POST /checkout",
+        "metrique": "part_temps_pct",
+        "champ": "goulot.valeur",
+        "valeur_ia": 22.8,
+        "valeur_reelle": 22.8,
+        "correct": true
+      }
+    ],
+    "taux_corrects": 1.0
+  },
+  "causes_a_valider": [],
+  "rapport_markdown": {
+    "nombres_verifies": 12,
+    "nombres_introuvables": [],
+    "nombres_calcules_exacts": [
+      "+1,2 ms",
+      "+1 ms",
+      "+0,4 ms",
+      "+3 ms",
+      "+0,6 ms",
+      "+2 ms"
+    ],
+    "seuils_cites": [],
+    "taux_hallucination": 0.0
+  },
+  "cout": {
+    "duree_s": 6.74,
+    "tokens_entree": 6468,
+    "tokens_sortie": 1660,
+    "modele": "openai/gpt-oss-120b",
+    "tentatives_analyste": 1
+  }
+}

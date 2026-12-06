@@ -1,0 +1,89 @@
+{
+  "verdict": "REGRESSION",
+  "resume": "Le test montre des régressions de latence majeures sur plusieurs endpoints critiques (orders, products/{id}, users/{id}) ainsi qu'une forte dégradation du p99 sur /products due à une queue lente. Deux goulots d'étranglement sont identifiés : /orders/{user_id} et /users/{id}. Le reste des endpoints reste stable ou les variations sont négligeables.",
+  "regressions": [
+    {
+      "endpoint": "GET /orders/{user_id}",
+      "type": "latence",
+      "metrique": "p95_ms",
+      "valeur_v1": 19.0,
+      "valeur_v2": 108.2,
+      "variation_pct": 469.5,
+      "severite": "critique",
+      "preuve": "Mann‑Whitney p‑value 9.77e-118 < 0.00143 et cliffs_delta 1.0 ≥ 0.33 ; hausse du p95 de +89.2 ms (>5 ms) affectant la majorité des requêtes",
+      "cause_probable": "Possibilité d'une requête SQL ou d'un appel de service externe devenu beaucoup plus lent dans la v2",
+      "confiance": 0.95
+    },
+    {
+      "endpoint": "GET /products",
+      "type": "latence",
+      "metrique": "p99_ms",
+      "valeur_v1": 19.0,
+      "valeur_v2": 374.4,
+      "variation_pct": 1870.5,
+      "severite": "critique",
+      "preuve": "Queue test : queue_fisher_p_value 1.08e-07 < 0.00143 et p99 augmenté de +355.4 ms (>10 ms) et +1870 % ; Mann‑Whitney non significatif, donc régression de queue",
+      "cause_probable": "Accumulation de requêtes lentes (ex. cache manquant ou contention sur un thread pool) qui crée une queue de traitement",
+      "confiance": 0.9
+    },
+    {
+      "endpoint": "GET /products/{id}",
+      "type": "latence",
+      "metrique": "p95_ms",
+      "valeur_v1": 16.6,
+      "valeur_v2": 24.0,
+      "variation_pct": 44.6,
+      "severite": "majeure",
+      "preuve": "Mann‑Whitney p‑value 7.53e-122 < 0.00143 et cliffs_delta 0.725 ≥ 0.33 ; hausse du p95 de +7.4 ms (>5 ms)",
+      "cause_probable": "Changement dans la logique de récupération du produit (ex. jointure supplémentaire) qui alourdit le temps de réponse",
+      "confiance": 0.85
+    },
+    {
+      "endpoint": "GET /users/{id}",
+      "type": "latence",
+      "metrique": "p95_ms",
+      "valeur_v1": 13.0,
+      "valeur_v2": 52.0,
+      "variation_pct": 300.0,
+      "severite": "critique",
+      "preuve": "Mann‑Whitney p‑value 4.87e-107 < 0.00143 et cliffs_delta 1.0 ≥ 0.33 ; hausse du p95 de +39 ms (>5 ms)",
+      "cause_probable": "Possibilité d'une validation ou d'un appel à un service externe ajouté pour chaque utilisateur",
+      "confiance": 0.9
+    }
+  ],
+  "goulots": [
+    {
+      "endpoint": "GET /orders/{user_id}",
+      "description": "part_temps_pct passe de 11.3 % à 34.6 % et p95 passe de 19 ms à 108.2 ms, indiquant un goulet majeur",
+      "metrique": "part_temps_pct",
+      "valeur": 34.6
+    },
+    {
+      "endpoint": "GET /users/{id}",
+      "description": "part_temps_pct double (8.3 % → 15.1 %) avec un p95 qui quadruple, contribuant fortement au temps total",
+      "metrique": "part_temps_pct",
+      "valeur": 15.1
+    }
+  ],
+  "variations_ecartees": [
+    {
+      "endpoint": "GET /categories",
+      "raison": "Mann‑Whitney p‑value 0.0205 > 0.00143 et cliffs_delta 0.088 < 0.33 ; variation de latence < 5 ms, donc bruit"
+    },
+    {
+      "endpoint": "GET /search",
+      "raison": "Mann‑Whitney p‑value 0.00449 > 0.00143 ; aucune hausse significative du p50, variation < seuil, donc bruit"
+    }
+  ],
+  "recommandations": [
+    "Analyser les requêtes lentes de /orders/{user_id} et /users/{id} (logs DB, traces) pour identifier les appels coûteux introduits dans v2.",
+    "Vérifier la présence ou l'absence de caches et la configuration du thread‑pool qui pourrait expliquer la queue lente sur /products.",
+    "Rerun le test dans un environnement isolé pour exclure toute influence externe et confirmer les régressions."
+  ],
+  "_meta": {
+    "modele": "openai/gpt-oss-120b",
+    "fournisseur": "openai",
+    "tentatives": 1,
+    "ajouts_garde_fou": []
+  }
+}

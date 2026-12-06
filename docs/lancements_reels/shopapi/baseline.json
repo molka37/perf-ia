@@ -1,0 +1,69 @@
+{
+  "detecteur": "règle statistique (sans IA)",
+  "seuils": {
+    "alpha": 0.01,
+    "latence_p95_pct": 10.0,
+    "latence_p99_pct": 25.0,
+    "latence_min_ms": 5.0,
+    "effet_min_cliff": 0.33,
+    "min_requetes": 30,
+    "erreurs_min_points": 0.5,
+    "goulot_part_facteur": 1.5,
+    "goulot_p95_facteur": 2.0,
+    "goulot_erreurs_pct": 1.0
+  },
+  "alpha_corrige": 0.0014285714285714286,
+  "regressions": [
+    {
+      "endpoint": "GET /orders/{user_id}",
+      "type": "latence",
+      "severite": "critique"
+    },
+    {
+      "endpoint": "GET /products",
+      "type": "latence",
+      "severite": "critique"
+    },
+    {
+      "endpoint": "GET /products/{id}",
+      "type": "latence",
+      "severite": "critique"
+    },
+    {
+      "endpoint": "GET /users/{id}",
+      "type": "latence",
+      "severite": "critique"
+    }
+  ],
+  "verdict": "REGRESSION",
+  "goulots": [
+    {
+      "endpoint": "GET /orders/{user_id}",
+      "raisons": [
+        "consomme 34.6 % du temps total (seuil 21.4 %)",
+        "p95 108.2 ms, >= 2 x le p95 médian (24 ms)"
+      ],
+      "part_temps_pct": 34.6,
+      "p95_ms": 108.2,
+      "taux_erreur_pct": 0.0
+    },
+    {
+      "endpoint": "GET /users/{id}",
+      "raisons": [
+        "p95 52.0 ms, >= 2 x le p95 médian (24 ms)"
+      ],
+      "part_temps_pct": 15.1,
+      "p95_ms": 52.0,
+      "taux_erreur_pct": 0.0
+    },
+    {
+      "endpoint": "POST /checkout",
+      "raisons": [
+        "2.57 % d'erreurs"
+      ],
+      "part_temps_pct": 11.3,
+      "p95_ms": 32.0,
+      "taux_erreur_pct": 2.57
+    }
+  ]
+}

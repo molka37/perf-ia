@@ -1,0 +1,53 @@
+{
+  "verdict": "OK",
+  "resume": "Aucune régression de latence ou d'erreurs n'est détectée au regard des seuils de signification (écart min 5 ms, cliffs Δ ≥ 0,33). Les variations observées restent dans le bruit statistique ou sont trop faibles. Le point de checkout consomme une part importante du temps total et reste le principal goulot potentiel.",
+  "regressions": [],
+  "goulots": [
+    {
+      "endpoint": "POST /checkout",
+      "description": "Consomme 22,8 % du temps cumulé alors que les autres endpoints sont <20 %. Le p95 est de 32 ms, nettement supérieur aux p95 des autres (≤ 19 ms).",
+      "metrique": "part_temps_pct",
+      "valeur": 22.8
+    }
+  ],
+  "variations_ecartees": [
+    {
+      "endpoint": "GET /categories",
+      "raison": "Augmentation du p95 de +1,2 ms (< 5 ms) malgré p‑value significative, cliffs Δ=0,141 < 0,33 → bruit."
+    },
+    {
+      "endpoint": "GET /orders/{user_id}",
+      "raison": "Aucun changement de latence notable (p95 identique) et cliffs Δ=0,115 < 0,33."
+    },
+    {
+      "endpoint": "GET /products",
+      "raison": "Augmentation du p50 de +1 ms mais < 5 ms et cliffs Δ=0,08 < 0,33."
+    },
+    {
+      "endpoint": "GET /products/{id}",
+      "raison": "Augmentation du p95 de +0,4 ms (< 5 ms) malgré p‑value très faible, cliffs Δ=0,14 < 0,33."
+    },
+    {
+      "endpoint": "GET /search",
+      "raison": "Augmentation du p95 de +3 ms (< 5 ms) et cliffs Δ=0,217 < 0,33."
+    },
+    {
+      "endpoint": "GET /users/{id}",
+      "raison": "Augmentation du p95 de +0,6 ms (< 5 ms) et cliffs Δ=0,148 < 0,33."
+    },
+    {
+      "endpoint": "POST /checkout",
+      "raison": "Augmentation du p95 de +2 ms (< 5 ms) et cliffs Δ=0,09 < 0,33."
+    }
+  ],
+  "recommandations": [
+    "Rerun le test dans un environnement contrôlé pour confirmer l'absence de dégradation globale.",
+    "Analyser le code du endpoint POST /checkout pour identifier d'éventuelles optimisations, car il reste le plus gros consommateur de temps."
+  ],
+  "_meta": {
+    "modele": "openai/gpt-oss-120b",
+    "fournisseur": "openai",
+    "tentatives": 1,
+    "ajouts_garde_fou": []
+  }
+}

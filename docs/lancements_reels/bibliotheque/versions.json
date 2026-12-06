@@ -1,0 +1,12 @@
+{
+  "v1": {
+    "type": "dossier",
+    "sha": "v1",
+    "message": "D:\\3eme_S1_FSEG\\projet test\\perf-ia\\projets-test\\bibliotheque\\v1"
+  },
+  "v2": {
+    "type": "dossier",
+    "sha": "v2",
+    "message": "D:\\3eme_S1_FSEG\\projet test\\perf-ia\\projets-test\\bibliotheque\\v2"
+  }
+}

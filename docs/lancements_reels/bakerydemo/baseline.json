@@ -1,0 +1,63 @@
+{
+  "detecteur": "règle statistique (sans IA)",
+  "seuils": {
+    "alpha": 0.01,
+    "latence_p95_pct": 10.0,
+    "latence_p99_pct": 25.0,
+    "latence_min_ms": 5.0,
+    "effet_min_cliff": 0.33,
+    "min_requetes": 30,
+    "erreurs_min_points": 0.5,
+    "goulot_part_facteur": 1.5,
+    "goulot_p95_facteur": 2.0,
+    "goulot_erreurs_pct": 1.0
+  },
+  "alpha_corrige": 0.001,
+  "regressions": [
+    {
+      "endpoint": "GET /blog/",
+      "type": "latence",
+      "severite": "majeure"
+    },
+    {
+      "endpoint": "GET /breads/{pain}/",
+      "type": "latence",
+      "severite": "majeure"
+    },
+    {
+      "endpoint": "GET /locations/{boulangerie}/",
+      "type": "erreurs",
+      "severite": "critique"
+    }
+  ],
+  "verdict": "REGRESSION",
+  "goulots": [
+    {
+      "endpoint": "GET /search/?q=",
+      "raisons": [
+        "consomme 19.7 % du temps total (seuil 15.0 %)"
+      ],
+      "part_temps_pct": 19.7,
+      "p95_ms": 146.2,
+      "taux_erreur_pct": 0.0
+    },
+    {
+      "endpoint": "GET /blog/",
+      "raisons": [
+        "consomme 17.2 % du temps total (seuil 15.0 %)"
+      ],
+      "part_temps_pct": 17.2,
+      "p95_ms": 161.0,
+      "taux_erreur_pct": 0.0
+    },
+    {
+      "endpoint": "GET /locations/{boulangerie}/",
+      "raisons": [
+        "31.13 % d'erreurs"
+      ],
+      "part_temps_pct": 5.7,
+      "p95_ms": 86.2,
+      "taux_erreur_pct": 31.13
+    }
+  ]
+}

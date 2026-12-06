@@ -1,0 +1,49 @@
+{
+  "verdict": "OK",
+  "resume": "Aucune régression de latence ni d'erreur n'a été détectée parmi les endpoints testés. Les différences observées sont statistiquement significatives mais l'effet (Cliff's delta) reste en dessous du seuil requis, et les tests de queue ne sont pas significatifs. Le point d'étranglement potentiel est l'endpoint POST /api/emprunts, qui consomme une part importante du temps total.",
+  "regressions": [],
+  "goulots": [
+    {
+      "endpoint": "POST /api/emprunts",
+      "description": "part_temps_pct = 20.7 % (la plus élevée) avec des temps p95_ms = 15 ms, plus lents que la plupart des autres endpoints",
+      "metrique": "part_temps_pct",
+      "valeur": 20.7
+    }
+  ],
+  "variations_ecartees": [
+    {
+      "endpoint": "GET /api/livres",
+      "raison": "Mann‑Whitney p‑value très faible mais Cliff's delta 0.243 < seuil 0.33 ; queue non significative"
+    },
+    {
+      "endpoint": "GET /api/livres/{livre_id}",
+      "raison": "Mann‑Whitney p‑value très faible mais Cliff's delta 0.271 < seuil 0.33 ; queue non significative"
+    },
+    {
+      "endpoint": "GET /api/membres/{membre_id}",
+      "raison": "Mann‑Whitney p‑value très faible mais Cliff's delta 0.18 < seuil 0.33 ; queue non significative"
+    },
+    {
+      "endpoint": "GET /api/recherche",
+      "raison": "Mann‑Whitney p‑value très faible mais Cliff's delta 0.206 < seuil 0.33 ; queue non significative"
+    },
+    {
+      "endpoint": "GET /api/statistiques",
+      "raison": "Mann‑Whitney p‑value très faible mais Cliff's delta 0.254 < seuil 0.33 ; queue non significative"
+    },
+    {
+      "endpoint": "POST /api/emprunts",
+      "raison": "Mann‑Whitney p‑value très faible mais Cliff's delta 0.20 < seuil 0.33 ; queue non significative"
+    }
+  ],
+  "recommandations": [
+    "Vérifier la charge du serveur et les ressources système pour exclure un facteur d'environnement.",
+    "Analyser plus en détail l'endpoint POST /api/emprunts (verrou DB, contention) afin d'optimiser son temps de réponse."
+  ],
+  "_meta": {
+    "modele": "openai/gpt-oss-120b",
+    "fournisseur": "openai",
+    "tentatives": 1,
+    "ajouts_garde_fou": []
+  }
+}

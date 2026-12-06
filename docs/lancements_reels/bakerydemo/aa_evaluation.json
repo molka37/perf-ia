@@ -1,0 +1,56 @@
+{
+  "verite_terrain": [],
+  "sans_ia": {
+    "vrais_positifs": [],
+    "faux_positifs": [],
+    "faux_negatifs": [],
+    "precision": 1.0,
+    "rappel": 1.0,
+    "f1": 1.0
+  },
+  "ia": {
+    "vrais_positifs": [],
+    "faux_positifs": [],
+    "faux_negatifs": [],
+    "precision": 1.0,
+    "rappel": 1.0,
+    "f1": 1.0
+  },
+  "severite": {
+    "details": [],
+    "exactitude": null
+  },
+  "goulots": {
+    "reference": [
+      "GET /search/?q="
+    ],
+    "ia": [],
+    "vrais_positifs": [],
+    "faux_positifs": [],
+    "faux_negatifs": [
+      "get /search/?q="
+    ],
+    "precision": 0.0,
+    "rappel": 0.0,
+    "f1": 0.0
+  },
+  "chiffres_json": {
+    "details": [],
+    "taux_corrects": null
+  },
+  "causes_a_valider": [],
+  "rapport_markdown": {
+    "nombres_verifies": 9,
+    "nombres_introuvables": [],
+    "nombres_calcules_exacts": [],
+    "seuils_cites": [],
+    "taux_hallucination": 0.0
+  },
+  "cout": {
+    "duree_s": 7.52,
+    "tokens_entree": 7749,
+    "tokens_sortie": 1569,
+    "modele": "openai/gpt-oss-120b",
+    "tentatives_analyste": 1
+  }
+}
