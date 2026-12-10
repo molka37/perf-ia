@@ -286,7 +286,8 @@ d'autres ; la validation par les étudiants la complète.
 streamlit run outil/demo/app.py
 ```
 
-Une seule application Streamlit pour présenter tout le travail :
+Une seule application Streamlit pour présenter tout le travail. L'interface et le tableau de bord demandent
+une connexion : `admin` / `admin` par défaut (modifiable avec `APP_USER` et `APP_PASSWORD` dans `.env`).
 
 | Page | Contenu |
 |---|---|

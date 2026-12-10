@@ -35,6 +35,10 @@ STATUS = {"ok": ("#0ca30c", "✅"), "critique": ("#d03b3b", "⛔"),
 TEXT2, GRID = "#52514e", "#e8e7e3"
 
 st.set_page_config(page_title="Analyse de performance v1 → v2", page_icon="📈", layout="wide")
+if not globals().get("CONNEXION_FAITE"):   # lancé seul, hors de l'interface de démo
+    sys.path.insert(0, str(ROOT))
+    from auth import exiger_connexion
+    exiger_connexion()
 
 
 def dossiers_resultats():

@@ -9,8 +9,12 @@ from pathlib import Path
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from auth import exiger_connexion
 
 st.set_page_config(page_title="perf-ia : performance et régressions par IA", page_icon="📈", layout="wide")
+exiger_connexion()
 
 st.navigation([
     st.Page("accueil.py", title="1. Le projet", icon="🏠", default=True),
